@@ -154,7 +154,10 @@ if __name__ == "__main__":
         # Specific process for VideoREPA-5B (LoRA)
         if not isinstance(pipe.transformer, CogVideoXTransformer3DModelAlign):
             del pipe.transformer
-            pipe.transformer = CogVideoXTransformer3DModelAlign.from_pretrained(args.model_path, subfolder="transformer", align_layer=18, align_dims=[768], projector_dim=2048).to(torch.bfloat16)
+            pipe.transformer = CogVideoXTransformer3DModelAlign.from_pretrained(args.model_path, subfolder="transformer", align_layer=18, align_dims=[768], projector_dim=2048,
+                                                                                torch_dtype=dtype,
+                                                                                low_cpu_mem_usage=False,
+                                                                                ).to(torch.bfloat16)
     else:
         pipe = CogVideoXVideoToVideoPipeline.from_pretrained(args.model_path, torch_dtype=dtype)
         video = load_video(args.image_or_video_path) if args.image_or_video_path else None

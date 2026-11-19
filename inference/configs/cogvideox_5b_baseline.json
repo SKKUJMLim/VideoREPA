@@ -1,0 +1,17 @@
+{
+  "model_id": "zai-org/CogVideoX-5b",
+  "revision": "8fc5b281006c82b82d34fd2543d2f0ebb4e7e321",
+  "model_path": "ckpt/cogvideox-5b",
+  "dtype": "bfloat16",
+  "scheduler": "dpm",
+  "prompts_file": "inference/prompts/physics_diving_user_20261119.txt",
+  "prompt_protocol": "user_exact_diving_20261119",
+  "seeds": [42],
+  "height": 480,
+  "width": 720,
+  "num_frames": 49,
+  "num_inference_steps": 50,
+  "guidance_scale": 6.0,
+  "use_dynamic_cfg": false,
+  "fps": 8
+}

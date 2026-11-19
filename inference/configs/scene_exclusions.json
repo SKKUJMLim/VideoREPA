@@ -1,0 +1,21 @@
+{
+  "updated_date": "2026-11-19",
+  "authority": "Explicit user instruction",
+  "scope": "Future development prompt selection and showcase; preserve historical runs",
+  "reason": "User judged baseline videos unnatural even before assessing physical plausibility.",
+  "excluded_scenes": [
+    {
+      "scene": "Domino chain",
+      "original_caption": "Dominoes toppling one after another on the table.",
+      "detailed_prompt_source": "inference/videophy_detailed.txt",
+      "line_1based": 322
+    },
+    {
+      "scene": "Wringing wet cloth",
+      "original_caption": "Hands wring out water from a soaked cloth.",
+      "detailed_prompt_source": "inference/videophy_detailed.txt",
+      "line_1based": 135
+    }
+  ],
+  "selection_policy": "Assess baseline scene and action quality before additional guidance sweeps; log exclusions. Do not present the selected development subset as a full benchmark."
+}

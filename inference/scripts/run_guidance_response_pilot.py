@@ -42,7 +42,7 @@ def prepare(batch):
     baseline = json.loads((ROOT / "inference/configs/cogvideox_2b_baseline.json").read_text())
     baseline.update(prompts_file=str(batch / "prompts.txt"), prompt_protocol="videophy_detailed_exact_v1")
     write(batch / "baseline_config.json", baseline)
-    physics = json.loads((ROOT / "runs/checked-rollout-diverse-detailed-20261118/physics_config.json").read_text())
+    physics = json.loads((ROOT / "inference/configs/checked_rollout_pooled.json").read_text())
     for name, steps, strength in VARIANTS:
         write(batch / f"{name}_physics.json", dict(physics, guidance_steps=steps, strength=strength))
     sources = ["inference/cogvideox_baseline.py", "inference/checked_rollout_guidance.py",
@@ -101,7 +101,7 @@ def compare(batch, scene_index, experiment):
     subprocess.run(cmd, check=True)
     probe = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_frames",
         "-show_entries", "stream=width,height,avg_frame_rate,nb_read_frames", "-of", "json", str(output)], text=True))["streams"][0]
-    if (probe["width"],probe["height"],probe["avg_frame_rate"],int(probe["nb_read_frames"])) != (2160,328,"8/1",49):
+    if (probe["width"],probe["height"],probe["avg_frame_rate"],int(probe["nb_read_frames"])) != (432*len(inputs),328,"8/1",49):
         raise ValueError("Invalid comparison video")
     write(batch / f"scene_{scene_index:02d}_results.json", dict(scene=experiment["scenes"][scene_index-1],
           results=rows, comparison_sha256=sha(output), caveat="Pixel change is not physical improvement."))

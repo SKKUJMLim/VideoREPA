@@ -8,7 +8,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import torch
-from diffusers import CogVideoXDDIMScheduler
+from diffusers import CogVideoXDDIMScheduler, CogVideoXDPMScheduler
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from cogvideo_rollout_guidance import CogVideoRolloutGuidance
@@ -27,6 +27,38 @@ class TinyTransformer:
 
 
 class ReferenceTests(unittest.TestCase):
+    def test_dpm_rollout_matches_main_continuation_without_advancing_rng(self):
+        with tempfile.TemporaryDirectory() as folder:
+            scheduler = CogVideoXDPMScheduler(prediction_type="v_prediction", clip_sample=False,
+                                             timestep_spacing="trailing", rescale_betas_zero_snr=True)
+            scheduler.set_timesteps(8)
+            pipe = SimpleNamespace(scheduler=scheduler, transformer=TinyTransformer(),
+                                   vae_scale_factor_spatial=8, _execution_device=torch.device("cpu"))
+            encoder = SimpleNamespace(mean=torch.zeros(1,3,1,1,1), std=torch.ones(1,3,1,1,1))
+            guide = CogVideoRolloutGuidance(pipe, encoder,
+                dict(strength=.01,world_frames=4,difference_epsilon=.01,difference_probes=1,
+                     guidance_steps=[3],decode_scale=1.,crop_size=4),folder,
+                dict(use_dynamic_cfg=False,guidance_scale=3.))
+            guide.start_sample(0,42)
+            generator = torch.Generator().manual_seed(42)
+            x = torch.randn((1,2,1,2,2),generator=generator).to(torch.bfloat16)
+            embeds = torch.tensor([[.2],[.8]],dtype=torch.bfloat16)
+            old = None
+            for i,t in enumerate(scheduler.timesteps):
+                prediction = pipe.transformer(torch.cat([x,x]),embeds,t.expand(2))[0].float()
+                uncond,cond = prediction.chunk(2)
+                x,old = scheduler.step(uncond+3*(cond-uncond),old,t,
+                    scheduler.timesteps[i-1] if i else None,x,generator=generator,return_dict=False)
+                x = x.to(embeds.dtype)
+                if i == 3:
+                    state = generator.get_state().clone()
+                    expected = guide._rollout_to_final(x,3,embeds,None)
+                    repeated = guide._rollout_to_final(x,3,embeds,None)
+                    self.assertTrue(torch.equal(state,generator.get_state()))
+                    torch.testing.assert_close(expected,repeated,rtol=0,atol=0)
+                    self.assertTrue(torch.isfinite(expected).all())
+            torch.testing.assert_close(x,expected,rtol=0,atol=0)
+
     def make_guide(self, folder, strength=0.01):
         scheduler = CogVideoXDDIMScheduler(prediction_type="v_prediction", clip_sample=False)
         scheduler.set_timesteps(8)
@@ -82,6 +114,33 @@ class ReferenceTests(unittest.TestCase):
             self.assertTrue(torch.all(out.square().flatten(1).sum(1) < x.square().flatten(1).sum(1)))
             self.assertIsNone(calls[0])
             self.assertIs(calls[1], sentinel)
+
+    def test_5b_rotary_embeddings_and_bfloat16_survive_rollout(self):
+        with tempfile.TemporaryDirectory() as folder:
+            guide, pipe = self.make_guide(folder)
+            rotary = (torch.ones(2), torch.zeros(2))
+            requested = []
+            outer = self
+
+            class RotaryTransformer(TinyTransformer):
+                config = SimpleNamespace(use_rotary_positional_embeddings=True)
+
+                def __call__(self, hidden_states, encoder_hidden_states, timestep, **kwargs):
+                    outer.assertIs(kwargs["image_rotary_emb"], rotary)
+                    outer.assertEqual(hidden_states.dtype, torch.bfloat16)
+                    return super().__call__(hidden_states, encoder_hidden_states, timestep, **kwargs)
+
+            pipe.transformer = RotaryTransformer()
+            def prepare_rotary(height, width, frames, device):
+                requested.append((height, width, frames, device.type))
+                return rotary
+            pipe._prepare_rotary_positional_embeddings = prepare_rotary
+            x = torch.ones(1, 2, 1, 2, 2, dtype=torch.bfloat16)
+            result = guide._rollout_to_final(x, 3, torch.zeros(2, 1, dtype=torch.bfloat16), None)
+            self.assertEqual(requested, [(16, 16, 2, "cpu")])
+            self.assertEqual(result.dtype, torch.bfloat16)
+            self.assertTrue(torch.isfinite(result).all())
+            self.assertEqual(len(pipe.transformer.calls), 4)
 
     def test_nonfinite_objective_leaves_latent_untouched(self):
         with tempfile.TemporaryDirectory() as folder:

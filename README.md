@@ -201,6 +201,37 @@ enabled by default; keep these settings consistent across compared runs.
 Use `--help` for options, including `--offload none` and a new `--output-dir`.
 The checkpoint and generated runs are excluded from Git.
 
+For the original CogVideoX-5B checkpoint, use
+`--config inference/configs/cogvideox_5b_baseline.json` with both the download
+script and generation runner. This selects the pinned 5B weights, BF16 and DPM;
+the existing 2B configuration retains FP16. The 5B config uses the two exact
+user-provided diving prompts. `inference/scripts/run_5b_diving_pilot.py` separates
+baseline generation/review from the subsequent guidance phase on physical GPU 0.
+Review status is stored with the run, and historical 2B outputs are not relabeled.
+Use `prepare --variants baseline late45` for the initial matched pilot. DPM
+rollouts copy the main path's previous clean prediction and generator state;
+candidate evaluations share future noise and do not advance the main generator.
+Constant CFG=6 is retained. The older 5B DDIM batch remains a separate failed
+baseline diagnostic in the metadata; its rejected media was removed during
+cleanup. Changing the sampler alone is not evidence of better physics.
+
+The pooled rollout settings are tracked in
+`inference/configs/checked_rollout_pooled.json`; preparing a new pilot does not
+require configurations from a previous local `runs/` directory. For one-seed
+baseline screening, use `inference/scripts/screen_5b_baselines.py` with `prepare`
+and then `run`, supplying the same `--batch` directory. `--lines` selects exact
+one-based lines from `videophy_detailed.txt`; excluded domino/cloth entries are
+rejected. This driver generates baselines only and records prompt provenance.
+
+The November 19 pilot and screening results are summarized in
+`inference/experiment_records/20261119.json`. The two 5B guidance pairs showed
+small pixel changes without clear physical improvement. Nine one-seed baseline
+screens yielded no confirmed visually natural physical-error example; the
+billiards clip remains ambiguous. These are development observations, not a
+benchmark result. Upcoming guidance comparisons use pooled aggregation, exclude
+`motion_topk`, and should include an all-step condition. The late-step pilot is
+not a reproduction of TITAN-Guide's per-step guidance algorithm.
+
 ### Physics-guided CogVideoX prototype
 
 The slides define the main method. The original CogVideo final-rollout code is
@@ -273,14 +304,15 @@ python -m unittest discover -s inference/tests -v
 This local research extension uses frozen V-JEPA2 encoder sensitivity as an
 experimental guidance objective. Its physical validity remains unproven.
 CogVideoX-2B runs are development experiments; the research specification's
-CogVideoX-5B target has not been evaluated here. See [AGENTS.md](AGENTS.md) for
+CogVideoX-5B target has a separate BF16 runner configuration and baseline-screened
+pilot workflow. Consult run manifests for actual completion and results. See [AGENTS.md](AGENTS.md) for
 the current GPU, prompt, and methodology constraints.
 
 - Prefer exact entries from `inference/videophy_detailed.txt`, recording source
   lines and hashes. Compare baseline and guidance with identical prompts, seeds,
   checkpoints, and generation settings. Historical short-prompt runs follow a
   different protocol.
-- `checked-rollout` evaluates sensitivity after completing the remaining DDIM
+- `checked-rollout` evaluates sensitivity after completing the remaining DDIM or DPM
   steps, estimates latent directions by finite differences, and accepts bounded
   updates only when both fit and separate check probes reduce energy. Rejected
   candidates leave the latent unchanged. These checks do not measure physics.

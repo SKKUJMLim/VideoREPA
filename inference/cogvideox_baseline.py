@@ -1,11 +1,11 @@
-"""Generate an unmodified CogVideoX-2B baseline and record experiment metadata.
+"""Generate original CogVideoX-2B/5B videos and record experiment metadata.
 
 From the repository root, after activating T2V_cogvideox:
-    CUDA_VISIBLE_DEVICES=1 python inference/cogvideox_baseline.py --limit 1
-    CUDA_VISIBLE_DEVICES=1 python inference/cogvideox_baseline.py --seeds 42 43 44
+    CUDA_VISIBLE_DEVICES=0 python inference/cogvideox_baseline.py --limit 1
+    CUDA_VISIBLE_DEVICES=0 python inference/cogvideox_baseline.py --seeds 42 43 44
 
 The included fixed, detailed prompts are development examples, not an official benchmark.
-Defaults use the original FP16 weights and checkpoint scheduler, 50 steps,
+2B uses FP16; 5B uses BF16. Defaults use the checkpoint scheduler, 50 steps,
 49 frames at 720x480, constant CFG=6, and MP4 export at 8 fps.
 """
 
@@ -22,6 +22,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CONFIG = ROOT / "inference/configs/cogvideox_2b_baseline.json"
+
+
+def checkpoint_profile(config):
+    """Keep checkpoint family, recorded method and inference dtype consistent."""
+    name = config["model_id"].rsplit("/", 1)[-1].lower()
+    profiles = {"cogvideox-2b": ("2b", "float16"), "cogvideox-5b": ("5b", "bfloat16")}
+    if name not in profiles:
+        raise ValueError(f"Unsupported checkpoint family: {name}")
+    variant, dtype = profiles[name]
+    if config.get("dtype", dtype) != dtype:
+        raise ValueError(f"{name} requires the configured {dtype} precision in this runner")
+    return variant, dtype
 
 
 def write_json(path, value):
@@ -65,7 +77,7 @@ def parse_args():
     if config["num_inference_steps"] < 1 or config["fps"] < 1:
         parser.error("steps and fps must be positive")
     if (config["height"], config["width"], config["num_frames"]) != (480, 720, 49):
-        parser.error("This baseline uses CogVideoX-2B's native 720x480 resolution and 49 frames")
+        parser.error("This baseline uses CogVideoX's native 720x480 resolution and 49 frames")
     if not config["seeds"] or any(type(seed) is not int or not 0 <= seed < 2**63 for seed in config["seeds"]):
         parser.error("seeds must be integers in [0, 2**63)")
     if len(set(config["seeds"])) != len(config["seeds"]):
@@ -92,6 +104,7 @@ def parse_args():
 
 def main():
     args, config, prompts = parse_args()
+    model_variant, dtype_name = checkpoint_profile(config)
     model_path = ROOT / config["model_path"]
     source = model_path / "baseline_source.json"
     if not source.is_file():
@@ -102,7 +115,7 @@ def main():
 
     import diffusers
     import torch
-    from diffusers import CogVideoXPipeline
+    from diffusers import CogVideoXPipeline, CogVideoXDDIMScheduler, CogVideoXDPMScheduler
     from diffusers.utils import export_to_video
 
     device = torch.device(args.device)
@@ -115,7 +128,7 @@ def main():
     torch.backends.cudnn.allow_tf32 = False
     torch.backends.cudnn.benchmark = False
     torch.backends.cudnn.deterministic = True
-    run_dir = args.output_dir or ROOT / "runs/cogvideox-2b" / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+    run_dir = args.output_dir or ROOT / f"runs/cogvideox-{model_variant}" / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     run_dir.mkdir(parents=True, exist_ok=False)
     versions = {
         name: importlib.metadata.version(name) for name in ("torch", "diffusers", "transformers", "accelerate")
@@ -124,12 +137,12 @@ def main():
     manifest = {
         "status": "loading",
         "started_at_utc": datetime.now(timezone.utc).isoformat(),
-        "method": "original_cogvideox_2b" if args.method == "baseline" else args.method,
+        "method": f"original_cogvideox_{model_variant}" if args.method == "baseline" else args.method,
         "config": config,
         "prompts": prompts,
         "prompts_sha256": hashlib.sha256(json.dumps(prompts, ensure_ascii=False).encode("utf-8")).hexdigest(),
         "checkpoint_source": provenance,
-        "dtype": "float16",
+        "dtype": dtype_name,
         "offload": args.offload,
         "device": str(device),
         "gpu_memory_fraction": args.gpu_memory_fraction,
@@ -153,7 +166,13 @@ def main():
     write_json(manifest_path, manifest)
     try:
         load_started = time.perf_counter()
-        pipe = CogVideoXPipeline.from_pretrained(str(model_path), torch_dtype=torch.float16, local_files_only=True)
+        pipe = CogVideoXPipeline.from_pretrained(str(model_path), torch_dtype=getattr(torch, dtype_name), local_files_only=True)
+        scheduler_name = config.get("scheduler", "checkpoint")
+        if scheduler_name not in ("checkpoint", "ddim", "dpm"):
+            raise ValueError(f"Unknown scheduler: {scheduler_name}")
+        if scheduler_name != "checkpoint":
+            scheduler_cls = {"ddim": CogVideoXDDIMScheduler, "dpm": CogVideoXDPMScheduler}[scheduler_name]
+            pipe.scheduler = scheduler_cls.from_config(pipe.scheduler.config, timestep_spacing="trailing")
         for component in (pipe.transformer, pipe.text_encoder, pipe.vae):
             component.eval().requires_grad_(False)
         if args.offload == "model":
@@ -182,7 +201,7 @@ def main():
             validate_config(physics_config)
             if max(physics_config["guidance_steps"]) >= config["num_inference_steps"]:
                 raise ValueError("A guidance step is outside the configured sampling schedule")
-            if type(pipe.scheduler).__name__ != "CogVideoXDDIMScheduler":
+            if args.method not in ("cogvideo-rollout", "checked-rollout") and type(pipe.scheduler).__name__ != "CogVideoXDDIMScheduler":
                 raise ValueError("The physics prototype currently supports the native DDIM scheduler only")
             encoder = VJEPA2Tokens(ROOT, physics_config, torch.device(args.world_device or args.device))
             if args.method in ("cogvideo-rollout", "checked-rollout"):
@@ -222,12 +241,14 @@ def main():
                 manifest["physics"].update(
                     energy="upstream_one_sided_gaussian_fd_pooled_sensitivity",
                     method_family="CogVideo reference rollout adapter",
-                    guidance_vae_dtype="baseline float16; forward only",
+                    guidance_vae_dtype=f"baseline {dtype_name}; forward only",
                     vae_memory_strategy="no backward graph",
                     gradient_normalization="upstream per-sample RMS, then scale by current latent RMS",
                     latent_update="post-step latent minus scale * latent_RMS * normalized directional FD estimate",
                     upstream=json.loads((ROOT / "inference/reference/provenance.json").read_text()),
-                    adaptation="DDIM/constant CFG and native FP32 encoder; full-frame resize; no bitwise legacy equivalence claim",
+                    adaptation="Explicit scheduler/constant CFG and native FP32 encoder; full-frame resize; no bitwise legacy equivalence claim",
+                    rollout_scheduler=type(pipe.scheduler).__name__,
+                    rollout_state="DPM previous clean prediction and cloned main generator state" if type(pipe.scheduler) is CogVideoXDPMScheduler else "deterministic DDIM",
                     adapter_sha256=hashlib.sha256((ROOT / "inference/cogvideo_rollout_guidance.py").read_bytes()).hexdigest(),
                     reference_sha256=hashlib.sha256((ROOT / "inference/reference/cogvideo_guidance.py").read_bytes()).hexdigest(),
                 )

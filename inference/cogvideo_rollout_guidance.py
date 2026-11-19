@@ -11,15 +11,15 @@ import time
 from pathlib import Path
 
 import torch
-from diffusers import CogVideoXDDIMScheduler
+from diffusers import CogVideoXDDIMScheduler, CogVideoXDPMScheduler
 
 from reference.cogvideo_guidance import PhysicsGuidanceConfig, VJEPAPhysicsGuidance
 
 
 class CogVideoRolloutGuidance(VJEPAPhysicsGuidance):
     def __init__(self, pipe, encoder, config, output_dir, generation_config):
-        if type(pipe.scheduler) is not CogVideoXDDIMScheduler:
-            raise ValueError("Reference adapter requires native deterministic DDIM")
+        if type(pipe.scheduler) not in (CogVideoXDDIMScheduler, CogVideoXDPMScheduler):
+            raise ValueError("Rollout requires native CogVideoX DDIM or DPM")
         if generation_config["use_dynamic_cfg"]:
             raise ValueError("Reference adapter requires explicit constant CFG")
         if config["decode_scale"] != 1:
@@ -49,9 +49,29 @@ class CogVideoRolloutGuidance(VJEPAPhysicsGuidance):
         self.image_std = encoder.std.permute(0, 2, 1, 3, 4)
         self.crop_size = (config["crop_size"], config["crop_size"])
         self.output_dir, self.records = Path(output_dir), []
+        self.dpm_state = None
+        if type(pipe.scheduler) is CogVideoXDPMScheduler:
+            # The pipeline keeps multistep history in a local variable. Capture
+            # the native step's returned history without changing its output.
+            native_step = pipe.scheduler.step
+
+            def capture_step(model_output, old_pred_original_sample, timestep,
+                             timestep_back, sample, eta=0.0, generator=None,
+                             return_dict=False, **kwargs):
+                if not isinstance(generator, torch.Generator) or return_dict:
+                    raise ValueError("DPM guidance requires one explicit generator and tuple output")
+                result = native_step(model_output, old_pred_original_sample, timestep,
+                                     timestep_back, sample, eta=eta, generator=generator,
+                                     return_dict=False, **kwargs)
+                self.dpm_state = (int(timestep), result[1].detach().clone(),
+                                  generator.device, generator.get_state().clone())
+                return result
+
+            pipe.scheduler.step = capture_step
 
     def start_sample(self, index, seed):
         self.records, self.config.seed = [], seed
+        self.dpm_state = None
         self.generator = torch.Generator(device=self.device).manual_seed(seed)
         self.latent_generator = torch.Generator(device=self.pipeline._execution_device).manual_seed(seed + 1)
         self.log_path = self.output_dir / f"guidance_prompt_{index:03d}_seed_{seed}.jsonl"
@@ -67,7 +87,7 @@ class CogVideoRolloutGuidance(VJEPAPhysicsGuidance):
     def _rollout_to_final(self, latents, step, prompt_embeds, negative_prompt_embeds):
         del negative_prompt_embeds  # CFG embeddings are already concatenated by the pipeline.
         pipe = self.pipeline
-        scheduler = CogVideoXDDIMScheduler.from_config(pipe.scheduler.config)
+        scheduler = type(pipe.scheduler).from_config(pipe.scheduler.config)
         scheduler.set_timesteps(len(pipe.scheduler.timesteps), device=latents.device)
         if not torch.equal(scheduler.timesteps, pipe.scheduler.timesteps):
             raise ValueError("Reference rollout schedule differs from the main schedule")
@@ -79,8 +99,18 @@ class CogVideoRolloutGuidance(VJEPAPhysicsGuidance):
         if prompt_embeds.shape[0] not in (latents.shape[0], 2 * latents.shape[0]):
             raise ValueError("Unexpected prompt embedding batch")
         x = latents.clone()
+        is_dpm = isinstance(scheduler, CogVideoXDPMScheduler)
+        old_prediction, generator = None, None
+        if is_dpm:
+            if self.dpm_state is None or self.dpm_state[0] != int(scheduler.timesteps[step]):
+                raise ValueError("DPM rollout lacks history for the current callback step")
+            _, old_prediction, generator_device, rng_state = self.dpm_state
+            old_prediction = old_prediction.clone()
+            generator = torch.Generator(device=generator_device)
+            generator.set_state(rng_state.clone())
         # The callback receives x_(t-1). Never repeat the just-completed step.
-        for timestep in scheduler.timesteps[step + 1:]:
+        for index in range(step + 1, len(scheduler.timesteps)):
+            timestep = scheduler.timesteps[index]
             model_input = torch.cat([x, x]) if do_cfg else x
             model_input = scheduler.scale_model_input(model_input, timestep)
             prediction = pipe.transformer(
@@ -94,7 +124,12 @@ class CogVideoRolloutGuidance(VJEPAPhysicsGuidance):
             if do_cfg:
                 uncond, cond = prediction.chunk(2)
                 prediction = uncond + self.cfg_scale * (cond - uncond)
-            x = scheduler.step(prediction, timestep, x, eta=0.0, return_dict=False)[0]
+            if is_dpm:
+                x, old_prediction = scheduler.step(
+                    prediction, old_prediction, timestep, scheduler.timesteps[index - 1],
+                    x, eta=0.0, generator=generator, return_dict=False)
+            else:
+                x = scheduler.step(prediction, timestep, x, eta=0.0, return_dict=False)[0]
             x = x.to(prompt_embeds.dtype)
         return x.detach()
 

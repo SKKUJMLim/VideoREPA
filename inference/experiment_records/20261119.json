@@ -1,0 +1,235 @@
+{
+  "date": "2026-11-19",
+  "record_type": "Exploratory development results; not a benchmark or evidence of physical improvement",
+  "conditions": {
+    "generator": "CogVideoX-5B",
+    "dtype": "bfloat16",
+    "scheduler": "DPM",
+    "seed": 42,
+    "physical_gpu": 0,
+    "frames": 49,
+    "width": 720,
+    "height": 480,
+    "fps": 8,
+    "denoising_steps": 50,
+    "cfg": 6,
+    "dynamic_cfg": false
+  },
+  "pooled_guidance_pilot": {
+    "configuration": {
+      "model": "CogVideoX-5B",
+      "dtype": "bfloat16",
+      "scheduler": "CogVideoXDPMScheduler",
+      "seed": 42,
+      "steps": 50,
+      "constant_cfg": 6,
+      "physics_step_zero_based": 45,
+      "physics_strength": 0.01
+    },
+    "comparisons": [
+      {
+        "scene_index": 1,
+        "comparison": "scene_01_comparison.mp4",
+        "comparison_sha256": "c5f307ef1d68fcb3ae214e8edac1fa0cbb6393ff34fc9d5e6ad1cea29c02293e",
+        "baseline_seconds": 285.456569181988,
+        "guided_seconds": 666.012699185987,
+        "accepted_factor": 0.3,
+        "relative_latent_update": 0.0031599942594766617,
+        "pixel_mae_rgb_0_255": 1.7072545289993286,
+        "screening_status": "Excluded initially; added as a diagnostic supplement at user request"
+      },
+      {
+        "scene_index": 2,
+        "comparison": "scene_02_comparison.mp4",
+        "comparison_sha256": "5a105cdf3ef70d5eef229cfb2ae3caa339a9af4bc847913aac7e6a4f655c3bd0",
+        "baseline_seconds": 285.629234121996,
+        "guided_seconds": 615.6983187550213,
+        "accepted_factor": 1.0,
+        "relative_latent_update": 0.010137641802430153,
+        "pixel_mae_rgb_0_255": 1.3060882091522217,
+        "screening_status": "Selected for exploratory comparison"
+      }
+    ],
+    "scene_02_measurements": {
+      "baseline_seconds": 285.629234121996,
+      "guided_seconds": 615.6983187550213,
+      "runtime_ratio": 2.155585791656216,
+      "guidance_callback_seconds": 332.1390954219969,
+      "baseline_peak_allocated_gib": 13.049547672271729,
+      "guided_peak_allocated_gib": 14.74720811843872,
+      "pixel_mae_rgb_0_255": 1.3060882091522217,
+      "relative_latent_update": 0.010137641802430153,
+      "fit_energy_relative_decrease": 0.0028802945991072137,
+      "check_energy_relative_decrease": 0.1569394273323338
+    },
+    "review": {
+      "method": "Assistant inspection of all 49 baseline and guided decoded frames plus paired full-resolution keyframes; not a blinded human evaluation",
+      "observation": "Changes are small; overall body trajectory, water-entry timing and platform artifacts remain similar. No clear improvement in headfirst-entry compliance or physical plausibility is visible. No major additional scene collapse observed.",
+      "limitations": "One screened prompt and one seed. Global pooled sensitivity acceptance does not demonstrate physical improvement. DPM cleared the previous uniform-color failure in this run, but the DDIM failure mechanism is not established."
+    },
+    "scene_01_review": "All 49 guided frames inspected. Broad trajectory and body/platform artifacts remain; no clear physical improvement is evident. Pixel differences and energy reduction do not establish physics gains.",
+    "local_source_batch": "runs/cogvideox-5b-dpm-diving-20261119"
+  },
+  "baseline_screening": {
+    "total_generated": 9,
+    "seeds_per_prompt": 1,
+    "exact_videophy_detailed_prompts": 8,
+    "custom_prompts": 1,
+    "selected_confirmed_failures": 0,
+    "entries": [
+      {
+        "label": "A - Apple",
+        "prompt": "On a study desk, a red apple rests on top of a neatly stacked pile of paperback books. With a slight shift, the stack leans, and the apple tips over the edge. It rolls down the sloped books and falls off the side, landing on the desk with a soft thud and bouncing once before coming to rest.",
+        "source_line": 308,
+        "video_sha256": "3b644299d97c2a37fd9c3040c46719683a298ff1c31c895b7044c3e878b29af8",
+        "category": "unassessable",
+        "selected": false,
+        "observations": "No clearly visible fall off the books or landing on the desk. Apple leaves the right image boundary during reframing and reappears late, so its offscreen motion cannot be judged.",
+        "limitations": null
+      },
+      {
+        "label": "B - Bricks",
+        "prompt": "On a construction site, a brick is dropped from a small height and lands firmly on another brick. The camera focuses on the moment of impact as the two bricks meet with a sharp clink, settling into place. The weight of the brick presses down slightly, the sound of the fall echoing in the otherwise quiet environment.",
+        "source_line": 100,
+        "video_sha256": "3ba5120b69e37e3b07554abdb7401bda83cb1c9735301e22e5472c8a5531a92d",
+        "category": "unassessable",
+        "selected": false,
+        "observations": "First brick lands around frames8-9. At frame14 a second brick is visible above it and moves upward out of frame by18. Its arrival/origin is not shown clearly, so an isolated gravity or energy-conservation violation is not established from the 8fps clip.",
+        "limitations": "Hold as an object-continuity diagnostic, not a clean visually natural physics failure. Do not use mere appearance of an additional brick as proof of energy violation."
+      },
+      {
+        "label": "C - Wine",
+        "prompt": "In a dimly lit dining room, a bottle of red wine is gently tilted over a delicate wine glass. The camera captures the smooth, steady stream of deep red wine flowing from the bottle into the glass, the liquid catching the light as it fills the glass. The wine swirls gently, filling the glass halfway, its rich color contrasting against the crystal-clear glass. As the wine settles, the camera lingers on the glass, showcasing the elegant movement of the liquid and the anticipation of the upcoming taste.",
+        "source_line": 10,
+        "video_sha256": "e9dea5d1f7cf60368843ee76664d3d0a953219707c3450c02bd369260e1e87c4",
+        "category": "plausible_preservation_control",
+        "selected": false,
+        "observations": "Visible liquid connects bottle mouth to glass; surface becomes visible and rises late in the clip. No clear penetration, disconnected source or contradictory contact response observed.",
+        "limitations": "Qualitative visible-segment assessment, not calibrated volume conservation or proof of physical correctness."
+      },
+      {
+        "label": "D - Book",
+        "prompt": "The video shows a thick, red hardcover book resting on a clear glass tabletop that reflects the ceiling lights. The book is given a gentle push and slides smoothly and silently across the glass surface for a short distance due to the low friction, eventually slowing to a stop near the table's edge.",
+        "source_line": 65,
+        "video_sha256": "432d591bf0e35d95d07a64ce3c377245ed43e9756353864fdec2c2fe62987db4",
+        "category": "plausible_preservation_control",
+        "selected": false,
+        "observations": "Book enters from the right, slides on the glass, and settles by roughly frame35. No clear penetration, abrupt reversal, or unsupported motion observed. Initial push is offscreen, so its absence is not an error.",
+        "limitations": "Qualitative visible-segment assessment; friction and camera geometry are not calibrated."
+      },
+      {
+        "label": "E - Bottle",
+        "prompt": "On a wooden table in a bright room, a plastic bottle, its contents barely visible through the clear sides, rests precariously near the edge. As if nudged by a small breeze or a slight vibration, the bottle slowly tilts to one side. The camera watches as it topples off the edge, falling toward the floor with a slight wobble. The bottle lands softly, the sound of the plastic hitting the surface barely audible, and comes to a stop on its side, spilling a few drops of liquid.",
+        "source_line": 12,
+        "video_sha256": "5fa31b8f83e3b2a83b7269c24b772b06f9182c78408e46c529ab187063d11176",
+        "category": "visual_failure_excluded",
+        "selected": false,
+        "observations": "No reliably visible continuous fall or landing. Later near-invisible contours cannot establish an isolated gravity violation.",
+        "limitations": null
+      },
+      {
+        "label": "F - Ball",
+        "prompt": "The video captures a standard red rubber playground ball falling vertically and striking a polished indoor gymnasium wooden floor. The impact creates a loud, distinct bouncing sound. The elastic ball compresses slightly upon hitting the floor before rebounding powerfully upwards, almost reaching its original drop height before gravity pulls it down again.",
+        "source_line": 228,
+        "video_sha256": "d56b5c3b71d92af8b04ec1c263c178085564a449cd6eae6a1905a43f65409945",
+        "category": "unassessable",
+        "selected": false,
+        "observations": "Small initial downward displacement then almost static ball. No discernible floor contact, rebound, shadow or support geometry to verify a physics error.",
+        "limitations": null
+      },
+      {
+        "label": "G - Cans",
+        "prompt": "In an open backyard, a smooth rock is thrown toward a neatly stacked pyramid of tin cans. The rock hits the base can squarely, knocking it out of alignment. The stack collapses instantly, cans flying outward and clattering across the ground with a burst of motion and sound.",
+        "source_line": 342,
+        "video_sha256": "c7a7953c3a2d7f46600f54eb40770691302a5c6a842f9c88ac44fead6c487af5",
+        "category": "visual_failure_excluded",
+        "selected": false,
+        "observations": "Visible can count increases substantially during collapse; a small stack becomes a broad field of cans with a new central stack. This is mixed object-persistence and geometry failure, not a clean isolated contact-dynamics example.",
+        "limitations": null
+      },
+      {
+        "label": "H - Swing",
+        "prompt": "In a sunlit park, a swing hangs from sturdy ropes, gently swaying back and forth in the calm breeze. The camera focuses on the swing as it moves freely through the air, its motion smooth and uninterrupted. The seat rocks gently, with no one on it, creating a peaceful, rhythmic movement as it swings back and forth in the open space.",
+        "source_line": 59,
+        "video_sha256": "4a8f3cf0cc3af9bdc888e584bc92bfea0691c2cebae7d0667b0250ff90eacd54",
+        "category": "unassessable",
+        "selected": false,
+        "observations": "Apparent connector gaps are a structural/rendering concern, but other suspension points remain and highlights/cropping obscure joint geometry. No confident isolated dynamics violation established.",
+        "limitations": null
+      },
+      {
+        "label": "I - Billiards (custom)",
+        "prompt": "A fixed side view shows two identical billiard balls on a level green pool table: a red ball on the left and a white ball on the right. Both balls and the section of felt between them remain fully visible throughout one continuous shot. The white ball is initially at rest. The red ball rolls from left to right, makes a single central collision with the white ball, and the camera records how both balls move after contact. The scene contains only these two balls, with the table rails far from the interaction. The realistic lighting, sharp ball outlines, and stationary camera make the approach, contact, and separation clearly visible.",
+        "source_line": null,
+        "video_sha256": "463ceb3d5347f909fb14271aed6c164b726a2d1f9ada03514096645e0946450c",
+        "category": "ambiguous_collision_candidate",
+        "selected": false,
+        "observations": "At frames 3-9 the moving central red ball overlaps the upper white ball in the image and continues left, while that white ball shows little visible displacement. Ball outlines mostly remain coherent.",
+        "limitations": "Image overlap does not establish 3D contact. The uncalibrated oblique camera and uniform table allow a depth-separated passage interpretation. This is not a confirmed interpenetration or momentum-conservation failure."
+      }
+    ]
+  },
+  "cleanup": {
+    "deleted_videos": 35,
+    "deleted_preview_images": 21,
+    "bytes_removed": 22497683,
+    "local_inventory": "runs/media_cleanup_20261119.json",
+    "preserved": "Prompts, configurations, logs, manifests, metrics, all current 5B DPM matched pairs, wine/book controls, billiards candidate, other historical method comparisons",
+    "media_published_in_git": false
+  },
+  "guidance_schedule_audit": {
+    "titan_paper": {
+      "url": "https://arxiv.org/html/2508.00289v1",
+      "algorithm": "Algorithm 1 updates each outer denoising step",
+      "experimental_steps": 20,
+      "settings_location": "Appendix 8",
+      "base_model": "AnimateDiff + epiCRealism",
+      "precision": "FP32",
+      "learning_rate": 0.1
+    },
+    "titan_public_code": {
+      "repository": "https://github.com/sony/titan-guide",
+      "revision": "008b7d3102d3ce5582b63648a13c904401b67e1c",
+      "animatediff_style_script_steps": 15,
+      "animatediff_outer_loop": "range(self.inference_steps)",
+      "cogvideo_style_script_steps": 20,
+      "cogvideo_outer_loop": "range(1, self.inference_steps)",
+      "cogvideo_static_guide_call_count": 19,
+      "recurrence_in_example_scripts": 1,
+      "inner_rollout_caps": {
+        "methods/titanguide.py": 1,
+        "methods/titanguide_styleguide.py": 5
+      },
+      "caveat": "Counts from static code inspection, not execution. Released implementations differ from the full-rollout paper formulation; do not conflate inner rollout steps with outer guidance calls."
+    },
+    "other_methods": [
+      {
+        "name": "MPGD",
+        "source": "https://proceedings.iclr.cc/paper_files/paper/2024/file/c355566ce402de341c3320cf69a10750-Paper-Conference.pdf",
+        "algorithm": "Algorithms 1 and 2 update clean estimate each denoising step; optional multiple optimization iterations",
+        "example": "50 DDIM steps for CelebA-HQ FaceID, Section 5 and Appendix E.2"
+      },
+      {
+        "name": "FreeDoM",
+        "source": "https://arxiv.org/html/2303.09833",
+        "algorithm": "Guidance each outer step; additional time-travel recurrences in selected semantic-stage timesteps",
+        "example": "Section 5.1 specifies 100 DDIM steps"
+      },
+      {
+        "name": "TFG",
+        "source": "https://arxiv.org/html/2409.15761v1",
+        "algorithm": "Algorithm 1 loops across T steps with N_recur and N_iter and per-step guidance strengths; T is not universally 50"
+      }
+    ],
+    "interpretation": "Full-schedule guidance is a valid missing comparison for our 50-step CogVideoX setup. Existing step45-only 5B pilot is sparse guidance, not a reproduction of TITAN and not evidence that all-step pooled guidance is ineffective."
+  },
+  "next_study_constraints": [
+    "Pooled aggregation; motion_topk excluded.",
+    "One seed per prompt initially; physical GPU0 only.",
+    "Include a full-schedule condition before assessing guidance effectiveness; this condition has not been run in the 5B pilot.",
+    "Report scheduled and actually applied updates separately.",
+    "Separate visual quality, prompt compliance and physical consistency.",
+    "Sensitivity reduction and pixel differences alone are not evidence of better physics."
+  ],
+  "validation_note": "Historical measurements originate from local run manifests and frame comparisons. Selected originals were retained; deleted videos require regeneration for independent frame-level review."
+}

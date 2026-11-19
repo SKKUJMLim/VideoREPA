@@ -20,6 +20,18 @@
   intentional, not a defect; do not replace this objective with prediction
   error without a new user instruction. Sensitivity as a physical anomaly
   signal is a hypothesis to validate, not an established physical reward.
+- On 2026-11-19 the user explicitly excluded `motion_topk` from upcoming
+  experiments and requested `pooled` aggregation. Keep the current guidance
+  study pooled (mean token responses before squaring); do not substitute
+  token top-k, motion top-k, token-wise mean energy, or event-local energy.
+  Preserve historical results and defer event variants until separately resumed.
+- Guidance schedule audit (2026-11-19): TITAN-Guide Algorithm 1 applies an
+  update at each outer denoising step; Appendix 8 specifies 20 steps for its
+  AnimateDiff experiments. Our 5B step-45-only pilot is a sparse diagnostic,
+  not a reproduction or evidence against full-schedule guidance. Include a
+  full-schedule pooled condition in the next schedule study and report actual
+  accepted updates separately from scheduled calls. Distinguish outer guidance
+  frequency, inner rollout length, and repeated optimization within a step.
 - Freeze model parameters while preserving the required input derivatives in
   autograd implementations. Distinguish finite-difference latent guidance from
   direct autograd; do not describe one as an equivalent reproduction of the
@@ -31,6 +43,16 @@
 - The specification targets CogVideoX-5B. Existing VideoREPA runs inspected in
   this session use CogVideoX-2B and are development evidence, not 5B results.
   Do not silently change checkpoints or relabel historical runs.
+- On 2026-11-19 the user explicitly requested CogVideoX-5B experiments. Use
+  `inference/configs/cogvideox_5b_baseline.json` (pinned revision, BF16) and
+  separate 5B run directories and labels. Start with the two exact user-provided
+  diving prompts. Screen the baseline outputs before the guidance sweep; the
+  5B driver requires a recorded baseline review, not additional user approval.
+- The 5B configuration now explicitly selects DPM after the first DDIM baseline
+  batch failed visual screening. Preserve that historical batch. DPM rollouts
+  must clone the callback's previous clean prediction and main generator state,
+  reproduce the untouched continuation, and use common future noise for all
+  candidates without advancing the main generator. Constant CFG remains 6.
 - Compare unguided, global, and event guidance under matched conditions and
   report physical plausibility, visual quality, temporal consistency, runtime,
   and memory separately. A lower sensitivity energy or a nonzero latent update
@@ -64,6 +86,27 @@
 
 # CogVideoX prompt protocol
 
+- On 2026-11-19 the user requested deletion of unnecessary generated videos.
+  Rejected screening media, failed 5B DDIM media, and excluded domino/cloth
+  media were pruned; see `runs/media_cleanup_20261119.json` and per-batch
+  `media_cleanup.json`. Preserve their prompts, configurations, logs and
+  metrics as historical records. Earlier instructions to preserve historical
+  runs do not require retaining or regenerating this explicitly deleted media.
+
+- The current priority (2026-11-19) is finding visually natural 5B baselines
+  with clear physical errors. Use one seed per prompt initially, as explicitly
+  requested; do not spend the screening budget on a multi-seed sweep. Separate
+  physical violations from prompt noncompliance, visual collapse, and events
+  that cannot be judged. Select by visible evidence, not our sensitivity score.
+  Retain physically plausible natural outputs as preservation controls.
+
+- On 2026-11-19 the user excluded domino-chain and wet-cloth-wringing scenes
+  from further development experiments because baseline videos were visibly
+  unnatural. See `inference/configs/scene_exclusions.json`. Preserve completed
+  runs as historical diagnostics; do not rerun these scenes or include them in
+  the selected development showcase. Screen baseline scene/action quality before
+  allocating further guidance sweeps. Record selection reasons and distinguish
+  this screened development set from an unfiltered benchmark evaluation.
 - As requested on 2026-11-19, primarily select exact prompts from
   `inference/videophy_detailed.txt`. Record source line numbers and hashes.
   Prefer diverse non-ball scenes; do not substitute custom or VideoPhy2 prompts

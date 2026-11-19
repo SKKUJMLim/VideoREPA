@@ -1,5 +1,6 @@
-"""Download the original CogVideoX-2B weights at the baseline's pinned revision."""
+"""Download original CogVideoX weights at the selected config's pinned revision."""
 
+import argparse
 import json
 from pathlib import Path
 
@@ -8,7 +9,10 @@ from huggingface_hub import snapshot_download
 
 def main():
     root = Path(__file__).resolve().parents[1]
-    config = json.loads((root / "inference/configs/cogvideox_2b_baseline.json").read_text())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", type=Path, default=root / "inference/configs/cogvideox_2b_baseline.json")
+    args = parser.parse_args()
+    config = json.loads(args.config.read_text())
     target = root / config["model_path"]
     snapshot_download(
         repo_id=config["model_id"],

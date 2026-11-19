@@ -1,0 +1,7 @@
+{
+  "repository": "https://github.com/SKKUJMLim/CogVideo",
+  "revision": "7256c9046f485ed641af760d912275dac4a02090",
+  "path": "inference/physics_guidance.py",
+  "upstream_sha256": "65671890d8ca2463ddc35f0c434b367c19618d2cd22e938f42fed66d37f9e35f",
+  "adaptation": "Move optional HF imports into upstream constructor; adapter supplies existing native FP32 encoder and deterministic DDIM rollout."
+}

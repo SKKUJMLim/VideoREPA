@@ -1,0 +1,55 @@
+{
+  "protocol": "fixed_detailed_v1",
+  "prompt_file_sha256": "529e377537d9e009e16716ff021290881848c735fba200b18faf709aa62072f4",
+  "entries": [
+    {
+      "display_name": "Bottle falling",
+      "phenomenon": "gravity and rigid-body contact",
+      "original_caption": "Bottle topples off the table.",
+      "prompt": "On a wooden table in a bright room, a plastic bottle, its contents barely visible through the clear sides, rests precariously near the edge. As if nudged by a small breeze or a slight vibration, the bottle slowly tilts to one side. The camera watches as it topples off the edge, falling toward the floor with a slight wobble. The bottle lands softly, the sound of the plastic hitting the surface barely audible, and comes to a stop on its side, spilling a few drops of liquid.",
+      "source": "inference/videophy_detailed.txt",
+      "line_1based": 12,
+      "source_sha256": "34f5e7054c36744711435b1d6e199038b9ad861caf06b84c8bfeb61d1197dfcc",
+      "token_count_including_special_tokens": 124,
+      "provenance": "official_repository_prompt"
+    },
+    {
+      "display_name": "Domino chain",
+      "phenomenon": "sequential contact and causal propagation",
+      "original_caption": "Dominoes toppling one after another on the table.",
+      "prompt": "On a smooth tabletop, a long line of evenly spaced dominoes stands upright. As the first is nudged forward, it tips and strikes the next, initiating a cascading chain reaction. Each tile clicks sharply as it falls against its neighbor, the sequence continuing fluidly until the last domino drops.",
+      "source": "inference/videophy_detailed.txt",
+      "line_1based": 322,
+      "source_sha256": "34f5e7054c36744711435b1d6e199038b9ad861caf06b84c8bfeb61d1197dfcc",
+      "token_count_including_special_tokens": 75,
+      "provenance": "official_repository_prompt"
+    },
+    {
+      "display_name": "Wringing wet cloth",
+      "phenomenon": "deformation and solid-fluid interaction",
+      "original_caption": "Hands wring out water from a soaked cloth.",
+      "prompt": "Over a utility sink in a well-lit laundry room, a pair of hands firmly grips a thick, waterlogged cloth. As the hands twist in opposite directions, water streams out of the fabric, falling in clear rivulets into the sink below. The cloth tightens with each squeeze, and droplets fly off from the edges, catching the light as they scatter. The wet fabric slowly becomes lighter and less saturated with each wring.",
+      "source": "inference/videophy_detailed.txt",
+      "line_1based": 135,
+      "source_sha256": "34f5e7054c36744711435b1d6e199038b9ad861caf06b84c8bfeb61d1197dfcc",
+      "token_count_including_special_tokens": 101,
+      "provenance": "official_repository_prompt"
+    },
+    {
+      "display_name": "Paper folding",
+      "phenomenon": "deformation and persistent object identity",
+      "original_caption": "Hand folds the paper.",
+      "prompt": "On a clean table surface, a hand gently grips a sheet of paper and folds it in half. The edges are aligned neatly, and the crease is pressed firmly along the fold. The camera focuses on the clean motion, highlighting the subtle texture of the paper as it's transformed into a compact form.",
+      "source": "inference/videophy_detailed.txt",
+      "line_1based": 286,
+      "source_sha256": "34f5e7054c36744711435b1d6e199038b9ad861caf06b84c8bfeb61d1197dfcc",
+      "token_count_including_special_tokens": 76,
+      "provenance": "official_repository_prompt"
+    }
+  ],
+  "notes": [
+    "Same detailed prompt for baseline and guidance.",
+    "Prompt selection fixed before results; retain all accepted and rejected updates.",
+    "Qualitative diversity extension, not a benchmark score."
+  ]
+}

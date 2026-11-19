@@ -9,6 +9,7 @@ logs/
 output*/
 # test*
 venv
+T2V_cogvideox/
 **/.swp
 **/*.log
 log*.txt

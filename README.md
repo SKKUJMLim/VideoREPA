@@ -158,6 +158,156 @@ cd ./finetune/diffusers
 pip install -e .
 ```
 
+### Original CogVideoX-2B baseline
+
+From the repository root, activate the local environment and download the pinned
+original checkpoint:
+
+```bash
+source T2V_cogvideox/bin/activate
+python inference/download_cogvideox_baseline.py
+
+# Use physical GPU 0 for this project's experiments.
+CUDA_VISIBLE_DEVICES=0 python inference/cogvideox_baseline.py --limit 1
+
+# Run all development prompts with multiple seeds.
+CUDA_VISIBLE_DEVICES=0 python inference/cogvideox_baseline.py --seeds 42 43 44
+```
+
+The runner uses the original `CogVideoXPipeline` with FP16 weights, the checkpoint's
+scheduler, 50 denoising steps, constant CFG=6, 49 frames at 720×480, and 8 fps.
+Settings are in `inference/configs/cogvideox_2b_baseline.json`. The prompts in
+`inference/prompts/physics_baseline_detailed.txt` are fixed, detailed development
+examples, not an official evaluation benchmark. Each describes the subject,
+action, setting, lighting, framing, and camera behavior. These prompts were
+written before evaluating the detailed-prompt outputs and are reused verbatim
+across methods and seeds; the runner performs no automatic prompt expansion.
+Keep prompts fixed when comparing guidance methods. The original short prompts
+remain in `inference/prompts/physics_baseline.txt` for a separate prompt-length
+comparison using `--prompts-file inference/prompts/physics_baseline.txt`.
+`--prompt "..."` supplies one exact custom prompt without rewriting. The manifest
+records the prompt protocol, exact prompts, and their SHA-256 hash. A custom
+prompt or custom prompt file is labeled separately from the default protocol.
+
+Each run creates a new directory under `runs/cogvideox-2b/` containing MP4 files and
+`manifest.json` with prompts, seeds, checkpoint revision, scheduler configuration,
+software versions, generation times, output hashes, and peak PyTorch GPU memory.
+Model loading and MP4 export times are recorded separately. The first sample can
+include CUDA warm-up overhead; timings are not a warmed-up performance benchmark.
+Fixed seeds support controlled comparisons, but do not guarantee identical videos
+across hardware or software versions. Model CPU offload and VAE tiling/slicing are
+enabled by default; keep these settings consistent across compared runs.
+
+Use `--help` for options, including `--offload none` and a new `--output-dir`.
+The checkpoint and generated runs are excluded from Git.
+
+### Physics-guided CogVideoX prototype
+
+The slides define the main method. The original CogVideo final-rollout code is
+kept as an ablation; see the [implementation comparison and review](inference/METHOD_REVIEW.md)
+for differences, fixes, and validation limits.
+
+This implements the research-note pipeline: frozen V-JEPA2 features → temporal
+boundary scores → temporal NMS → Gaussian temporal masks → denoising latent
+corrections. `baseline`, `global-guidance`, and `event-guidance` share the same
+runner and generation settings. Use the same exact VideoPhy prompt and seed for
+each method:
+
+```bash
+source T2V_cogvideox/bin/activate
+python inference/download_physics_encoder.py
+
+# Keep CogVideoX and V-JEPA2 on physical GPU 0.
+CUDA_VISIBLE_DEVICES=0 python inference/cogvideox_baseline.py \
+  --method event-guidance --world-device cuda:0 \
+  --prompt "$(sed -n '17p' inference/videophy_detailed.txt)" --seeds 42
+```
+
+Replace `event-guidance` with `global-guidance` for guidance without the temporal
+mask, or with `baseline` for the original generator. V-JEPA2 uses the official
+ViT-L target encoder and a pinned source revision. The setup script records the
+checkpoint URL, file size, and SHA-256. No encoder, VAE, or generator weights are
+trained.
+
+The slides do not specify a scalar Jacobian reduction or all numerical details.
+This is an explicit **prototype**, not a validated reproduction of unpublished
+code. Its scalar energy is a finite-difference Rademacher estimate of the squared
+Frobenius norm of the globally pooled encoder Jacobian, divided by output
+dimension. The latent update subtracts the RMS-normalized energy gradient,
+weighted by the temporal mask. `energy_reduction=local` is an optional ablation
+that measures sensitivity before temporal pooling; the default `global` retains
+the original globally pooled energy and masks only its gradient.
+
+Parameters are in `inference/configs/physics_guidance.json`. Initial development
+defaults use 16 uniformly sampled frames, a 256-pixel V-JEPA2 crop, half-resolution
+VAE decoding **only for guidance**, one finite-difference probe, strength 0.005,
+and corrections at zero-based steps 30 and 40 of a 50-step run. The VAE backward
+path uses FP32, then restores the baseline FP16 dtype for final video decoding.
+Decoder activations and causal caches are offloaded to CPU without detaching
+their gradients. This uses host RAM and adds CPU/GPU transfer overhead.
+The half-resolution 49-frame backward test used over 130 GiB of host memory;
+this is a resource-intensive development prototype. A smaller `decode_scale`
+reduces memory use but also changes the video used to compute the energy.
+The denoiser output is detached when differentiating the predicted clean video;
+the VAE, preprocessing, and world encoder remain differentiable with respect to
+the latents. These are approximations and unvalidated hyperparameters. A final
+video still has the baseline resolution and frame count. Guidance currently
+supports the native DDIM scheduler with model CPU offload or no offload.
+
+Each run records these choices in `manifest.json`. Per-video `guidance_*.jsonl`
+files record event scores, selected frame positions, temporal masks, energy,
+gradient and update magnitudes, probe seeds, and guidance time. An applied update
+or lower energy does not establish improved physical plausibility; evaluate with
+independent judgments and metrics. Event selection uses feature change as a
+heuristic and does not itself detect physical violations. The generation loop
+still evaluates all frames; temporal masking alone is not a speedup.
+
+Run the mathematical checks without downloading weights or using a GPU:
+
+```bash
+python -m unittest discover -s inference/tests -v
+```
+
+### Current inference research checkpoint (2026-11-19)
+
+This local research extension uses frozen V-JEPA2 encoder sensitivity as an
+experimental guidance objective. Its physical validity remains unproven.
+CogVideoX-2B runs are development experiments; the research specification's
+CogVideoX-5B target has not been evaluated here. See [AGENTS.md](AGENTS.md) for
+the current GPU, prompt, and methodology constraints.
+
+- Prefer exact entries from `inference/videophy_detailed.txt`, recording source
+  lines and hashes. Compare baseline and guidance with identical prompts, seeds,
+  checkpoints, and generation settings. Historical short-prompt runs follow a
+  different protocol.
+- `checked-rollout` evaluates sensitivity after completing the remaining DDIM
+  steps, estimates latent directions by finite differences, and accepts bounded
+  updates only when both fit and separate check probes reduce energy. Rejected
+  candidates leave the latent unchanged. These checks do not measure physics.
+- `inference/scripts/run_checked_comparison.py` and
+  `run_diverse_checked_comparison.py` generate matched comparisons. The
+  `run_guidance_response_pilot.py` diagnostic varies timing, repetition, and
+  magnitude on two non-ball VideoPhy prompts. These queues use physical GPU 0,
+  a shared project lock, a memory availability check, and pinned source hashes.
+- `inference/scripts/audit_guidance_contract.py` checks encoder/input contracts;
+  `screen_sensitivity.py` measures energy stability and forward costs on saved
+  videos. Guidance energy, pixel changes, physical plausibility, and visual
+  quality must be interpreted separately.
+
+The queue scripts are research harnesses for this workspace. Some preparation
+paths and prompt provenance reference historical files under `runs/`; those
+artifacts must be available to reproduce the corresponding preparation step.
+Run manifests, logs, videos, checkpoints, and the local Python environment remain
+excluded from Git. The historical audit documents preserve their original run
+settings, including older GPU assignments; they do not override current policy.
+
+Methodology references include [VideoREPA](https://arxiv.org/abs/2505.23656) for
+relational alignment and detailed-prompt evaluation, and
+[TITAN-Guide](https://arxiv.org/abs/2508.00289) for forward-mode directional
+guidance. The current finite-difference rollout implementation is not a
+TITAN-Guide reproduction, and neither reference validates the sensitivity energy
+used here. No TITAN-Guide implementation is included in this checkpoint.
+
 ### Dataset download
 Download the [OpenVid](https://github.com/NJU-PCALab/OpenVid-1M) dataset used in VideoREPA. We use parts 30–49 and select subsets containing 32K and 64K videos, respectively. The corresponding CSV files are located in `./finetune/openvid/`.
 

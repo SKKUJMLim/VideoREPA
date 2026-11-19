@@ -1,0 +1,59 @@
+{
+  "protocol": "fixed_detailed_v1",
+  "paper": "https://papers.nips.cc/paper_files/paper/2025/file/b1d4973f5d21708abef3cd6f17d842c8-Paper-Conference.pdf",
+  "sections": [
+    "4.2",
+    "E"
+  ],
+  "prompt_file_sha256": "5c6d1f3a3be6ea6f3a7e42f206b5f04a1f9a5babc050639913b84f7c23780b27",
+  "entries": [
+    {
+      "scene": "bounce",
+      "source": "inference/videophy_detailed.txt",
+      "source_sha256": "34f5e7054c36744711435b1d6e199038b9ad861caf06b84c8bfeb61d1197dfcc",
+      "line_1based": 228,
+      "prompt": "The video captures a standard red rubber playground ball falling vertically and striking a polished indoor gymnasium wooden floor. The impact creates a loud, distinct bouncing sound. The elastic ball compresses slightly upon hitting the floor before rebounding powerfully upwards, almost reaching its original drop height before gravity pulls it down again.",
+      "provenance": "official_repository_prompt",
+      "original_input": "Ball bounces off the floor.",
+      "token_count_including_special_tokens": 73
+    },
+    {
+      "scene": "billiards",
+      "source": "inference/videophy2.csv",
+      "source_sha256": "c3a19c20a38cf8b64de1bfcbda0bf01ff1423c7f676d04d31685866a82c22fbb",
+      "data_row_1based": 181,
+      "column": "upsampled_caption",
+      "prompt": "In a dimly lit, intimate billiard room, the camera captures a close-up of a sleek, dark green billiard ball poised on a rich, dark green felt table. The atmosphere is charged with anticipation as the ball, illuminated by soft, warm lighting, remains still, awaiting its fate. Suddenly, a swift, precise cue strike sends the ball into a graceful arc, its trajectory marked by a subtle blur of motion. As it rolls across the felt, the camera maintains a steady focus, revealing the intricate patterns of the table's surface. The ball's path is punctuated by a gentle collision with another stationary ball, causing it to ricochet and continue its journey, each movement echoing the rhythm of the game. The scene is devoid of distractions, allowing the viewer to fully immerse in the elegant dance of physics and skill, where every subtle shift in momentum tells a story of precision and control.",
+      "provenance": "official_repository_prompt",
+      "original_input": "A billiard ball is struck and rolls across a felt-covered pool table, hitting another ball.",
+      "token_count_including_special_tokens": 220
+    },
+    {
+      "scene": "bucket_spill",
+      "source": "inference/videophy2.csv",
+      "source_sha256": "c3a19c20a38cf8b64de1bfcbda0bf01ff1423c7f676d04d31685866a82c22fbb",
+      "data_row_1based": 430,
+      "column": "upsampled_caption",
+      "prompt": "In a serene outdoor setting, a large, rustic wooden bucket brims with crystal-clear water, its surface glistening under the soft, golden-hour glow. The camera, positioned at a low angle, captures the bucket's sturdy handle and the gentle curve of its rim, creating a sense of anticipation. As the scene unfolds, the bucket tilts slightly, and a cascade of water begins to pour forth, each droplet glinting like a tiny gem. The water flows gracefully, forming a shimmering arc that splashes onto the earth, creating a mesmerizing ripple effect. The camera remains static, allowing the viewer to fully appreciate the dynamic interplay of light and water, as the bucket's contents gradually diminish, leaving behind a glistening trail that speaks to the beauty of nature's simplicity.",
+      "provenance": "official_repository_prompt",
+      "original_input": "A bucket filled with water tips over, and the water splashes and spills onto the ground.",
+      "token_count_including_special_tokens": 195
+    },
+    {
+      "scene": "pouring_water",
+      "source": "runs/checked-rollout-comparison-20261118/prompts.txt",
+      "source_sha256": "dcf9bb6743b3c8222fdf64e3c0db5efd70a7017068738dee0f106905fd51b4eb",
+      "line_1based": 4,
+      "prompt": "A fixed close side view of a transparent glass jug above a clear empty drinking glass on a wooden table. A hand gently tilts the jug, pouring a continuous narrow stream of blue-tinted water into the glass. The water level in the glass rises steadily as the jug empties. The hand then returns the jug upright and the stream stops. The jug, falling stream, and entire glass remain visible in the center of the image. Dark plain background, normal speed, one continuous shot without camera movement.",
+      "provenance": "custom_detailed_prompt",
+      "original_input": "A fixed close side view of a transparent glass jug above a clear empty drinking glass on a wooden table. A hand gently tilts the jug, pouring a continuous narrow stream of blue-tinted water into the glass. The water level in the glass rises steadily as the jug empties. The hand then returns the jug upright and the stream stops. The jug, falling stream, and entire glass remain visible in the center of the image. Dark plain background, normal speed, one continuous shot without camera movement.",
+      "token_count_including_special_tokens": 121
+    }
+  ],
+  "notes": [
+    "Use identical prompts for baseline and guidance.",
+    "Three benchmark scenes and one custom scene; not an aggregate benchmark evaluation.",
+    "Existing short-prompt outputs cannot serve as matched baselines for these prompts.",
+    "Prompt expansion does not establish physical correctness."
+  ]
+}

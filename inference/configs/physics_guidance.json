@@ -1,0 +1,21 @@
+{
+  "world_source": "ckpt/vjepa2-source",
+  "world_revision": "204698b45b3712590f06245fbfba32d3be539812",
+  "world_checkpoint": "ckpt/vjepa2-vitl.pt",
+  "world_checkpoint_url": "https://dl.fbaipublicfiles.com/vjepa2/vitl.pt",
+  "world_frames": 16,
+  "crop_size": 256,
+  "guidance_steps": [30, 40],
+  "strength": 0.005,
+  "decode_scale": 0.5,
+  "difference_epsilon": 0.01,
+  "difference_probes": 1,
+  "probe_seed": 12345,
+  "energy_reduction": "global",
+  "boundary_radius": 1,
+  "top_k": 2,
+  "nms_radius": 1,
+  "temporal_sigma": 1.0,
+  "minimum_event_score": 0.0,
+  "backward_scale": 1.0
+}

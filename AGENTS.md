@@ -11,6 +11,21 @@
 
 # Research specification
 
+- Latest backbone direction (2026-11-19): the user wants to apply our method
+  to pretrained Wan2.1-T2V-1.3B after reviewing DreamWorld (arXiv:2603.00466).
+  Prioritize this as the next backbone; retain CogVideoX as historical evidence
+  and a later cross-backbone comparison. Use original Wan-AI T2V weights, not
+  DreamWorld fine-tuned weights, Wan-Fun, or VACE. Keep training-free frozen
+  V-JEPA2 pooled sensitivity, physical GPU0 and one seed per prompt.
+  See `inference/experiment_records/wan21_transition_20261119.json` for the
+  audited checkpoint and migration protocol; it is not an implemented runner.
+  The current editable Diffusers installation lacks WanPipeline. Prepare an
+  isolated Wan environment rather than upgrading the working CogVideoX stack.
+  The separate runtime is `T2V_wan21`; install its pinned dependencies from
+  `requirements-wan21.lock`. Never install those into `T2V_cogvideox`.
+  Audit flow prediction, sigma indexing, BCTHW latents, channel-wise VAE
+  normalization and scheduler continuation before transferring guidance.
+
 - The user's research specification is in
   `/home/jm.lim/.codex/attachments/5ab8c754-c230-454a-bfae-2d70de85e827/Pasted text.txt`.
   Read it when resolving methodology questions. Treat its reported historical

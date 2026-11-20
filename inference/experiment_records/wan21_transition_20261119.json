@@ -1,0 +1,143 @@
+{
+  "date": "2026-11-19",
+  "status": "isolated_environment_prepared_port_not_implemented",
+  "weights_downloaded": false,
+  "wan_generation_started": false,
+  "reference": {
+    "title": "DreamWorld: Unified World Modeling in Video Generation",
+    "url": "https://arxiv.org/html/2603.00466v2",
+    "version": "v2, 2026-10-12",
+    "code": "https://github.com/ABU121111/DreamWorld",
+    "code_revision": "9bb879041c2446b4ef0edfe125b8a2c9d8e1a8cc",
+    "training": "Expanded projection layers and LoRA; 32k WISA videos, 2000 steps. Not a training-free method.",
+    "reported_generation": {
+      "height": 480,
+      "width": 832,
+      "frames": 81,
+      "denoising_steps": 50,
+      "scheduler": "FlowMatchEulerDiscreteScheduler",
+      "text_guidance_weight": 5
+    },
+    "published_metrics": {
+      "VideoPhy_PC": {
+        "Wan21_pretrained": 21.2,
+        "DreamWorld": 26.2
+      },
+      "VBench2_Physics": {
+        "Wan21_pretrained": 55.85,
+        "DreamWorld": 55.07
+      }
+    },
+    "metric_interpretation": "Reported physics gains are benchmark-dependent; do not imply improvement on every physics metric.",
+    "fps_note": "Released inference script defaults to 30 export fps; paper setup inspected does not specify export fps. Official Wan examples use 16. Freeze a documented choice and match it across our pairs.",
+    "cfg_note": "DreamWorld Eq.11 uses conditional + w_text*(conditional-unconditional), whereas standard pipeline CFG uses unconditional + guidance_scale*(conditional-unconditional). Verify implementation conventions before claiming exact matching."
+  },
+  "target_checkpoint": {
+    "model_id": "Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+    "revision": "0fad780a534b6463e45facd96134c9f345acfa5b",
+    "pipeline": "WanPipeline",
+    "transformer": "WanTransformer3DModel",
+    "vae": "AutoencoderKLWan",
+    "checkpoint_scheduler": "UniPCMultistepScheduler",
+    "prediction_type": "flow_prediction",
+    "use_flow_sigmas": true,
+    "flow_shift": 3.0,
+    "channels": 16,
+    "weights_policy": "Original pretrained T2V only; frozen parameters. No DreamWorld LoRA or VACE/Wan-Fun substitution."
+  },
+  "local_environment": {
+    "existing_diffusers": "0.33.0.dev0, editable fork without WanPipeline",
+    "policy": "Use a separate Wan environment; preserve existing CogVideoX stack.",
+    "venv": "T2V_wan21",
+    "python": "3.10.22",
+    "torch": "2.6.0+cu124",
+    "diffusers": "0.35.1",
+    "transformers": "4.51.3",
+    "dependency_lock": "requirements-wan21.lock",
+    "validation_script": "inference/scripts/check_wan21_environment.py",
+    "validation_report": "runs/wan21-environment-20261119/validation.json",
+    "validation_scope": "Tiny random Wan and V-JEPA2 input-gradient checks on CPU; GPU0 BF16 matrix autograd. No pretrained Wan pipeline inference.",
+    "cogvideox_environment_preserved": true,
+    "gpu": 0
+  },
+  "method_constraints": {
+    "world_encoder": "Frozen V-JEPA2 vision encoder; predictor not used",
+    "energy": "pooled representation sensitivity",
+    "aggregation": "pooled",
+    "motion_topk": false,
+    "seeds": [
+      42
+    ],
+    "include_full_schedule_guidance": true,
+    "full_schedule_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49
+    ],
+    "scope": "Model-agnostic extension remains a hypothesis until guidance is validated on each backbone."
+  },
+  "port_requirements": [
+    "Implement a separate Wan runner and adapter; existing CogVideoX runner rejects this family.",
+    "Use actual scheduler sigmas for flow clean estimate z0_hat = z_sigma - sigma*v; do not reuse CogVideoX v-prediction/alpha formulas.",
+    "Wan latent layout B,C,T,H,W differs from CogVideoX B,T,C,H,W.",
+    "Decode Wan latents using its channel-wise latents_mean/latents_std normalization.",
+    "For any rollout, match active sigma index, solver history and stochastic state. Euler and checkpoint-native UniPC must be explicitly distinguished.",
+    "Keep baseline and guided runs identical in checkpoint, scheduler, prompt, negative prompt, seed, resolution, frames and fps.",
+    "Measure VAE decode, encoder and per-step guidance costs before assuming a smaller transformer makes all-step guidance inexpensive."
+  ],
+  "next_sequence": [
+    "Download pinned original Wan checkpoint into the prepared isolated environment's workflow.",
+    "Validate baseline and zero-strength guidance equivalence; freeze inference protocol.",
+    "Screen a small number of exact videophy_detailed prompts with seed42, excluding domino and wet cloth.",
+    "On an assessable failure candidate, compare baseline with pooled guidance scheduled at all 50 steps; retain an already-plausible preservation control.",
+    "Record applied updates, visual quality, physical-event evidence, runtime and memory."
+  ],
+  "comparison_policy": "DreamWorld is a trained reference, not a matched training-free baseline. Compare primarily against our own unguided Wan under matched settings. Published benchmark numbers cannot be directly compared to a selected detailed-prompt development subset."
+}

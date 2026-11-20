@@ -232,6 +232,37 @@ benchmark result. Upcoming guidance comparisons use pooled aggregation, exclude
 `motion_topk`, and should include an all-step condition. The late-step pilot is
 not a reproduction of TITAN-Guide's per-step guidance algorithm.
 
+### Isolated Wan2.1 environment
+
+Wan2.1 uses `T2V_wan21`, separately from the existing CogVideoX environment and
+its editable Diffusers fork. From the repository root, recreate and activate it:
+
+```bash
+uv venv --python 3.10 --managed-python T2V_wan21
+uv pip sync --python T2V_wan21/bin/python --index-strategy unsafe-best-match requirements-wan21.lock
+source T2V_wan21/bin/activate
+export CUDA_VISIBLE_DEVICES=0
+```
+
+The runtime pins PyTorch 2.6.0/CUDA 12.4, Diffusers 0.35.1 and Transformers
+4.51.3. Direct dependencies are in `requirements-wan21.in`; the lock file also
+pins transitive dependencies. Do not install these into `T2V_cogvideox` or
+install `finetune/diffusers` into the Wan environment.
+
+Validate imports, frozen-model input gradients and GPU 0 BF16 autograd with:
+
+```bash
+python inference/scripts/check_wan21_environment.py --cuda \
+  --output runs/wan21-environment-20261119/validation.json
+```
+
+The check requires the existing native source in `ckpt/vjepa2-source` (prepared
+by `inference/download_physics_encoder.py`). It uses tiny randomly initialized
+Wan and V-JEPA2 models on CPU and a small CUDA matrix operation. It does not
+download Wan weights, generate video, or validate the full guidance pipeline.
+The Wan runner and guidance adapter remain to be implemented; see
+`inference/experiment_records/wan21_transition_20261119.json` for the protocol.
+
 ### Physics-guided CogVideoX prototype
 
 The slides define the main method. The original CogVideo final-rollout code is

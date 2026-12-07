@@ -1,0 +1,82 @@
+{
+  "recorded_at_utc": "2026-11-27T08:15:52.610466+00:00",
+  "scope": "Completed bounded offline perturbation-sensitivity experiment explicitly authorized after previous research stop.",
+  "total_existing_videos": 50,
+  "unique_development_prompts": 18,
+  "controls": 36,
+  "total_input_variants": 86,
+  "forward_probe_evaluations": 2064,
+  "primary": {
+    "epsilon": 0.01,
+    "input_space": "FP32 ImageNet-normalized video, no input clamp",
+    "probes": 4,
+    "probe_seed": 20261127,
+    "score_mean_seconds": 0.32120834905188533,
+    "historical_logvolume_mean_seconds": 135.2628687368054,
+    "pc_gain_correlation": {
+      "pearson": -0.11524614500994336,
+      "spearman": -0.23558373772720353
+    },
+    "freeze_favored": 0,
+    "blur_favored": 0,
+    "controls_each": 18,
+    "freeze_energy_ratio_median": 12.013752139953061,
+    "blur_energy_ratio_median": 29.41185517119515,
+    "independent_probe_rank_spearman": 0.9778151260504201,
+    "paired_delta_sign_agreement": 15,
+    "paired_count": 18
+  },
+  "native_calibration": {
+    "lines": [
+      2,
+      32,
+      111
+    ],
+    "output_projections": 4,
+    "input_probes": 4,
+    "all_tested_epsilons": [
+      1e-06,
+      3e-06,
+      1e-05,
+      3e-05,
+      0.0001,
+      0.0003,
+      0.001,
+      0.003,
+      0.01
+    ],
+    "common_epsilon_below_10pct_central_error": null,
+    "repeat_forward_and_gradmode_forward_difference": 0,
+    "interpretation": "Large scales are finite perturbation responses, not accurate local-Jacobian estimates. Smaller scales trade nonlinear error against FP32 cancellation/quantization; no common tested epsilon met the frozen three-scene threshold. This is not a proof that no epsilon/precision can work."
+  },
+  "decision": "Lower scorer cost and resistance to tested freeze/blur controls established. Consistent paired PC association not established; no guidance rollout launched, no PC-based parameter/sign selection.",
+  "validation": "4 CPU tests passed. All50 original normalized input hashes match historical full-Jacobian inputs.86 results finite; global RNG unchanged and frozen encoder verified. Frozen input/source hashes rechecked after run.",
+  "timing_limit": "Different objectives and noncontemporaneous scorer timings; no end-to-end generation speedup measured.",
+  "multiplicity_limit": "Nine prespecified epsilon/probe settings on18 previously inspected seed42 development prompts; no selected-setting/independent validation claim.",
+  "artifact_sha256": {
+    "/home/jm.lim/VideoREPA/runs/5b-perturbation-sensitivity-20261127/protocol.json": "7f0b00e23d43eb67106f0475375bca4e8a85dedc0262fdce1b181a862361c420",
+    "/home/jm.lim/VideoREPA/runs/5b-perturbation-sensitivity-20261127/summary.json": "adbda7b4afadd2431e9ef099bc928c1a15f9bd03b31db6517b387b3a7b8e1da6",
+    "/home/jm.lim/VideoREPA/runs/5b-perturbation-sensitivity-20261127/measurements.json": "7e03a41efa51853745647ee2f0188472793fa38bbb60243cddceef958415b7f8",
+    "/home/jm.lim/VideoREPA/runs/5b-perturbation-sensitivity-20261127/paired_results.csv": "f248c8c6859ed09deb8b40c6a7e896c30bc3c193e7197301162e0a8f4fe1c7fb",
+    "/home/jm.lim/VideoREPA/runs/5b-perturbation-sensitivity-20261127/audit_results.png": "38e21a066f8026e58a19fca08c14d7982cd2aa49296f67692ab831d491d03a68",
+    "/home/jm.lim/VideoREPA/runs/5b-perturbation-sensitivity-20261127/audit_results.pdf": "879d1fd54762910fef3a945475bdaf969aca884a23e5e010129f178e7f3daa14",
+    "/home/jm.lim/VideoREPA/runs/5b-perturbation-scale-calibration-20261127/summary.json": "83e285978a6bf8d038bea4fda1e59bb404fbe846d745878e438a2a2083efd3ac",
+    "/home/jm.lim/VideoREPA/runs/5b-perturbation-tiny-calibration-20261127/summary.json": "b0943ce6fc8964b1acca9b669d6c82075d7b6a016a7cf8ae3d6fb4bcae6b36eb"
+  },
+  "gpu3_status": {
+    "state": "running",
+    "physical_gpu": 3,
+    "total_videos": 684,
+    "total_pairs": 342,
+    "completed_videos": 90,
+    "completed_pairs": 45,
+    "reused_videos": 28,
+    "child_pid": 3487018,
+    "active_line": 46,
+    "active_variant": "cogvideox",
+    "phase": "generation",
+    "updated_at_utc": "2026-11-27T08:13:31.207450+00:00",
+    "active_log": "/home/jm.lim/VideoREPA/runs/5b-videophy-pair-gpu3-20261127/line_0046/cogvideox.log",
+    "last_exit_code": 0
+  }
+}

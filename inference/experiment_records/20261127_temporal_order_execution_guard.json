@@ -1,0 +1,17 @@
+{
+  "recorded_at_utc": "2026-11-26T22:03:08.356819+00:00",
+  "scope": "Only unexecuted supplementary temporal-order audit runner; no live generation/queued-native sources changed",
+  "prior_protocol": "/home/jm.lim/VideoREPA/runs/5b-energy-revision-audit-20261126/temporal_order_v1/protocol_before_single_execution_guard.json",
+  "prior_protocol_sha256": "527661872b0cc641ca60820decad6f8773663819856b5bfe797d55ff790944e7",
+  "old_runner_sha256": "e2ae4dc9ec86ad1a246e85e8f96cbeef0d63a29d121e4f70994281269f2a4d2c",
+  "new_runner_sha256": "ba41ff5a0c2e65fe6b5f740f239ab003e508585d04f249bc551a680523ac4807",
+  "new_source_snapshot": "/home/jm.lim/VideoREPA/runs/5b-energy-revision-audit-20261126/temporal_order_v1/source_snapshot_single_execution_guard/inference/scripts/audit_temporal_order.py",
+  "reason": "Avoid overwriting incomplete scorer attempts or cached outputs on retry",
+  "test": {
+    "count": 1,
+    "passed": 1,
+    "coverage": "Second execution and orphan runtime/result artifacts rejected without changing original bytes"
+  },
+  "native_execution": false,
+  "updated_protocol_sha256": "74d423f9afddfcfd2f94f7e660ba06fce4eee8dcd65aeb58841146c4a2a1300a"
+}

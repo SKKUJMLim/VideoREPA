@@ -1,0 +1,335 @@
+{
+  "state": "complete",
+  "date_kst": "2026-11-30",
+  "request": "Analyze CogVideoX, VideoREPA and completed perturbation guidance together",
+  "analysis": "/home/jm.lim/VideoREPA/runs/5b-joint-model-guidance-analysis-20261130",
+  "model_332": {
+    "pc": {
+      "n": 332,
+      "baseline_mean": 0.3923711661832878,
+      "method_mean": 0.3940081309123212,
+      "delta_mean": 0.0016369647290333208,
+      "descriptive_bootstrap95": [
+        -0.013998909456184112,
+        0.01724313598081291
+      ],
+      "up": 151,
+      "down": 150,
+      "tie": 31
+    },
+    "sa": {
+      "n": 332,
+      "baseline_mean": 0.6328867286084646,
+      "method_mean": 0.6629415481205446,
+      "delta_mean": 0.030054819512079996,
+      "descriptive_bootstrap95": [
+        -0.00043244260441825997,
+        0.06087505154940021
+      ],
+      "up": 164,
+      "down": 149,
+      "tie": 19
+    },
+    "pc_fp32": {
+      "n": 332,
+      "baseline_mean": 0.3924921007591288,
+      "method_mean": 0.3940931390129389,
+      "delta_mean": 0.0016010382538100324,
+      "descriptive_bootstrap95": [
+        -0.014026617837392341,
+        0.017185410389260126
+      ],
+      "up": 151,
+      "down": 150,
+      "tie": 31
+    },
+    "sa_fp32": {
+      "n": 332,
+      "baseline_mean": 0.632916314552124,
+      "method_mean": 0.6629209747636404,
+      "delta_mean": 0.03000466021151635,
+      "descriptive_bootstrap95": [
+        -0.00048049672704197633,
+        0.06079229566309635
+      ],
+      "up": 165,
+      "down": 150,
+      "tie": 17
+    },
+    "both_up": 87,
+    "pc_up_sa_down": 58,
+    "mean_generation_minutes": {
+      "cogvideox": 4.826016802440786,
+      "videorepa": 4.870630514051954
+    }
+  },
+  "joint_8": {
+    "cogvideox": {
+      "mean_pc": 0.149871826171875,
+      "mean_sa": 0.68499755859375,
+      "mean_generation_minutes": 4.880800443066983,
+      "mean_energy": 0.1780431674308791,
+      "median_energy_ratio_to_baseline": 1.0
+    },
+    "videorepa": {
+      "mean_pc": 0.1520538330078125,
+      "mean_sa": 0.6480712890625,
+      "mean_generation_minutes": 5.199788146887052,
+      "mean_energy": 0.176516644059459,
+      "median_energy_ratio_to_baseline": 1.0793194928309173,
+      "paired": {
+        "pc": {
+          "n": 8,
+          "baseline_mean": 0.149871826171875,
+          "method_mean": 0.1520538330078125,
+          "delta_mean": 0.0021820068359375,
+          "descriptive_bootstrap95": [
+            -0.0623321533203125,
+            0.0572967529296875
+          ],
+          "up": 5,
+          "down": 3,
+          "tie": 0
+        },
+        "sa": {
+          "n": 8,
+          "baseline_mean": 0.68499755859375,
+          "method_mean": 0.6480712890625,
+          "delta_mean": -0.03692626953125,
+          "descriptive_bootstrap95": [
+            -0.18115234375,
+            0.10369873046875
+          ],
+          "up": 3,
+          "down": 5,
+          "tie": 0
+        },
+        "pc_fp32": {
+          "n": 8,
+          "baseline_mean": 0.15004564262926579,
+          "method_mean": 0.1522028255276382,
+          "delta_mean": 0.0021571828983724117,
+          "descriptive_bootstrap95": [
+            -0.06242788163945079,
+            0.0572154032997787
+          ],
+          "up": 5,
+          "down": 3,
+          "tie": 0
+        },
+        "sa_fp32": {
+          "n": 8,
+          "baseline_mean": 0.6848442801274359,
+          "method_mean": 0.6481595672667027,
+          "delta_mean": -0.03668471286073327,
+          "descriptive_bootstrap95": [
+            -0.18092802772298455,
+            0.10409761428600212
+          ],
+          "up": 3,
+          "down": 5,
+          "tie": 0
+        },
+        "both_up": 2,
+        "pc_up_sa_down": 3
+      }
+    },
+    "guide5": {
+      "mean_pc": 0.138275146484375,
+      "mean_sa": 0.66888427734375,
+      "mean_generation_minutes": 8.998927950210055,
+      "mean_energy": 0.1978682709908138,
+      "median_energy_ratio_to_baseline": 1.316819336352995,
+      "paired": {
+        "pc": {
+          "n": 8,
+          "baseline_mean": 0.149871826171875,
+          "method_mean": 0.138275146484375,
+          "delta_mean": -0.0115966796875,
+          "descriptive_bootstrap95": [
+            -0.022705078125,
+            0.00152587890625
+          ],
+          "up": 2,
+          "down": 5,
+          "tie": 1
+        },
+        "sa": {
+          "n": 8,
+          "baseline_mean": 0.68499755859375,
+          "method_mean": 0.66888427734375,
+          "delta_mean": -0.01611328125,
+          "descriptive_bootstrap95": [
+            -0.0361328125,
+            0.0029296875
+          ],
+          "up": 2,
+          "down": 4,
+          "tie": 2
+        },
+        "pc_fp32": {
+          "n": 8,
+          "baseline_mean": 0.15004564262926579,
+          "method_mean": 0.1382888089865446,
+          "delta_mean": -0.011756833642721176,
+          "descriptive_bootstrap95": [
+            -0.02307912241667509,
+            0.001613023690879345
+          ],
+          "up": 2,
+          "down": 5,
+          "tie": 1
+        },
+        "sa_fp32": {
+          "n": 8,
+          "baseline_mean": 0.6848442801274359,
+          "method_mean": 0.6684224107302725,
+          "delta_mean": -0.01642186939716339,
+          "descriptive_bootstrap95": [
+            -0.03644298017024994,
+            0.002779915928840637
+          ],
+          "up": 2,
+          "down": 4,
+          "tie": 2
+        },
+        "both_up": 1,
+        "pc_up_sa_down": 1
+      },
+      "mean_accepted_updates": 2.5,
+      "mean_candidate_energy_seconds": 4.9483273344812915,
+      "mean_candidate_evaluation_seconds": 243.44347067037597,
+      "mean_guidance_callback_seconds": 243.49517922537052,
+      "energy_reduction_pc_gain_pearson": 0.11631146623882259,
+      "energy_reduction_pc_gain_spearman": 0.09523809523809526,
+      "final_energy_lower_count": 2
+    },
+    "guide50": {
+      "mean_pc": 0.22505950927734375,
+      "mean_sa": 0.0634337067604065,
+      "mean_generation_minutes": 43.09248673174103,
+      "mean_energy": 0.32949881837373385,
+      "median_energy_ratio_to_baseline": 1.2863883475555005,
+      "paired": {
+        "pc": {
+          "n": 8,
+          "baseline_mean": 0.149871826171875,
+          "method_mean": 0.22505950927734375,
+          "delta_mean": 0.07518768310546875,
+          "descriptive_bootstrap95": [
+            -0.0887603759765625,
+            0.2646636962890625
+          ],
+          "up": 5,
+          "down": 3,
+          "tie": 0
+        },
+        "sa": {
+          "n": 8,
+          "baseline_mean": 0.68499755859375,
+          "method_mean": 0.0634337067604065,
+          "delta_mean": -0.6215638518333435,
+          "descriptive_bootstrap95": [
+            -0.8250891074538231,
+            -0.3805081844329834
+          ],
+          "up": 0,
+          "down": 8,
+          "tie": 0
+        },
+        "pc_fp32": {
+          "n": 8,
+          "baseline_mean": 0.15004564262926579,
+          "method_mean": 0.22499611764214933,
+          "delta_mean": 0.07495047501288354,
+          "descriptive_bootstrap95": [
+            -0.08900381112471223,
+            0.2644701180339326
+          ],
+          "up": 5,
+          "down": 3,
+          "tie": 0
+        },
+        "sa_fp32": {
+          "n": 8,
+          "baseline_mean": 0.6848442801274359,
+          "method_mean": 0.06353932533897932,
+          "delta_mean": -0.6213049547884566,
+          "descriptive_bootstrap95": [
+            -0.8247281164265132,
+            -0.38033971698678215
+          ],
+          "up": 0,
+          "down": 8,
+          "tie": 0
+        },
+        "both_up": 0,
+        "pc_up_sa_down": 5
+      },
+      "mean_accepted_updates": 33.25,
+      "mean_candidate_energy_seconds": 49.04386926034931,
+      "mean_candidate_evaluation_seconds": 2228.8856590056093,
+      "mean_guidance_callback_seconds": 2229.29779102435,
+      "energy_reduction_pc_gain_pearson": 0.10477059197459536,
+      "energy_reduction_pc_gain_spearman": 0.09523809523809526,
+      "final_energy_lower_count": 3
+    }
+  },
+  "visual_review": {
+    "scope": "7 fixed frames each of 4 conditions and all49 guide50 frames in each of8 scenes; scores known",
+    "records": [
+      "/home/jm.lim/VideoREPA/runs/5b-joint-model-guidance-analysis-20261130/line_0032/visual_review.json",
+      "/home/jm.lim/VideoREPA/runs/5b-joint-model-guidance-analysis-20261130/line_0012/visual_review.json",
+      "/home/jm.lim/VideoREPA/runs/5b-joint-model-guidance-analysis-20261130/line_0026/visual_review.json",
+      "/home/jm.lim/VideoREPA/runs/5b-joint-model-guidance-analysis-20261130/line_0059/visual_review.json",
+      "/home/jm.lim/VideoREPA/runs/5b-joint-model-guidance-analysis-20261130/line_0111/visual_review.json",
+      "/home/jm.lim/VideoREPA/runs/5b-joint-model-guidance-analysis-20261130/line_0133/visual_review.json",
+      "/home/jm.lim/VideoREPA/runs/5b-joint-model-guidance-analysis-20261130/line_0171/visual_review.json",
+      "/home/jm.lim/VideoREPA/runs/5b-joint-model-guidance-analysis-20261130/line_0257/visual_review.json"
+    ],
+    "findings": [
+      "Guide50 bottle12/wheel26/ink257 replace realistic requested scene with isolated graphic on white.",
+      "Guide50 swing59 exhibits visibly unstable rope-seat connection.",
+      "Guide5 remains visually near original in sampled frames; no established systematic physical repair.",
+      "VideoREPA changes composition/action, but aggregate PC advantage not established."
+    ]
+  },
+  "interpretation": [
+    "332 paired prompts: PC delta+0.001637; descriptive95% interval[-0.013999,+0.017243]. SA delta+0.030055; interval[-0.000432,+0.060875].",
+    "8 scenes: guide50 PC up5/8, SA down8/8, both up0/8. Do not promote PC gain as physical repair.",
+    "Guide50 final exported MP4 energy below baseline only3/8; guide5 only2/8. Intermediate candidate descent does not ensure lower final energy.",
+    "Candidate energy scoring averages49.04seconds per guide50 video; entire candidate evaluation2228.89seconds; denoiser/decode work remains dominant.",
+    "Guide50 mean33.25 accepted corrections versus2.5 at guide5. Timing/cumulative budget differ too; cannot isolate frequency or early-stage cause."
+  ],
+  "recommendation_not_executed": [
+    "Keep CogVideoX and official VideoREPA as matched baselines.",
+    "Do not adopt current all-step sensitivity descent.",
+    "Next bounded ablation should separate stage and total correction budget, check clean-estimate reliability, and enforce scene/action preservation before treating PC gain as success."
+  ],
+  "checks": [
+    "All source manifest/video hashes verified against frozen protocol.",
+    "All332 matched generation configurations and prompts verified.",
+    "All8 repeated baseline PC/SA scores, logits and processed-video hashes exactly match original evaluation.",
+    "Eight fourway comparisons fully decode; all32 source samples verified49frames720x4808fps.",
+    "All guidance next-prediction checks true; exact native preflight parity previously passed."
+  ],
+  "limitations": [
+    "Single seed42 per prompt; development/descriptive analysis, not independent validation.",
+    "10 reserved validation prompts remain excluded; 2 user-excluded scenes not generated.",
+    "PC is caption-free model judgment, SA is semantic alignment; neither is human physics ground truth.",
+    "Energy is finite perturbation sensitivity, not JEPA-SCORE or an established physical energy.",
+    "Guidance only applied to CogVideoX; VideoREPA is a separate official adapted checkpoint.",
+    "Guidance50 includes a terminal latent refinement; guidance5 only uses intermediate estimates.",
+    "Schedule changes early-step exposure and cumulative correction budget as well as frequency; not a matched-budget ablation.",
+    "Runtime is recorded historical wall time, not a controlled hardware benchmark."
+  ],
+  "automatic_continuation": false,
+  "new_video_generation": false,
+  "source_sha256": {
+    "runs/5b-joint-model-guidance-analysis-20261130/analysis.json": "e18e08aa207f6584b983f1d4bcfebf16ac96fcf0f4b2ab07be3fb157f6b63ee7",
+    "runs/5b-joint-model-guidance-analysis-20261130/protocol.json": "3947086c6db70869a6f768e4ab72ece476fcd43e5e51bdd2d59e57b77ddb8bd0",
+    "runs/5b-joint-model-guidance-analysis-20261130/model_332_scores.csv": "c3a844a4072b24b48b344fdbe6da05f9b48198b45097cd0f9d0213e1fdbcaf15",
+    "runs/5b-joint-model-guidance-analysis-20261130/joint_8_scores.csv": "0bd5f9bc7d0d643ab3c5fd93923e967df395b7ceab39e90fcd06a27e0e0551b1",
+    "runs/5b-joint-model-guidance-analysis-20261130/update_budget_diagnostics.json": "be6041b227743fe55f77e77c94fa9543317fce2f663f791fe90b641376b66862"
+  }
+}

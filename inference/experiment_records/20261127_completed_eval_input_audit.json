@@ -1,0 +1,199 @@
+{
+  "created_at_utc": "2026-11-27T00:15:24.929948+00:00",
+  "scope": "Recheck actual completed development evaluation inputs; no new GPU inference or heldout access.",
+  "groups": [
+    {
+      "batch": "5b-threeway-videophy-20261126",
+      "line_1based": 32,
+      "condition_instances": 3,
+      "pc_generic_question_exact": true,
+      "sa_caption_template_exact": true,
+      "pc_sa_processed_video_match": true
+    },
+    {
+      "batch": "5b-threeway-videophy-20261126",
+      "line_1based": 1,
+      "condition_instances": 3,
+      "pc_generic_question_exact": true,
+      "sa_caption_template_exact": true,
+      "pc_sa_processed_video_match": true
+    },
+    {
+      "batch": "5b-threeway-videophy-20261126",
+      "line_1based": 2,
+      "condition_instances": 3,
+      "pc_generic_question_exact": true,
+      "sa_caption_template_exact": true,
+      "pc_sa_processed_video_match": true
+    },
+    {
+      "batch": "5b-threeway-videophy-20261126",
+      "line_1based": 3,
+      "condition_instances": 3,
+      "pc_generic_question_exact": true,
+      "sa_caption_template_exact": true,
+      "pc_sa_processed_video_match": true
+    },
+    {
+      "batch": "5b-threeway-videophy-20261126",
+      "line_1based": 4,
+      "condition_instances": 3,
+      "pc_generic_question_exact": true,
+      "sa_caption_template_exact": true,
+      "pc_sa_processed_video_match": true
+    },
+    {
+      "batch": "5b-threeway-videophy-20261126",
+      "line_1based": 5,
+      "condition_instances": 3,
+      "pc_generic_question_exact": true,
+      "sa_caption_template_exact": true,
+      "pc_sa_processed_video_match": true
+    },
+    {
+      "batch": "5b-threeway-videophy-20261126",
+      "line_1based": 6,
+      "condition_instances": 3,
+      "pc_generic_question_exact": true,
+      "sa_caption_template_exact": true,
+      "pc_sa_processed_video_match": true
+    },
+    {
+      "batch": "5b-threeway-videophy-20261126",
+      "line_1based": 7,
+      "condition_instances": 3,
+      "pc_generic_question_exact": true,
+      "sa_caption_template_exact": true,
+      "pc_sa_processed_video_match": true
+    },
+    {
+      "batch": "5b-threeway-videophy-20261126",
+      "line_1based": 8,
+      "condition_instances": 3,
+      "pc_generic_question_exact": true,
+      "sa_caption_template_exact": true,
+      "pc_sa_processed_video_match": true
+    },
+    {
+      "batch": "5b-threeway-videophy-20261126",
+      "line_1based": 9,
+      "condition_instances": 3,
+      "pc_generic_question_exact": true,
+      "sa_caption_template_exact": true,
+      "pc_sa_processed_video_match": true
+    },
+    {
+      "batch": "5b-threeway-videophy-20261126",
+      "line_1based": 10,
+      "condition_instances": 3,
+      "pc_generic_question_exact": true,
+      "sa_caption_template_exact": true,
+      "pc_sa_processed_video_match": true
+    },
+    {
+      "batch": "5b-jepa-strength-gpu3-20261126",
+      "line_1based": 32,
+      "condition_instances": 4,
+      "pc_generic_question_exact": true,
+      "sa_caption_template_exact": true,
+      "pc_sa_processed_video_match": true
+    },
+    {
+      "batch": "5b-jepa-strength-gpu3-20261126",
+      "line_1based": 12,
+      "condition_instances": 4,
+      "pc_generic_question_exact": true,
+      "sa_caption_template_exact": true,
+      "pc_sa_processed_video_match": true
+    },
+    {
+      "batch": "5b-jepa-strength-gpu3-20261126",
+      "line_1based": 26,
+      "condition_instances": 4,
+      "pc_generic_question_exact": true,
+      "sa_caption_template_exact": true,
+      "pc_sa_processed_video_match": true
+    },
+    {
+      "batch": "5b-jepa-strength-gpu3-20261126",
+      "line_1based": 59,
+      "condition_instances": 4,
+      "pc_generic_question_exact": true,
+      "sa_caption_template_exact": true,
+      "pc_sa_processed_video_match": true
+    }
+  ],
+  "condition_instances": 49,
+  "input_sha256": {
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0032/evaluation/experiment.json": "7f3187256576e24f4ccd4e5b4c5441d2619ca055fcbe0e23446cff4b74d2a4d3",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0032/evaluation/videocon/inputs.csv": "0e27eb824d62e253c35a4af585106565ca6b581385c6a1d0998c002b5aba47e8",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0032/evaluation/videocon/scores.json": "133eb971e3e346d03faed326c8a41182237948ab6f3e69ef1fbc5baa33aa2bb7",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0032/evaluation/videocon/provenance.json": "fe4e7d0719b4f0159ffcbe0d0f277086ddde572125453a85c3220da64c0c1d15",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0001/evaluation/experiment.json": "fc2e17a9b3134c3a4d4d22374d3c238fffb70cc299b93f398b30f45c680a1af3",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0001/evaluation/videocon/inputs.csv": "2b76da09a1bd183d80de7bec090a1ddd9945eb4a4ae3bc173e426d21cd894be4",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0001/evaluation/videocon/scores.json": "8c231e5d991fbd541690399268c9fe32b9812345416e0d0477ed9e9d845294c2",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0001/evaluation/videocon/provenance.json": "da6057df1132edbf7ed7b0ae0cc0e7ac239db9bd462affd95e2f32ce037e5b5c",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0002/evaluation/experiment.json": "a32b10366a407a899aa3031dda19d572b39c09e0b4e0fb1ee881d9e76a501a9e",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0002/evaluation/videocon/inputs.csv": "c9d7e5dac5deb4ef1a0d99868dafc5f52c4e948281794691a3ae594010ebc092",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0002/evaluation/videocon/scores.json": "fd29a07000d4c273e16275c97b7c367b0e7101a2e6cb9ba4bacae4e383407358",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0002/evaluation/videocon/provenance.json": "3cb1756b2b487c02eb552862fc11557922138bb4feb79baea999b6822997061f",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0003/evaluation/experiment.json": "c89ad27d0aa49423a98db3f3d5404f5049815abf0d05efc7cb9df7a90bbd7ca9",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0003/evaluation/videocon/inputs.csv": "23f4b528b272dac11147ff64b32487ed0bcb8472c6c5cb2fe907a1794eb5d6b0",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0003/evaluation/videocon/scores.json": "a2960bef6b7cbf21f7dacc2d693f6a2351ec2197eebb1c46d085f4a184145e71",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0003/evaluation/videocon/provenance.json": "755b58a0dc6dfe99e7771253a3a594b4380825a11e50f3c79043354f54220121",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0004/evaluation/experiment.json": "8357199b01af1542112f8cd12c4881e5b7aa2f675768d16b312c39c41ce33023",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0004/evaluation/videocon/inputs.csv": "b6c03671c4c3affd9ffc5eb9e2c3b0f429485cc7d5dbfb07f53c2ab0b191acce",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0004/evaluation/videocon/scores.json": "8f6b97a1b504451a35b208a390235c2e41524a9ea29d0a23b15fa441f703ff8a",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0004/evaluation/videocon/provenance.json": "3332eee30f7471077a78e3a4bc4117bf7025b0c04cd50050516d63e99a36b328",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0005/evaluation/experiment.json": "1471151db36de51a775d1e1bba849d6eb6933f7286791f140e54428c2bca9bde",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0005/evaluation/videocon/inputs.csv": "cdf62300f0bf489baf40f8cfc260c52cd5465cfe4fb267d5b06123a4728daead",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0005/evaluation/videocon/scores.json": "e997d456afdf7b29c5f82d4af421d0a0d63d27a2f3351c9429c571f28759442d",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0005/evaluation/videocon/provenance.json": "dd22509a2067afd222d7649b68421e75976bf3cab1768002d8e6f24c6fa1eb7d",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0006/evaluation/experiment.json": "66a089663b90eef322cbe58c133d55a42317f8c4f84fa170e49351d2fddbac34",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0006/evaluation/videocon/inputs.csv": "a744005b1302da40797cef3936f50e22a740ee0e25887f254f98c33ce8934f82",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0006/evaluation/videocon/scores.json": "1c3e92b1748c198008757a11822c8102313b2f79a8770818702e1b4637ed8144",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0006/evaluation/videocon/provenance.json": "dc9984e19d3826b01734354ff2bdf1b12b1c16fdf2ab57077091e1c79ae44084",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0007/evaluation/experiment.json": "e98546f8337495fed93bac3d28109a6cbaa3049fd193c4d571ed1579675e50f0",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0007/evaluation/videocon/inputs.csv": "6333e28fa73abdc3b874c31ef8396e40f5033e6efc40908f8f1f15ae52200054",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0007/evaluation/videocon/scores.json": "fc3815ef4b15196b6321ca858b8d10740a528ac01ce0a9b557ab150ecebcb5f8",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0007/evaluation/videocon/provenance.json": "e5e48e76a7366deb58761d722f2b0100398502540d9c54bbd797a11db0c8429b",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0008/evaluation/experiment.json": "89ed733a9100aa7d2c06ec6feb25105c3ff3d563c87f25e9de401f89a516f826",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0008/evaluation/videocon/inputs.csv": "4d71ca90a6008b8600dd92665a041ab37b536d9ee035dc249219ae738c4bfa2d",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0008/evaluation/videocon/scores.json": "fc33f74f67d4f14f90d8120e9fddb0af00c4207bcaba21b2a3234827003bd9d5",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0008/evaluation/videocon/provenance.json": "c258016e3020d5a84abba2ecfcc7a33298af2175a4364a0e16313b69824c58e2",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0009/evaluation/experiment.json": "8fdad660b4b5a3bdc848c7f666b248cd499bcf229b9aabce8a96bef2021019d2",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0009/evaluation/videocon/inputs.csv": "b85b9fd17340bf130badce1ad7b894f29bcf13d311be9c4081c740deec411f13",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0009/evaluation/videocon/scores.json": "103cace733b6ccc14cf375087203986c7378952fc4401eeaeaed970fca163bb3",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0009/evaluation/videocon/provenance.json": "e04506bce446c037376a74fc943dcc2cfd284d28bd406ae0350d73f4cd8cfac9",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0010/evaluation/experiment.json": "7f7ee523b7ec53eafa196a47958543345d64380eac8f0e50e7554e6ba6ea9ab0",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0010/evaluation/videocon/inputs.csv": "ddde7059abdd7f4517322df543a0cdc114e946f4d3cd0964453206539db75e18",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0010/evaluation/videocon/scores.json": "987bdbb6357613a0fa54356a9a568333d4f56d3219215d4882aa5a63b50a8a60",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0010/evaluation/videocon/provenance.json": "9199dc9722329633b53af9ab2106e48952ed04e80c80f4f23de1084d8ee4be3c",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/evaluation/experiment.json": "b8d9728913f3d00bb6f03771e44618457d6ce04f9e933bd9314fee31c648396f",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/evaluation/videocon/inputs.csv": "b017f966535323dcbedd45b9a448a5452662a59a7ec823e131ba64a34838c566",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/evaluation/videocon/scores.json": "2bc255f1a32d4aec5099eb2667dd81b94d987c1ca3fe83c961b98ca14bf989fc",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/evaluation/videocon/provenance.json": "d21023d6a657fd573a49ec59d02ea96deca198647ee39955961baff5e8a62cdb",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0012/evaluation/experiment.json": "998e12ee41155c834f4dd28dfac51a2147e5dc2a3ebd8eed0785934ada62a744",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0012/evaluation/videocon/inputs.csv": "ac0c0e69ffbecef48b1a81f7a9ce8594c4d763324f284355b82aa63d746babc8",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0012/evaluation/videocon/scores.json": "b93f673e44bff98a19d4c38a43f6fe5bec7e93510c058bc90731b6f87e34e6e2",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0012/evaluation/videocon/provenance.json": "a733b29044c51c017d89e74c1f161f6a7a6e38940c0c8d78f89ada721982e976",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0026/evaluation/experiment.json": "54ff2499a4db5ffa631e18d1f8d2715485baa3d7f10ef79a9c457cdb069270b7",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0026/evaluation/videocon/inputs.csv": "e93c54bfeee03668c02c322b3f66243fbd8b50d3a59f7041fc501253d0ad58db",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0026/evaluation/videocon/scores.json": "e8bc217bf7ff6dbf03f91385c42d8dbad2ac27592bee55359ad9d86f5e246b6c",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0026/evaluation/videocon/provenance.json": "e125cad5e088a0d175f22f12dcd4236caa7af38bc1d82dc62c155fffa304eba1",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0059/evaluation/experiment.json": "9152fce4080a2d8843ebc9f47b4b5a77c39656879a3fdfe7679ae86e32a90480",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0059/evaluation/videocon/inputs.csv": "9ed0dd91b3a6a3850cfb0b999a5ebfa6717e3d5735c31fcd2d5e31f5325868d7",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0059/evaluation/videocon/scores.json": "de9b4cf08953d12d03f991809a39ef3fb4399d971611b05dee5e98ed9759bc2f",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0059/evaluation/videocon/provenance.json": "054d4500ba36a265d1e1147335ddc4c07002119408ea9e77ad22b7e9e658be52",
+    "/home/jm.lim/VideoREPA/evaluation/videophy/utils/constants.py": "159f2b45a05bc392ad1fd8d10e257d2cc3b25c1da354d3370bd07742271d222f"
+  },
+  "pc_input": "Video plus identical generic physics question; no detailed generator prompt or scene caption.",
+  "sa_input": "Video plus original short VideoPhy caption in official video-text alignment template.",
+  "conclusion": "Stored current inputs agree with documented caption-free PC and caption-conditioned SA. Caption-input changes do not explain observed PC differences in these comparisons.",
+  "limitations": [
+    "This checks supplied evaluation questions and paired processed-video identity, not evaluator accuracy, calibration or absence of learned semantic biases.",
+    "49 condition instances include a duplicated diving baseline/guidance pair across batches; not49 independent prompts.",
+    "Same processed frame tensors for PC/SA do not guarantee temporal information is fully used by the evaluator.",
+    "No source/configuration or evaluation protocol changed."
+  ]
+}

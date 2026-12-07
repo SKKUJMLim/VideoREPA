@@ -1,0 +1,270 @@
+{
+  "recorded_at_utc": "2026-11-26T19:43:30.171465+00:00",
+  "state": "complete_development_scene",
+  "line_1based": 6,
+  "conditions": [
+    {
+      "line_1based": 6,
+      "variant": "cogvideox",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0006/cogvideox/prompt_000_seed_42.mp4",
+      "sha256": "1fa2a333c3651cd456913554b1e59916a979017c652973f5df33863084b6e9a8",
+      "generation_seconds": 286.89981671003625,
+      "mean_frame_difference": 5.697780132293701,
+      "final_energy": -1164.266265529182,
+      "final_energy_seconds": 135.22122411383316,
+      "pc": 0.0673828125,
+      "sa": 0.75390625,
+      "delta_pc_vs_baseline": 0.0,
+      "delta_sa_vs_baseline": 0.0,
+      "pc_fp32": 0.06754669547080994,
+      "sa_fp32": 0.7549149990081787
+    },
+    {
+      "line_1based": 6,
+      "variant": "videorepa",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0006/videorepa/prompt_000_seed_42.mp4",
+      "sha256": "9cdacd8162abdcac8d64edf6daee0a6b674e75950571d1277a1cd74db8a2e80c",
+      "generation_seconds": 287.89978376799263,
+      "mean_frame_difference": 6.233895301818848,
+      "final_energy": -1017.1981738498431,
+      "final_energy_seconds": 133.09742404217832,
+      "pc": 0.060302734375,
+      "sa": 0.5625,
+      "delta_pc_vs_baseline": -0.007080078125,
+      "delta_sa_vs_baseline": -0.19140625,
+      "pc_fp32": 0.06008664518594742,
+      "sa_fp32": 0.562176525592804
+    },
+    {
+      "line_1based": 6,
+      "variant": "physical_guidance",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0006/physical_guidance/prompt_000_seed_42.mp4",
+      "sha256": "14ad771b6119551cb645ae0dfb8451b0ecf5c5090c57bc301dcde7730393b6cf",
+      "generation_seconds": 2634.7646212917753,
+      "mean_frame_difference": 5.679922103881836,
+      "final_energy": -1164.8914940701725,
+      "final_energy_seconds": 137.48883881792426,
+      "pc": 0.076171875,
+      "sa": 0.73046875,
+      "accepted_updates": 3,
+      "delta_pc_vs_baseline": 0.0087890625,
+      "delta_sa_vs_baseline": -0.0234375,
+      "pc_fp32": 0.07585817575454712,
+      "sa_fp32": 0.7310585379600525
+    }
+  ],
+  "delta_energy": -0.6252285409905198,
+  "delta_pc": 0.0087890625,
+  "delta_sa": -0.0234375,
+  "delta_pc_fp32": 0.008311480283737183,
+  "delta_sa_fp32": -0.02385646104812622,
+  "guidance": {
+    "scheduled_steps": [
+      25,
+      30,
+      35,
+      40,
+      45
+    ],
+    "accepted_steps": [
+      25,
+      30,
+      35
+    ],
+    "selected_signs": [
+      -1,
+      -1,
+      1,
+      null,
+      null
+    ],
+    "native_prediction_checks": 5,
+    "all_exact_match": true,
+    "energy_seconds": 2076.845499188872,
+    "energy_fraction": 0.788247072397167,
+    "generation_cost_ratio": 9.183570249383177
+  },
+  "matched_conditions": {
+    "model_id": "zai-org/CogVideoX-5b",
+    "revision": "8fc5b281006c82b82d34fd2543d2f0ebb4e7e321",
+    "model_path": "ckpt/cogvideox-5b",
+    "dtype": "bfloat16",
+    "scheduler": "dpm",
+    "prompts_file": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/prompts.txt",
+    "prompt_protocol": "All exact detailed VideoPhy prompts except explicit scene exclusions",
+    "seeds": [
+      42
+    ],
+    "height": 480,
+    "width": 720,
+    "num_frames": 49,
+    "num_inference_steps": 50,
+    "guidance_scale": 6.0,
+    "use_dynamic_cfg": true,
+    "fps": 8,
+    "strength": 0.01,
+    "scheduled_zero_based_steps": [
+      25,
+      30,
+      35,
+      40,
+      45
+    ],
+    "minimum_relative_energy_decrease": 0.001,
+    "energy": "Complete pooled non-null Jacobian E=-sum(log(max(sigma,1e-6))); frozen FP32 V-JEPA2"
+  },
+  "visual_review": {
+    "created_at_utc": "2026-11-26T19:34:52.033694+00:00",
+    "line_1based": 6,
+    "variant": "physical_guidance",
+    "video_sha256": "14ad771b6119551cb645ae0dfb8451b0ecf5c5090c57bc301dcde7730393b6cf",
+    "baseline_sha256": "1fa2a333c3651cd456913554b1e59916a979017c652973f5df33863084b6e9a8",
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0006/physical_guidance/review_artifacts_pre_pc/all_frames.jpg",
+    "contact_sheet_sha256": "7010106657cb3c0c27b585db1c9a7b2992f472ddbaf1ac9a0ee8a151e05c5847",
+    "native_detail": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0006/physical_guidance/review_artifacts_pre_pc/native_action_detail.jpg",
+    "native_detail_sha256": "801a6cfad18aabadb02632f0240b7206c9c6a16fbed7aee42ff77a76bfa3281b",
+    "scope": "All49 baseline/guided frames and guided native frames0/6/12/18/30/39 reviewed before this scene PC/SA; method labels and other-scene results known",
+    "pc_sa_read": false,
+    "observed": [
+      "Two pancake-like layers are already present at frame0 in both baseline and guidance.",
+      "The upper browned pancake rises on the turner and exits the upper/right view; the lower pale layer remains on the griddle.",
+      "No visible completed flip and return landing of the lifted pancake is established.",
+      "Broad lifting/exit motion is retained, with small local appearance differences and no established action restoration or gross collapse."
+    ],
+    "physics_verdict": "Incomplete/ambiguous requested action persists; no established physical repair.",
+    "limitations": [
+      "Offscreen motion cannot be judged; missing visible landing is not proof of a physical-law violation.",
+      "Two initial layers are not evidence of spontaneous object duplication.",
+      "Contact sheets are not continuous playback or independent expert assessment.",
+      "Pixel differences and energy descent do not measure physical correctness."
+    ]
+  },
+  "comparison": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0006/comparison.mp4",
+  "comparison_sha256": "12de50f24ad2b189a8d7682dc6ca2dcf9d97f6f591c2341c173efaf286faca82",
+  "comparison_validation": {
+    "width": 1728,
+    "height": 424,
+    "avg_frame_rate": "8/1",
+    "nb_frames": "49",
+    "full_ffmpeg_decode": "passed before record assembly"
+  },
+  "full_batch_current_statistics": {
+    "delta_pc": [
+      {
+        "condition": "videorepa",
+        "n_prompts": 7,
+        "mean": -0.03773716517857143,
+        "median": -0.00830078125,
+        "positive": 2,
+        "negative": 5,
+        "unchanged": 0,
+        "descriptive_bootstrap95": [
+          -0.09322684151785714,
+          0.018001011439732078
+        ]
+      },
+      {
+        "condition": "physical_guidance",
+        "n_prompts": 7,
+        "mean": 0.02001953125,
+        "median": 0.00927734375,
+        "positive": 5,
+        "negative": 2,
+        "unchanged": 0,
+        "descriptive_bootstrap95": [
+          -0.004115513392857143,
+          0.04575892857142857
+        ]
+      }
+    ],
+    "delta_sa": [
+      {
+        "condition": "videorepa",
+        "n_prompts": 7,
+        "mean": -0.056361607142857144,
+        "median": -0.02734375,
+        "positive": 3,
+        "negative": 4,
+        "unchanged": 0,
+        "descriptive_bootstrap95": [
+          -0.15178571428571427,
+          0.03404017857142857
+        ]
+      },
+      {
+        "condition": "physical_guidance",
+        "n_prompts": 7,
+        "mean": 0.007254464285714286,
+        "median": 0.0,
+        "positive": 3,
+        "negative": 2,
+        "unchanged": 2,
+        "descriptive_bootstrap95": [
+          -0.010602678571428572,
+          0.02734375
+        ]
+      }
+    ],
+    "final_energy_difference": [
+      {
+        "condition": "videorepa",
+        "n_prompts": 7,
+        "mean": -230.38630050804372,
+        "median": -90.26732364795532,
+        "positive": 2,
+        "negative": 5,
+        "unchanged": 0,
+        "descriptive_bootstrap95": [
+          -509.5158116185165,
+          6.104337129613051
+        ]
+      },
+      {
+        "condition": "physical_guidance",
+        "n_prompts": 7,
+        "mean": -16.161470787035974,
+        "median": -0.6252285409905198,
+        "positive": 3,
+        "negative": 4,
+        "unchanged": 0,
+        "descriptive_bootstrap95": [
+          -58.38434823044414,
+          20.98313399364867
+        ]
+      }
+    ]
+  },
+  "full_batch_joint_outcomes": {
+    "videorepa": {
+      "pc_and_sa_nondecreasing": 2,
+      "pc_up_sa_down": 0,
+      "energy_down_pc_down": 3
+    },
+    "physical_guidance": {
+      "pc_and_sa_nondecreasing": 4,
+      "pc_up_sa_down": 1,
+      "energy_down_pc_down": 1
+    }
+  },
+  "interpretation": [
+    "PC increases but SA decreases; both directions confirmed by FP32 softmax on identical BF16 evaluator logits.",
+    "Final exact energy decreases0.62522854; three local updates accepted and all five native prediction checks passed.",
+    "Pre-PC all-frame/native-detail review found no restoration of visible flip/return landing; broad lifting/exit remains.",
+    "Do not classify as successful physical/action-preserving improvement or proven physical-law correction.",
+    "Seven full-batch development prompts:5 PC increases/2 declines; only4 gains have nondecreasing SA. Descriptive bootstrap includes zero.",
+    "One seed and development prompts do not establish independent validation.",
+    "No global strength selection, online PC gate, validation exposure or frozen-batch change."
+  ],
+  "input_sha256": {
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0006/summary.json": "46444787a6e0cbbddd8962e032a6cb0f57f810d51b99264d30c12362dfa47fab",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0006/evaluation/videocon/scores.json": "1c3e92b1748c198008757a11822c8102313b2f79a8770818702e1b4637ed8144",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0006/terminal_energy/summary.json": "7da70b05ae45841ad6e175aaf6f94486e6c4189df95ec9dcf2869563f1a44f22",
+    "/home/jm.lim/VideoREPA/inference/experiment_records/20261127_pancake_guidance_pre_pc.json": "0b3facd6771cfc991cc546bf02e907968450629506431d879463b65a594e0e84",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/experiment.json": "ad123b21babbcd80ac0a35552bc0adfa24827767b1310153b2f20325f63adea3",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/baseline_config.json": "17d14ac04d95a05c53b3e8e502a78c12ca857b82c66375c2c6f9de86a9444aa3",
+    "/home/jm.lim/VideoREPA/runs/5b-energy-revision-audit-20261126/paired_progress.json": "99973e133e3c6340a714d26bf2732e2b372c823e601591fc9e4e413e3afb9e40",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0006/cogvideox/manifest.json": "311272bee2884300fbe864c22a3811e3a42b6baacc5734fdb40b1a8695e23434",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0006/videorepa/manifest.json": "4f88db62708c5dcce64c6f5da6dbaf221865a196d64126f6c4d9a9b823240142",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0006/physical_guidance/manifest.json": "6d9d5060ac39f9c9a882cf185e1c369b6c2c8cb0cbec805e75890e0b76be7e22"
+  }
+}

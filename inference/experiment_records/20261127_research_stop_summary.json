@@ -1,0 +1,392 @@
+{
+  "recorded_at_utc": "2026-11-27T06:07:44.510775+00:00",
+  "state": "research_stopped_by_user",
+  "full_lines": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    32
+  ],
+  "full_threeway": {
+    "videorepa": {
+      "n": 13,
+      "mean_pc_baseline": 0.3331862229567308,
+      "mean_pc_condition": 0.3082463191105769,
+      "mean_delta_pc": -0.024939903846153848,
+      "median_delta_pc": -0.00830078125,
+      "pc_up": 5,
+      "pc_down": 8,
+      "pc_tie": 0,
+      "mean_delta_sa": -0.058950570913461536,
+      "mean_baseline_seconds": 288.14184839536364,
+      "mean_guided_seconds": 288.04141567076124,
+      "mean_generation_ratio": 0.9997510296158493,
+      "energy_reduction_vs_pc_gain_pearson": -0.04874195133568022,
+      "energy_reduction_vs_pc_gain_spearman": -0.2967032967032967,
+      "pc_up_sa_nondecreasing": 2,
+      "mean_accepted_updates": 0
+    },
+    "physical_guidance": {
+      "n": 13,
+      "mean_pc_baseline": 0.3331862229567308,
+      "mean_pc_condition": 0.3477971003605769,
+      "mean_delta_pc": 0.014610877403846154,
+      "median_delta_pc": 0.0087890625,
+      "pc_up": 7,
+      "pc_down": 3,
+      "pc_tie": 3,
+      "mean_delta_sa": 0.0020658052884615385,
+      "mean_baseline_seconds": 288.14184839536364,
+      "mean_guided_seconds": 2634.559315528846,
+      "mean_generation_ratio": 9.144250950454012,
+      "energy_reduction_vs_pc_gain_pearson": 0.16105028414961997,
+      "energy_reduction_vs_pc_gain_spearman": -0.01383158940279724,
+      "pc_up_sa_nondecreasing": 6,
+      "mean_accepted_updates": 3.3846153846153846
+    }
+  },
+  "pilot_lines": [
+    12,
+    26,
+    32,
+    59,
+    111,
+    133,
+    171
+  ],
+  "pilot_strengths": {
+    "alpha_005": {
+      "n": 7,
+      "mean_pc_baseline": 0.12161690848214286,
+      "mean_pc_condition": 0.129638671875,
+      "mean_delta_pc": 0.008021763392857142,
+      "median_delta_pc": 0.0107421875,
+      "pc_up": 4,
+      "pc_down": 3,
+      "pc_tie": 0,
+      "mean_delta_sa": -0.026785714285714284,
+      "mean_baseline_seconds": 291.35554809668764,
+      "mean_guided_seconds": 2629.990006868827,
+      "mean_generation_ratio": 9.030001928569982,
+      "energy_reduction_vs_pc_gain_pearson": -0.1335323255356036,
+      "energy_reduction_vs_pc_gain_spearman": -0.25,
+      "pc_up_sa_nondecreasing": 4,
+      "mean_accepted_updates": 3.4285714285714284,
+      "mean_energy_seconds": 2072.902838412373
+    },
+    "alpha_010": {
+      "n": 7,
+      "mean_pc_baseline": 0.12161690848214286,
+      "mean_pc_condition": 0.121826171875,
+      "mean_delta_pc": 0.00020926339285714285,
+      "median_delta_pc": 0.0,
+      "pc_up": 2,
+      "pc_down": 2,
+      "pc_tie": 3,
+      "mean_delta_sa": 0.004098074776785714,
+      "mean_baseline_seconds": 291.35554809668764,
+      "mean_guided_seconds": 2613.924861530973,
+      "mean_generation_ratio": 8.9748106974044,
+      "energy_reduction_vs_pc_gain_pearson": -0.6625917046995622,
+      "energy_reduction_vs_pc_gain_spearman": -0.592999453328881,
+      "pc_up_sa_nondecreasing": 1,
+      "mean_accepted_updates": 3.857142857142857,
+      "mean_energy_seconds": 2055.654877862361
+    },
+    "alpha_020": {
+      "n": 7,
+      "mean_pc_baseline": 0.12161690848214286,
+      "mean_pc_condition": 0.12322126116071429,
+      "mean_delta_pc": 0.0016043526785714285,
+      "median_delta_pc": 0.0,
+      "pc_up": 2,
+      "pc_down": 3,
+      "pc_tie": 2,
+      "mean_delta_sa": -0.03515625,
+      "mean_baseline_seconds": 291.35554809668764,
+      "mean_guided_seconds": 2618.3711407904048,
+      "mean_generation_ratio": 8.990603896664139,
+      "energy_reduction_vs_pc_gain_pearson": -0.7692590670187848,
+      "energy_reduction_vs_pc_gain_spearman": -0.6847124716486249,
+      "pc_up_sa_nondecreasing": 2,
+      "mean_accepted_updates": 3.2857142857142856,
+      "mean_energy_seconds": 2055.2538356213895
+    }
+  },
+  "exploratory_unique_1pct_lines": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    26,
+    32,
+    59,
+    111,
+    133,
+    171
+  ],
+  "exploratory_unique_1pct": {
+    "n": 18,
+    "mean_pc_baseline": 0.2803887261284722,
+    "mean_pc_condition": 0.2912122938368056,
+    "mean_delta_pc": 0.010823567708333334,
+    "median_delta_pc": 0.0,
+    "pc_up": 8,
+    "pc_down": 4,
+    "pc_tie": 6,
+    "mean_delta_sa": 0.005689832899305556,
+    "mean_baseline_seconds": 289.281211917211,
+    "mean_guided_seconds": 2625.948856151883,
+    "mean_generation_ratio": 9.079937139472849,
+    "energy_reduction_vs_pc_gain_pearson": -0.08834915770824324,
+    "energy_reduction_vs_pc_gain_spearman": -0.2881693934698829,
+    "pc_up_sa_nondecreasing": 6,
+    "mean_accepted_updates": 3.5555555555555554
+  },
+  "excluded_duplicate_prompt_pairs": [
+    {
+      "line_1based": 12,
+      "baseline_same_bytes": true,
+      "guided_same_bytes": true
+    },
+    {
+      "line_1based": 32,
+      "baseline_same_bytes": true,
+      "guided_same_bytes": true
+    }
+  ],
+  "per_prompt_pilot": [
+    {
+      "line": 12,
+      "variant": "alpha_005",
+      "pc": 0.033203125,
+      "delta_pc": -0.02685546875,
+      "delta_sa": -0.07421875,
+      "energy_reduction": 49.66609038621027
+    },
+    {
+      "line": 12,
+      "variant": "alpha_010",
+      "pc": 0.04736328125,
+      "delta_pc": -0.0126953125,
+      "delta_sa": -0.046875,
+      "energy_reduction": -17.972857122126243
+    },
+    {
+      "line": 12,
+      "variant": "alpha_020",
+      "pc": 0.010986328125,
+      "delta_pc": -0.049072265625,
+      "delta_sa": -0.31640625,
+      "energy_reduction": 92.38569518368058
+    },
+    {
+      "line": 26,
+      "variant": "alpha_005",
+      "pc": 0.1064453125,
+      "delta_pc": 0.0107421875,
+      "delta_sa": 0.0078125,
+      "energy_reduction": 43.0875433118872
+    },
+    {
+      "line": 26,
+      "variant": "alpha_010",
+      "pc": 0.095703125,
+      "delta_pc": 0.0,
+      "delta_sa": 0.0,
+      "energy_reduction": 46.199006338883464
+    },
+    {
+      "line": 26,
+      "variant": "alpha_020",
+      "pc": 0.095703125,
+      "delta_pc": 0.0,
+      "delta_sa": -0.0078125,
+      "energy_reduction": 32.49177421626928
+    },
+    {
+      "line": 32,
+      "variant": "alpha_005",
+      "pc": 0.1064453125,
+      "delta_pc": 0.03076171875,
+      "delta_sa": 0.0,
+      "energy_reduction": 24.684651124336085
+    },
+    {
+      "line": 32,
+      "variant": "alpha_010",
+      "pc": 0.0849609375,
+      "delta_pc": 0.00927734375,
+      "delta_sa": 0.0,
+      "energy_reduction": 4.812388565229412
+    },
+    {
+      "line": 32,
+      "variant": "alpha_020",
+      "pc": 0.1064453125,
+      "delta_pc": 0.03076171875,
+      "delta_sa": 0.0078125,
+      "energy_reduction": -2.468148079217684
+    },
+    {
+      "line": 59,
+      "variant": "alpha_005",
+      "pc": 0.26953125,
+      "delta_pc": 0.0244140625,
+      "delta_sa": 0.03125,
+      "energy_reduction": 76.70799268959672
+    },
+    {
+      "line": 59,
+      "variant": "alpha_010",
+      "pc": 0.22265625,
+      "delta_pc": -0.0224609375,
+      "delta_sa": 0.0,
+      "energy_reduction": 120.65058836746357
+    },
+    {
+      "line": 59,
+      "variant": "alpha_020",
+      "pc": 0.22265625,
+      "delta_pc": -0.0224609375,
+      "delta_sa": -0.03125,
+      "energy_reduction": 66.65415949204407
+    },
+    {
+      "line": 111,
+      "variant": "alpha_005",
+      "pc": 0.010986328125,
+      "delta_pc": -0.00146484375,
+      "delta_sa": -0.15234375,
+      "energy_reduction": 57.682636832396156
+    },
+    {
+      "line": 111,
+      "variant": "alpha_010",
+      "pc": 0.012451171875,
+      "delta_pc": 0.0,
+      "delta_sa": 0.078125,
+      "energy_reduction": 32.30947156715797
+    },
+    {
+      "line": 111,
+      "variant": "alpha_020",
+      "pc": 0.012451171875,
+      "delta_pc": 0.0,
+      "delta_sa": 0.1015625,
+      "energy_reduction": 91.92197692833838
+    },
+    {
+      "line": 133,
+      "variant": "alpha_005",
+      "pc": 0.34765625,
+      "delta_pc": 0.02734375,
+      "delta_sa": 0.0,
+      "energy_reduction": -19.59733783819405
+    },
+    {
+      "line": 133,
+      "variant": "alpha_010",
+      "pc": 0.34765625,
+      "delta_pc": 0.02734375,
+      "delta_sa": -0.0025634765625,
+      "energy_reduction": -22.51883489396954
+    },
+    {
+      "line": 133,
+      "variant": "alpha_020",
+      "pc": 0.376953125,
+      "delta_pc": 0.056640625,
+      "delta_sa": 0.0,
+      "energy_reduction": -62.74302072338756
+    },
+    {
+      "line": 171,
+      "variant": "alpha_005",
+      "pc": 0.033203125,
+      "delta_pc": -0.0087890625,
+      "delta_sa": 0.0,
+      "energy_reduction": -7.2156535372503185
+    },
+    {
+      "line": 171,
+      "variant": "alpha_010",
+      "pc": 0.0419921875,
+      "delta_pc": 0.0,
+      "delta_sa": 0.0,
+      "energy_reduction": 6.768918001780094
+    },
+    {
+      "line": 171,
+      "variant": "alpha_020",
+      "pc": 0.037353515625,
+      "delta_pc": -0.004638671875,
+      "delta_sa": 0.0,
+      "energy_reduction": -35.410749821520255
+    }
+  ],
+  "limitations": [
+    "Descriptive development results, seed42 only, no independent validation or significance claim.",
+    "Full13 and pilot7 overlap; do not sum their sample sizes. Union18 uses one pair per prompt.",
+    "Completed numerical evaluation does not imply complete visual review; newest hammer2%,stone,can final comparisons remain unreviewed.",
+    "Final exported MP4 energy differs from guidance-time clean-estimate energy.",
+    "Projected native parity/timing cancelled before execution; no demonstrated compute speedup."
+  ],
+  "input_sha256": {
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0001/summary.json": "ea0b975d4c6e33dba14c7614e9a5bdf76341319baf4cb59213fceda7b7fdfc4c",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0002/summary.json": "737a7a917ae5a70ccafb9a6f43c43a72f5b94df5e6b2ec419810846ca41d84f1",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0003/summary.json": "7a535f7c5ff5d9b413bee083ab2d261af0a3a0893fbd9892b3bd9fc99c7ebec1",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0004/summary.json": "99c641555b39472c818907989bca3bb39dc6b569642b803e54bac455e4b35cbc",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0005/summary.json": "a88bb1db32db6edd3b66aa74b77c7f6bc4649e973ccc99761b127e8d5c1f5e4e",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0006/summary.json": "46444787a6e0cbbddd8962e032a6cb0f57f810d51b99264d30c12362dfa47fab",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0007/summary.json": "f636d23e73578104c4e128531057a390242754f6e7f9b65f7318ebeb69372d7c",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0008/summary.json": "8b57c0d34c08c8fd2e274582fd7744c233323c42e5f8cc0d373731e120c40de6",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0009/summary.json": "f4d644d144f5697140ba4447da14e7b2df6909e5e9aab86d1495d4fe6f594c16",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0010/summary.json": "34a66150090eecd18acd3a46a3a58170c9f3696a8d770fd8a272e2f73bc653e0",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0011/summary.json": "da5e8cd82178247865ae275433851275c4064f8c737ce9330f6b229467b22bad",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0012/summary.json": "00d4e3a7be592719aab8680b3aaab94935327eb1d0564496ce1fe4f86d7eccea",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0032/summary.json": "b1a251e65a178637c354ff14cfee447b80c62c2091d4d79bc07bc1407d11d9b7",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu0-20261127/line_0012/summary.json": "3e00215f8b307cc434f711748eafa67c88bada6735ee938b03bf764b46485610",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu0-20261127/line_0026/summary.json": "0eaf9fcfa115a1cfc7012125d84db68d7691af7277f9cbef42eaa01ee3439415",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu0-20261127/line_0032/summary.json": "a57acbfa55a612881a15c81d3b4581e571df0941cf299836909615d66ff60836",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu0-20261127/line_0059/summary.json": "04474e382d2553bfd7e99c525d657b5fb026f1bec7df4e03055b9dd34c12c5f4",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu0-20261127/line_0111/summary.json": "8072bcdabb732f21a4e2c47be870ec2fb872b82b2eef5bdba06703450f8a190f",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu0-20261127/line_0133/summary.json": "92d4820ba467a82d85b03f1f330f61a42e0cad320b966da494260acb2f623d4b",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu0-20261127/line_0171/summary.json": "00cabe09fa66f50cd7ef4a040d2fa96f836938dc5f95d93b73b625cb66c65f36"
+  },
+  "stop_verified_at_utc": "2026-11-27T06:08:32.873148+00:00",
+  "gpu3_dataset_status": {
+    "state": "running",
+    "physical_gpu": 3,
+    "total_videos": 684,
+    "total_pairs": 342,
+    "completed_videos": 65,
+    "completed_pairs": 32,
+    "reused_videos": 28,
+    "child_pid": 3241208,
+    "active_line": 33,
+    "active_variant": "videorepa",
+    "phase": "generation",
+    "updated_at_utc": "2026-11-27T06:08:27.590746+00:00",
+    "active_log": "/home/jm.lim/VideoREPA/runs/5b-videophy-pair-gpu3-20261127/line_0033/videorepa.log",
+    "last_exit_code": 0
+  },
+  "research_stop_record": "/home/jm.lim/VideoREPA/runs/gpu-reallocation-20261127/research_stop_20261127.json"
+}

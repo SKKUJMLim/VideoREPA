@@ -1,0 +1,9 @@
+{
+  "created_at_utc": "2026-11-26T23:06:27.992474+00:00",
+  "script": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0111/paired_nail_diagnostic_v1/analyze.py",
+  "script_sha256": "f2e317232efd180bdcabf889a64f310dc89540ec569ef3d7dc4631a085f9e6ac",
+  "state": "Prepared before first completed hammer guidance; syntax checked, not run on guided video.",
+  "fixed_baseline_diagnostic": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0111/baseline/nail_position_v1/diagnostic.json",
+  "purpose": "Reuse baseline template/ROI/threshold unchanged; compare frame-matched valid 2D positions and inspect all49 guided overlays.",
+  "limitations": "Not calibrated depth or force; same frame index may differ in motion phase; false matches and selective occlusion remain possible; no PC input."
+}

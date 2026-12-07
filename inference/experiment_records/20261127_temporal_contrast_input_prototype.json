@@ -1,0 +1,22 @@
+{
+  "created_at_utc": "2026-11-26T20:20:58.637785+00:00",
+  "proposal": "/home/jm.lim/VideoREPA/runs/5b-energy-revision-audit-20261126/temporal_contrast_input_v1/proposal.json",
+  "proposal_sha256": "d20e178a0777fe61fdc0faba0c7948011a92593227b1a23b9e510fbd64be03af",
+  "state": "CPU Gram-component prototype verified; no native scorer/runner or guided video",
+  "cpu_tests": {
+    "passed": 4,
+    "command": "CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 T2V_cogvideox/bin/python -m unittest discover -s inference/tests -p test_temporal_contrast_metric.py -v",
+    "coverage": [
+      "Explicit input-projection Gram and total=static+contrast",
+      "Equivalent orthonormal zero-mean temporal coordinates and dimension accounting",
+      "Invariance to time-constant row component; pure constant sensitivity maps to zero",
+      "Invalid shapes/single-frame/nonfinite inputs rejected"
+    ]
+  },
+  "source_sha256": {
+    "inference/temporal_contrast_metric.py": "75cf5f3c80717cd73de8a13019adba0b51ac408bf5cb486a752142d0cd28ebaa",
+    "inference/tests/test_temporal_contrast_metric.py": "86f25ffc7669c0effe01c736d252d1864076e6c0eb3b1cd9296310983204519f"
+  },
+  "current_batches_changed": false,
+  "native_experiment_launched": false
+}

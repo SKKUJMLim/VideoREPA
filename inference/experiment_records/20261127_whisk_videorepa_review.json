@@ -1,0 +1,79 @@
+{
+  "recorded_at_utc": "2026-11-26T21:56:42.618123+00:00",
+  "artifacts": {
+    "created_at_utc": "2026-11-26T21:56:04.329991+00:00",
+    "source": {
+      "manifest": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0009/videorepa/manifest.json",
+      "manifest_sha256": "311464c7e32dc1a6ed48b37f65020121e91abc7ba29cad6d4aa367a5fb4baf98",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0009/videorepa/prompt_000_seed_42.mp4",
+      "video_sha256": "e9506ec5ac2276b1449746a4e48abe927c3a290ddfcfe94eddeb3550fdbcef85",
+      "method": "videorepa_5b",
+      "seed": 42,
+      "prompt": "In a cozy kitchen, a hand grips a metal whisk, which is poised above a small bowl filled with a single egg. The camera zooms in as the whisk is vigorously moved in circular motions, breaking the egg yolk and blending the egg whites into a smooth mixture. The whisk stirs rapidly, creating a frothy texture as the egg is thoroughly mixed. The camera follows the rhythmic motion of the whisk, capturing the slight splashes of egg that rise from the bowl as the egg becomes a unified, silky mixture ready for cooking.",
+      "generation_seconds": 287.2180072059855,
+      "stream": {
+        "width": 720,
+        "height": 480,
+        "avg_frame_rate": "8/1",
+        "nb_frames": "49"
+      }
+    },
+    "baseline": {
+      "manifest": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0009/cogvideox/manifest.json",
+      "manifest_sha256": "038f3fc2f12d2571cfe410579efa2ebc7d71d7f63a8863cc582c0291a8cf2a4e",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0009/cogvideox/prompt_000_seed_42.mp4",
+      "video_sha256": "a6a02300c00f5be460ca30084b6e39c2762ae6cc992f87667490bec984d2c8db",
+      "method": "original_cogvideox_5b",
+      "seed": 42,
+      "prompt": "In a cozy kitchen, a hand grips a metal whisk, which is poised above a small bowl filled with a single egg. The camera zooms in as the whisk is vigorously moved in circular motions, breaking the egg yolk and blending the egg whites into a smooth mixture. The whisk stirs rapidly, creating a frothy texture as the egg is thoroughly mixed. The camera follows the rhythmic motion of the whisk, capturing the slight splashes of egg that rise from the bowl as the egg becomes a unified, silky mixture ready for cooking.",
+      "generation_seconds": 286.25739677087404,
+      "stream": {
+        "width": 720,
+        "height": 480,
+        "avg_frame_rate": "8/1",
+        "nb_frames": "49"
+      }
+    },
+    "diagnostics": {
+      "mean_frame_difference": 7.0945563316345215,
+      "pixel_mae_vs_baseline": 48.4884033203125,
+      "baseline_mean_frame_difference": 17.55156707763672
+    },
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0009/videorepa/review_artifacts_pre_pc/all_frames.jpg",
+    "contact_sheet_sha256": "f4ba44643870246d493eca16e63ff18eee4847479973d4b4cec4b6d768ddc2a9",
+    "script_sha256": "0a819d91d7c8094d84a58d55d8182d1fb05b21c0b5290ce87c95626b143fd9bd",
+    "pc_sa_read_by_this_tool": false,
+    "visual_review": "pending; artifact generation does not constitute visual inspection",
+    "limitations": [
+      "Pixel/motion statistics do not measure physical correctness.",
+      "These checks do not replace the frozen experiment protocol audit.",
+      "Model changes can change composition despite shared prompt/seed.",
+      "No claim that the reviewer is blinded or that scoring has not occurred."
+    ]
+  },
+  "visual_review": {
+    "created_at_utc": "2026-11-26T21:56:42.618123+00:00",
+    "line_1based": 9,
+    "variant": "videorepa",
+    "video_sha256": "e9506ec5ac2276b1449746a4e48abe927c3a290ddfcfe94eddeb3550fdbcef85",
+    "baseline_sha256": "a6a02300c00f5be460ca30084b6e39c2762ae6cc992f87667490bec984d2c8db",
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0009/videorepa/review_artifacts_pre_pc/all_frames.jpg",
+    "contact_sheet_sha256": "f4ba44643870246d493eca16e63ff18eee4847479973d4b4cec4b6d768ddc2a9",
+    "native_detail": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0009/videorepa/review_artifacts_pre_pc/native_mixing_detail.jpg",
+    "native_detail_sha256": "d0f1737a5ac01be2eaff7cde5a144be97c49892fac55095066592bbaaec409bb",
+    "scope": "All49 VideoREPA frames plus native0/8/16/24/36/48 inspected before this scene PC/SA. Baseline review and method labels known.",
+    "pc_sa_read": false,
+    "observed": [
+      "Repeated whisk motion over/in yellow-orange liquid in a transparent glass bowl; broad bowl/whisk geometry remains coherent.",
+      "A rounded central yolk-like body remains visible through later frames, including36; final motion blur limits exact endpoint shape.",
+      "A light bubbly/foamy rim is already present at the opening. No clear rupture followed by complete blending is established.",
+      "Composition differs from baseline: glass bowl, different view and whisk path. Pixel difference and lower mean frame change are not evidence of better physics."
+    ],
+    "physics_verdict": "Whisking is present, but restoration of requested yolk rupture and unified mixing is not established; no demonstrated physical repair.",
+    "limitations": [
+      "Contact-sheet/native-still inspection is not continuous playback or independent expert assessment.",
+      "Fine immersion/contact, applied force and required mixing time cannot be inferred reliably from these frames.",
+      "Motion blur/occlusion limit endpoint judgment; missing requested completion is not alone a physical-law violation."
+    ]
+  }
+}

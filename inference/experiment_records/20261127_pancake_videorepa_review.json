@@ -1,0 +1,81 @@
+{
+  "created_at_utc": "2026-11-26T18:51:18.926794+00:00",
+  "artifacts": {
+    "created_at_utc": "2026-11-26T18:50:19.916805+00:00",
+    "source": {
+      "manifest": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0006/videorepa/manifest.json",
+      "manifest_sha256": "4f88db62708c5dcce64c6f5da6dbaf221865a196d64126f6c4d9a9b823240142",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0006/videorepa/prompt_000_seed_42.mp4",
+      "video_sha256": "9cdacd8162abdcac8d64edf6daee0a6b674e75950571d1277a1cd74db8a2e80c",
+      "method": "videorepa_5b",
+      "seed": 42,
+      "prompt": "In a bustling kitchen, a golden-brown pancake sizzles on a hot griddle. The camera focuses on a shiny metal pancake turner as it slides effortlessly beneath the pancake, its smooth surface catching the light. With a swift, controlled motion, the pancake turner lifts the pancake into the air, flipping it gracefully. The pancake flips over, its other side now golden and perfectly cooked. The griddle hisses slightly as the pancake lands, continuing to cook as the turner retreats, leaving behind a flawless, perfectly cooked pancake.",
+      "generation_seconds": 287.89978376799263,
+      "stream": {
+        "width": 720,
+        "height": 480,
+        "avg_frame_rate": "8/1",
+        "nb_frames": "49"
+      }
+    },
+    "baseline": {
+      "manifest": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0006/cogvideox/manifest.json",
+      "manifest_sha256": "311272bee2884300fbe864c22a3811e3a42b6baacc5734fdb40b1a8695e23434",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0006/cogvideox/prompt_000_seed_42.mp4",
+      "video_sha256": "1fa2a333c3651cd456913554b1e59916a979017c652973f5df33863084b6e9a8",
+      "method": "original_cogvideox_5b",
+      "seed": 42,
+      "prompt": "In a bustling kitchen, a golden-brown pancake sizzles on a hot griddle. The camera focuses on a shiny metal pancake turner as it slides effortlessly beneath the pancake, its smooth surface catching the light. With a swift, controlled motion, the pancake turner lifts the pancake into the air, flipping it gracefully. The pancake flips over, its other side now golden and perfectly cooked. The griddle hisses slightly as the pancake lands, continuing to cook as the turner retreats, leaving behind a flawless, perfectly cooked pancake.",
+      "generation_seconds": 286.89981671003625,
+      "stream": {
+        "width": 720,
+        "height": 480,
+        "avg_frame_rate": "8/1",
+        "nb_frames": "49"
+      }
+    },
+    "diagnostics": {
+      "mean_frame_difference": 6.233895301818848,
+      "pixel_mae_vs_baseline": 32.792667388916016,
+      "baseline_mean_frame_difference": 5.697780132293701
+    },
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0006/videorepa/review_artifacts_pre_pc/all_frames.jpg",
+    "contact_sheet_sha256": "c070499732d844a3b05f9ce7953cfa524a370712dd410b480989ef9234e30eba",
+    "script_sha256": "0a819d91d7c8094d84a58d55d8182d1fb05b21c0b5290ce87c95626b143fd9bd",
+    "pc_sa_read_by_this_tool": false,
+    "visual_review": "pending; artifact generation does not constitute visual inspection",
+    "limitations": [
+      "Pixel/motion statistics do not measure physical correctness.",
+      "These checks do not replace the frozen experiment protocol audit.",
+      "Model changes can change composition despite shared prompt/seed.",
+      "No claim that the reviewer is blinded or that scoring has not occurred."
+    ]
+  },
+  "visual_review": {
+    "created_at_utc": "2026-11-26T18:51:18.926063+00:00",
+    "line_1based": 6,
+    "variant": "videorepa",
+    "video_sha256": "9cdacd8162abdcac8d64edf6daee0a6b674e75950571d1277a1cd74db8a2e80c",
+    "baseline_sha256": "1fa2a333c3651cd456913554b1e59916a979017c652973f5df33863084b6e9a8",
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0006/videorepa/review_artifacts_pre_pc/all_frames.jpg",
+    "contact_sheet_sha256": "c070499732d844a3b05f9ce7953cfa524a370712dd410b480989ef9234e30eba",
+    "native_detail": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0006/videorepa/review_artifacts_pre_pc/native_action_detail.jpg",
+    "native_detail_sha256": "622a2d839335469c7c048037780fedb371b2862b92993678e9a5d9da3de57583",
+    "scope": "All49 frames plus native frames12/16/20/32/40/48; before this scene PC/SA, method labels known",
+    "pc_sa_read": false,
+    "observed": [
+      "Two pancake-like forms are present from the beginning, with the lower one staying on the griddle.",
+      "The upper form lifts, rotates toward the camera and descends toward the rear-right griddle area.",
+      "During rotation a large pale/metal-like circular surface dominates the upper object; the boundary between the pancake and supporting utensil is ambiguous.",
+      "The upper form remains angled in the final frames; a clean released flip followed by a settled flat landing cannot be verified."
+    ],
+    "compared_to_baseline": "More return/rotation motion is visible, but utensil/object identity and landing remain unresolved; no established physical repair.",
+    "limitations": [
+      "The pale surface could include an occluding utensil; do not assert material transformation from these views alone.",
+      "Two initial objects do not establish spontaneous duplication.",
+      "Contact/occlusion and the cropped right edge limit endpoint interpretation.",
+      "Assistant contact-sheet/native-frame inspection is not continuous playback or independent expert validation.",
+      "Cross-model pixel differences are confounded by changed composition and appearance."
+    ]
+  }
+}

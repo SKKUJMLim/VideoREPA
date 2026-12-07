@@ -1,0 +1,60 @@
+{
+  "created_at_utc": "2026-11-26T17:29:31.684444+00:00",
+  "state": "generation reviewed; PC/SA pending",
+  "diagnostics": {
+    "created_at_utc": "2026-11-26T17:28:56.902721+00:00",
+    "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0004/physical_guidance/prompt_000_seed_42.mp4",
+    "sha256": "09efebbd253a4a21727e19129d51fdd80cbb7237a5e3c1696c9f7a952eb8e6d1",
+    "baseline_sha256": "6d68a6f6eb703927b91a820e3afd4a7c58b0ad423794bb1841624bb9c9c0ab55",
+    "generation_seconds": 2639.439156892011,
+    "validation": {
+      "width": 720,
+      "height": 480,
+      "r_frame_rate": "8/1",
+      "nb_frames": "49"
+    },
+    "accepted_steps": [
+      30,
+      35,
+      40,
+      45
+    ],
+    "selected_signs": [
+      null,
+      1,
+      -1,
+      -1,
+      1
+    ],
+    "next_prediction_checks": 5,
+    "energy_seconds": 2074.769928533118,
+    "pixel_mae_vs_baseline": 2.278421640396118,
+    "mean_frame_difference_baseline": 12.036273002624512,
+    "mean_frame_difference_guidance": 12.040775299072266,
+    "pc_status": "pending; not read",
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0004/physical_guidance/review_pre_pc.jpg"
+  },
+  "visual_review": {
+    "created_at_utc": "2026-11-26T17:29:31.684214+00:00",
+    "line_1based": 4,
+    "video_sha256": "09efebbd253a4a21727e19129d51fdd80cbb7237a5e3c1696c9f7a952eb8e6d1",
+    "baseline_sha256": "6d68a6f6eb703927b91a820e3afd4a7c58b0ad423794bb1841624bb9c9c0ab55",
+    "scope": "All49-frame contact sheet compared with previously reviewed matched baseline, before scene PC/SA",
+    "pc_sa_read": false,
+    "observed": [
+      "Onboard viewpoint, broad sail/deck/rail geometry and horizon remain coherent.",
+      "Moving waves and hull-adjacent spray/foam remain; no visible freezing or disappearance of the broad sailing action.",
+      "Changes are predominantly local surface/contour detail; no clear physical correction or gross new visual collapse is identified."
+    ],
+    "physical_correction_established": false,
+    "action_preservation": "Broad sailing/wave/spray sequence retained",
+    "baseline_context": "Baseline already appeared broadly natural with no clear physical violation; treat as a preservation case.",
+    "limitations": [
+      "Contact sheets cannot establish wind/force/buoyancy correctness.",
+      "Frame differences and small pixel MAE do not measure physics.",
+      "Assistant inspection, not independent expert evaluation or continuous playback."
+    ],
+    "pc_status": "Pending independent terminal PC/SA; no outcome inferred from local energy descent."
+  },
+  "energy_fraction": 0.7860646922341634
+}

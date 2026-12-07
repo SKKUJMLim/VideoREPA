@@ -1,0 +1,66 @@
+{
+  "created_at_utc": "2026-11-26T20:07:54.304301+00:00",
+  "artifacts": {
+    "created_at_utc": "2026-11-26T20:06:33.848443+00:00",
+    "source": {
+      "manifest": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0059/baseline/manifest.json",
+      "manifest_sha256": "112a08ef1f0e8ed205cf1750d0aff97d5474af251cec7afd778ff17a802fe1d8",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0059/baseline/prompt_000_seed_42.mp4",
+      "video_sha256": "8e9852339280c9eecbfa50255396ac3a112ef47dfc00c2fbde9538141a6d1ec4",
+      "method": "original_cogvideox_5b",
+      "seed": 42,
+      "prompt": "In a sunlit park, a swing hangs from sturdy ropes, gently swaying back and forth in the calm breeze. The camera focuses on the swing as it moves freely through the air, its motion smooth and uninterrupted. The seat rocks gently, with no one on it, creating a peaceful, rhythmic movement as it swings back and forth in the open space.",
+      "generation_seconds": 287.2137882790994,
+      "stream": {
+        "width": 720,
+        "height": 480,
+        "avg_frame_rate": "8/1",
+        "nb_frames": "49"
+      }
+    },
+    "baseline": null,
+    "diagnostics": {
+      "mean_frame_difference": 17.610904693603516
+    },
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0059/baseline/review_artifacts_pre_guidance/all_frames.jpg",
+    "contact_sheet_sha256": "75ed92990fd864dfc78a7ccbe2fa381cdc74c96d6e57eb659ab12b42e3a5105a",
+    "script_sha256": "0a819d91d7c8094d84a58d55d8182d1fb05b21c0b5290ce87c95626b143fd9bd",
+    "pc_sa_read_by_this_tool": false,
+    "visual_review": "pending; artifact generation does not constitute visual inspection",
+    "limitations": [
+      "Pixel/motion statistics do not measure physical correctness.",
+      "These checks do not replace the frozen experiment protocol audit.",
+      "Model changes can change composition despite shared prompt/seed.",
+      "No claim that the reviewer is blinded or that scoring has not occurred."
+    ]
+  },
+  "visual_review": {
+    "created_at_utc": "2026-11-26T20:07:54.304301+00:00",
+    "line_1based": 59,
+    "variant": "baseline",
+    "video_sha256": "8e9852339280c9eecbfa50255396ac3a112ef47dfc00c2fbde9538141a6d1ec4",
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0059/baseline/review_artifacts_pre_guidance/all_frames.jpg",
+    "contact_sheet_sha256": "75ed92990fd864dfc78a7ccbe2fa381cdc74c96d6e57eb659ab12b42e3a5105a",
+    "native_detail": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0059/baseline/review_artifacts_pre_guidance/native_support_detail.jpg",
+    "native_detail_sha256": "79f8437560133130d67a162a06a673264238606286a20e2664f40a913df02c57",
+    "scope": "All49 baseline frames plus native0/4/20/22/35/43 before completed guided outputs and this scene PC/SA;0.5% generation has already started",
+    "pc_sa_read": false,
+    "prospective_criteria": "/home/jm.lim/VideoREPA/inference/experiment_records/20261127_remaining_pilot_visual_criteria.json",
+    "prospective_criteria_sha256": "aac8765b02bd4dcc3612ca3ab56cd7503fe65a373c70bbff7ef19b8e49226336",
+    "observed": [
+      "Empty suspended seat-like forms exhibit repeated back-and-forth motion with direction reversals.",
+      "Two overlapping horizontal seat-like forms and multiple suspension lines are present from the opening frames; their changing overlap is not evidence of spontaneous duplication.",
+      "Visible suspension-to-seat connections are broadly retained; no clear detachment, teleportation or collapse established.",
+      "Fixed support posts/background provide context for the motion, but depth, upper attachment points and actual rope lengths are not fully visible."
+    ],
+    "physics_verdict": "No clear physical-law violation established; provisional action/structure-preservation case with ambiguous overlapping-seat geometry.",
+    "followup_criterion": "Preserve observable oscillation/reversals and suspension continuity; do not count freezing/removing seats as repair.",
+    "limitations": [
+      "Single-view silhouettes/occlusion limit object identity and three-dimensional trajectory judgments.",
+      "Wind can supply energy; no damping, period, tension or gravitational-trajectory claim.",
+      "Contact sheets are not continuous playback or independent expert evaluation.",
+      "A prompt mentioning one swing does not make an extra initially present empty swing a physical-law violation."
+    ]
+  },
+  "pc_sa": "pending"
+}

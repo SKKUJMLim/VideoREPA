@@ -1,0 +1,113 @@
+{
+  "created_at_utc": "2026-11-26T18:23:51.653041+00:00",
+  "artifacts": {
+    "created_at_utc": "2026-11-26T18:23:16.062592+00:00",
+    "source": {
+      "manifest": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0026/alpha_005/manifest.json",
+      "manifest_sha256": "7e32820cfc60c2cf2cca5bab4fcb8c588402e87c50850b7e6bbc0ce447f91887",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0026/alpha_005/prompt_000_seed_42.mp4",
+      "video_sha256": "d2c0fc49c15432aaef0de07b41e496b15fdccda9ab8b55e43bcf47ffcd9b57f8",
+      "method": "jepa-clean",
+      "seed": 42,
+      "prompt": "On a smooth cement path, a sturdy wheel begins to roll steadily forward. The camera focuses on the wheel as it turns with rhythmic precision, its surface catching the sunlight with each rotation. As the wheel moves across the path, it creates a soft rolling sound, the motion smooth and uninterrupted by the slight unevenness of the concrete. The scene captures the simplicity of the wheel’s progress, gliding effortlessly along the surface as it continues its journey.",
+      "generation_seconds": 2664.612496820977,
+      "stream": {
+        "width": 720,
+        "height": 480,
+        "avg_frame_rate": "8/1",
+        "nb_frames": "49"
+      }
+    },
+    "baseline": {
+      "manifest": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0026/baseline/manifest.json",
+      "manifest_sha256": "991f4c44da32db80a8ee0886fc7f7ca7aeaa40d983f3eaea71b329d17b9c5ef2",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0026/baseline/prompt_000_seed_42.mp4",
+      "video_sha256": "67313d052f05c8c44dc150d51d63374b82acc1952b819bfb5a39f499e9df502d",
+      "method": "original_cogvideox_5b",
+      "seed": 42,
+      "prompt": "On a smooth cement path, a sturdy wheel begins to roll steadily forward. The camera focuses on the wheel as it turns with rhythmic precision, its surface catching the sunlight with each rotation. As the wheel moves across the path, it creates a soft rolling sound, the motion smooth and uninterrupted by the slight unevenness of the concrete. The scene captures the simplicity of the wheel’s progress, gliding effortlessly along the surface as it continues its journey.",
+      "generation_seconds": 299.39162756386213,
+      "stream": {
+        "width": 720,
+        "height": 480,
+        "avg_frame_rate": "8/1",
+        "nb_frames": "49"
+      }
+    },
+    "diagnostics": {
+      "mean_frame_difference": 10.951081275939941,
+      "pixel_mae_vs_baseline": 1.5177785158157349,
+      "baseline_mean_frame_difference": 11.000960350036621
+    },
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0026/alpha_005/review_artifacts_pre_pc/all_frames.jpg",
+    "contact_sheet_sha256": "5e6a8e36552b331129e52804baeab1c0dc5990b766003eea01e9a0edd62cabad",
+    "script_sha256": "0a819d91d7c8094d84a58d55d8182d1fb05b21c0b5290ce87c95626b143fd9bd",
+    "pc_sa_read_by_this_tool": false,
+    "visual_review": "pending; artifact generation does not constitute visual inspection",
+    "limitations": [
+      "Pixel/motion statistics do not measure physical correctness.",
+      "These checks do not replace the frozen experiment protocol audit.",
+      "Model changes can change composition despite shared prompt/seed.",
+      "No claim that the reviewer is blinded or that scoring has not occurred."
+    ]
+  },
+  "visual_review": {
+    "created_at_utc": "2026-11-26T18:23:49.654200+00:00",
+    "line_1based": 26,
+    "variant": "alpha_005",
+    "video_sha256": "d2c0fc49c15432aaef0de07b41e496b15fdccda9ab8b55e43bcf47ffcd9b57f8",
+    "baseline_sha256": "67313d052f05c8c44dc150d51d63374b82acc1952b819bfb5a39f499e9df502d",
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0026/alpha_005/review_artifacts_pre_pc/all_frames.jpg",
+    "contact_sheet_sha256": "5e6a8e36552b331129e52804baeab1c0dc5990b766003eea01e9a0edd62cabad",
+    "scope": "Baseline and guided all49-frame contact sheets, before this scene PC/SA evaluation; method labels and other-scene results known",
+    "pc_sa_read": false,
+    "observed": [
+      "The tire/rim close-up and ground-texture displacement remain similar to baseline.",
+      "Broad contact geometry is retained; no clear gross collapse, freezing or new distracting object is established in these frames.",
+      "Small local appearance differences do not establish correction of a physical failure."
+    ],
+    "physics_verdict": "No clear physical correction established; baseline kinematics remain difficult to assess.",
+    "limitations": [
+      "Symmetric rim and cropped hub prevent reliable angular-speed/no-slip verification.",
+      "Contact-sheet review is not continuous playback, optical-flow measurement or independent expert validation.",
+      "Pixel MAE and frame-change metrics are not physics scores."
+    ]
+  },
+  "guidance": {
+    "scheduled_steps": [
+      25,
+      30,
+      35,
+      40,
+      45
+    ],
+    "accepted_steps": [
+      25,
+      35,
+      40
+    ],
+    "selected_signs": [
+      1,
+      null,
+      -1,
+      -1,
+      null
+    ],
+    "native_prediction_checks": 5,
+    "all_exact_match": true,
+    "energy_seconds": 2107.459099892061,
+    "energy_fraction": 0.790906408495183,
+    "generation_cost_ratio": 8.900090221302525
+  },
+  "comparison": {
+    "path": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0026/baseline_vs_alpha005_pre_pc.mp4",
+    "sha256": "0d30fb2350af9459647d5ef0cd5a45c6cfd06e54a712c0f56e37675fdab2dce4",
+    "stream": {
+      "width": 1152,
+      "height": 424,
+      "avg_frame_rate": "8/1",
+      "nb_frames": "49"
+    }
+  },
+  "pc_sa": "pending; do not infer PC from energy or pixel changes"
+}

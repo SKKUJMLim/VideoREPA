@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-26",
+  "status": "static_audit_complete_original_video_unidentified",
+  "user_question": "Earlier CogVideo diving video differs from current VideoREPA output; is seed the cause?",
+  "exact_prompt_match": true,
+  "prompt_source_line_1based": 32,
+  "current_manifest": "/home/jm.lim/VideoREPA/runs/cogvideox-5b-dpm-diving-20261119/scene_01/baseline/manifest.json",
+  "current_settings": {
+    "model_id": "zai-org/CogVideoX-5b",
+    "revision": "8fc5b281006c82b82d34fd2543d2f0ebb4e7e321",
+    "dtype": "bfloat16",
+    "scheduler": "dpm",
+    "seeds": [
+      42
+    ],
+    "num_inference_steps": 50,
+    "guidance_scale": 6.0,
+    "use_dynamic_cfg": false,
+    "num_frames": 49,
+    "height": 480,
+    "width": 720,
+    "fps": 8
+  },
+  "current_generator_device": "cpu",
+  "legacy_evidence": {
+    "command_file": "/home/jm.lim/CogVideo/outputs/command.txt",
+    "command_seed": 42,
+    "command_dtype": "float16",
+    "command_model": "zai-org/CogVideoX-5b",
+    "batch_source": "/home/jm.lim/CogVideo/inference/batch_generate_videophy.py",
+    "batch_dynamic_cfg": true,
+    "batch_scheduler": "CogVideoXDPMScheduler trailing",
+    "batch_generator": "torch.Generator().manual_seed(seed), CPU by default",
+    "pinned_git_cli_revision": "7256c9046f485ed641af760d912275dac4a02090",
+    "pinned_cli_dynamic_cfg": true,
+    "cli_dtype_default": "bfloat16; saved command explicitly overrides to float16"
+  },
+  "confirmed_configuration_differences": [
+    "Dynamic CFG in CogVideo source versus constant CFG6 in the shown VideoREPA baseline",
+    "FP16 in saved CogVideo command versus BF16 in current manifest"
+  ],
+  "limitations": [
+    "Saved commands/source do not prove the precise settings used for the user-referenced historical video",
+    "No original MP4/run manifest found under the current CogVideo directory; user has been asked for its current file path",
+    "Legacy checkpoint revision and actual installed dependency versions remain unverified; requirements are not installed-runtime provenance",
+    "Cannot isolate causal contribution of CFG, precision, seed or runtime without reference run identification/controlled generation"
+  ],
+  "interpretation": "Seed-only explanation is not supported: documented commands and current manifest both specify42, while other sampling settings differ. Current within-VideoREPA baseline/guidance comparisons stay matched; cross-repository bitwise reproduction was not established.",
+  "next_step": "Identify original video/config, then match baseline generation settings before attributing differences to guidance or changing seeds."
+}

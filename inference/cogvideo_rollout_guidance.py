@@ -17,11 +17,14 @@ from reference.cogvideo_guidance import PhysicsGuidanceConfig, VJEPAPhysicsGuida
 
 
 class CogVideoRolloutGuidance(VJEPAPhysicsGuidance):
+    supports_dynamic_cfg = False
+
     def __init__(self, pipe, encoder, config, output_dir, generation_config):
         if type(pipe.scheduler) not in (CogVideoXDDIMScheduler, CogVideoXDPMScheduler):
             raise ValueError("Rollout requires native CogVideoX DDIM or DPM")
-        if generation_config["use_dynamic_cfg"]:
+        if generation_config["use_dynamic_cfg"] and not self.supports_dynamic_cfg:
             raise ValueError("Reference adapter requires explicit constant CFG")
+        self.use_dynamic_cfg = generation_config["use_dynamic_cfg"]
         if config["decode_scale"] != 1:
             raise ValueError("Reference guidance decodes at full resolution")
         if config["strength"] < 0:
@@ -85,6 +88,8 @@ class CogVideoRolloutGuidance(VJEPAPhysicsGuidance):
 
     @torch.no_grad()
     def _rollout_to_final(self, latents, step, prompt_embeds, negative_prompt_embeds):
+        if self.use_dynamic_cfg:
+            raise ValueError("Legacy rollout does not implement Dynamic CFG")
         del negative_prompt_embeds  # CFG embeddings are already concatenated by the pipeline.
         pipe = self.pipeline
         scheduler = type(pipe.scheduler).from_config(pipe.scheduler.config)

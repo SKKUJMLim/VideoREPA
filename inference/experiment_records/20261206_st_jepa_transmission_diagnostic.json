@@ -1,0 +1,25 @@
+{
+  "purpose": "Identify where an actual one-step physical-gradient perturbation loses final visible effect; no asserted cause yet.",
+  "output": "/home/jm.lim/VideoREPA/runs/5b-st-jepa-transmission-diagnostic-gpu3-20261206",
+  "gpu": 3,
+  "tmux": "st-jepa-transmission-gpu3-20261206",
+  "source": "inference/scripts/diagnose_st_jepa_transmission.py",
+  "cases": [
+    "baseline",
+    "physical_impulse",
+    "random_impulse"
+  ],
+  "line": 10,
+  "seed": 42,
+  "intervention_step": 25,
+  "next_state_rms_fraction": 0.01,
+  "diagnostics": [
+    "Actual transformer input equality to preceding corrected/cast state",
+    "Shared generator equality at all50steps",
+    "Baseline/perturbed incoming, model prediction, clean estimate and outgoing latent differences",
+    "Gradient energy by temporal slot/channel and top1pct coordinates",
+    "Final latent and pre-MP4 VAE pixel differences"
+  ],
+  "GPU0_sources_unchanged": true,
+  "limitation": "One prompt/seed/impulse; not full repeated schedule or physical-quality evaluation."
+}

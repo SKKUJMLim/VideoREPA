@@ -1,0 +1,276 @@
+{
+  "created_at_utc": "2026-11-26T15:28:51.002530+00:00",
+  "state": "retrospective decision audit complete",
+  "unique_prompts": 3,
+  "completed_trajectories": 5,
+  "decision_count": 25,
+  "changed_decisions": 0,
+  "fixed_mean_gain": 0.001,
+  "fixed_total_gain": 1.023,
+  "legacy_total_threshold_range": [
+    0.03693662014033741,
+    1.7452137964095915
+  ],
+  "rows": [
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/alpha_005",
+      "step": 25,
+      "selected_sign": null,
+      "positive_gain": -5.498884345464376,
+      "negative_gain": -40.35030962186454,
+      "threshold": 0.8853598107296226,
+      "fixed_gain_selected_sign": null,
+      "selection_changed": false
+    },
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/alpha_005",
+      "step": 30,
+      "selected_sign": 1,
+      "positive_gain": 47.955502063870824,
+      "negative_gain": 5.436149095217843,
+      "threshold": 0.49170870643662856,
+      "fixed_gain_selected_sign": 1,
+      "selection_changed": false
+    },
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/alpha_005",
+      "step": 35,
+      "selected_sign": 1,
+      "positive_gain": 7.185981057016875,
+      "negative_gain": -23.119108502460563,
+      "threshold": 0.3618550063358094,
+      "fixed_gain_selected_sign": 1,
+      "selection_changed": false
+    },
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/alpha_005",
+      "step": 40,
+      "selected_sign": 1,
+      "positive_gain": 54.93876460943301,
+      "negative_gain": 2.1760002211331084,
+      "threshold": 0.341427539105215,
+      "fixed_gain_selected_sign": 1,
+      "selection_changed": false
+    },
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/alpha_005",
+      "step": 45,
+      "selected_sign": 1,
+      "positive_gain": 3.7565550309046785,
+      "negative_gain": 0.8166985779403291,
+      "threshold": 0.05005067432413711,
+      "fixed_gain_selected_sign": 1,
+      "selection_changed": false
+    },
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/alpha_010",
+      "step": 25,
+      "selected_sign": null,
+      "positive_gain": -82.26241332367499,
+      "negative_gain": -15.087328859351715,
+      "threshold": 0.8853598107296226,
+      "fixed_gain_selected_sign": null,
+      "selection_changed": false
+    },
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/alpha_010",
+      "step": 30,
+      "selected_sign": 1,
+      "positive_gain": 10.325024549984846,
+      "negative_gain": -25.087652269399143,
+      "threshold": 0.49170870643662856,
+      "fixed_gain_selected_sign": 1,
+      "selection_changed": false
+    },
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/alpha_010",
+      "step": 35,
+      "selected_sign": 1,
+      "positive_gain": 109.57196322639209,
+      "negative_gain": 3.457264257622171,
+      "threshold": 0.3156526647202742,
+      "fixed_gain_selected_sign": 1,
+      "selection_changed": false
+    },
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/alpha_010",
+      "step": 40,
+      "selected_sign": null,
+      "positive_gain": -27.09482234597408,
+      "negative_gain": -33.156784637475084,
+      "threshold": 0.39390527338465475,
+      "fixed_gain_selected_sign": null,
+      "selection_changed": false
+    },
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/alpha_010",
+      "step": 45,
+      "selected_sign": -1,
+      "positive_gain": 2.8860056655717443,
+      "negative_gain": 3.7227322560816134,
+      "threshold": 0.06288333283958908,
+      "fixed_gain_selected_sign": -1,
+      "selection_changed": false
+    },
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/alpha_020",
+      "step": 25,
+      "selected_sign": null,
+      "positive_gain": -94.35420855148641,
+      "negative_gain": -65.49803863335842,
+      "threshold": 0.8853598107296226,
+      "fixed_gain_selected_sign": null,
+      "selection_changed": false
+    },
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/alpha_020",
+      "step": 30,
+      "selected_sign": 1,
+      "positive_gain": 64.9162374735526,
+      "negative_gain": -84.38843619169097,
+      "threshold": 0.49170870643662856,
+      "fixed_gain_selected_sign": 1,
+      "selection_changed": false
+    },
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/alpha_020",
+      "step": 35,
+      "selected_sign": 1,
+      "positive_gain": 66.23714466596397,
+      "negative_gain": -6.42063260536753,
+      "threshold": 0.26419117843972784,
+      "fixed_gain_selected_sign": 1,
+      "selection_changed": false
+    },
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/alpha_020",
+      "step": 40,
+      "selected_sign": 1,
+      "positive_gain": 37.74645559068813,
+      "negative_gain": 22.011170126772186,
+      "threshold": 0.35320808865518655,
+      "fixed_gain_selected_sign": 1,
+      "selection_changed": false
+    },
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/alpha_020",
+      "step": 45,
+      "selected_sign": 1,
+      "positive_gain": 38.052247868178526,
+      "negative_gain": 13.596947261649916,
+      "threshold": 0.03693662014033741,
+      "fixed_gain_selected_sign": 1,
+      "selection_changed": false
+    },
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0001/physical_guidance",
+      "step": 25,
+      "selected_sign": -1,
+      "positive_gain": -59.52486427515987,
+      "negative_gain": 4.200764301230038,
+      "threshold": 1.7452137964095915,
+      "fixed_gain_selected_sign": -1,
+      "selection_changed": false
+    },
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0001/physical_guidance",
+      "step": 30,
+      "selected_sign": 1,
+      "positive_gain": 28.24539323946624,
+      "negative_gain": 26.57119992728076,
+      "threshold": 1.4861937036788149,
+      "fixed_gain_selected_sign": 1,
+      "selection_changed": false
+    },
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0001/physical_guidance",
+      "step": 35,
+      "selected_sign": null,
+      "positive_gain": -7.682305369816277,
+      "negative_gain": -32.24465887052202,
+      "threshold": 1.5280352090064002,
+      "fixed_gain_selected_sign": null,
+      "selection_changed": false
+    },
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0001/physical_guidance",
+      "step": 40,
+      "selected_sign": null,
+      "positive_gain": -7.6155908283453755,
+      "negative_gain": -29.80191824340227,
+      "threshold": 1.6601175430901345,
+      "fixed_gain_selected_sign": null,
+      "selection_changed": false
+    },
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0001/physical_guidance",
+      "step": 45,
+      "selected_sign": 1,
+      "positive_gain": 31.758334893247593,
+      "negative_gain": -18.129080969099277,
+      "threshold": 1.643545149254933,
+      "fixed_gain_selected_sign": 1,
+      "selection_changed": false
+    },
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0002/physical_guidance",
+      "step": 25,
+      "selected_sign": 1,
+      "positive_gain": 76.0361397845586,
+      "negative_gain": 46.612303211489916,
+      "threshold": 1.4733164561783223,
+      "fixed_gain_selected_sign": 1,
+      "selection_changed": false
+    },
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0002/physical_guidance",
+      "step": 30,
+      "selected_sign": 1,
+      "positive_gain": 40.05227368038891,
+      "negative_gain": -2.662777354095624,
+      "threshold": 1.3831201471551429,
+      "fixed_gain_selected_sign": 1,
+      "selection_changed": false
+    },
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0002/physical_guidance",
+      "step": 35,
+      "selected_sign": 1,
+      "positive_gain": 45.6262937317606,
+      "negative_gain": -37.63664549859982,
+      "threshold": 1.3631673819149506,
+      "fixed_gain_selected_sign": 1,
+      "selection_changed": false
+    },
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0002/physical_guidance",
+      "step": 40,
+      "selected_sign": -1,
+      "positive_gain": 9.361329054817816,
+      "negative_gain": 9.376636409625007,
+      "threshold": 1.3892478887343742,
+      "fixed_gain_selected_sign": -1,
+      "selection_changed": false
+    },
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0002/physical_guidance",
+      "step": 45,
+      "selected_sign": 1,
+      "positive_gain": 16.09765359261405,
+      "negative_gain": -57.23557144063534,
+      "threshold": 1.3277037886634022,
+      "fixed_gain_selected_sign": 1,
+      "selection_changed": false
+    }
+  ],
+  "input_sha256": {
+    "/home/jm.lim/VideoREPA/runs/5b-energy-revision-audit-20261126/proposal_sign_audit.json": "762d1429b3ff570ce7e5a2f4610e565039a67a7bb83de7480a1107e3e757f874",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0002/physical_guidance/guidance_prompt_000_seed_42.jsonl": "91ca2a48430763c4f83ed292c00aef05877ad5be5fa32d50c10d0e8c4179d03a"
+  },
+  "interpretation": "All25 stored decisions agree under legacy-relative and fixed-mean-gain rules. These completed trajectories show no empirical selection change from threshold replacement alone.",
+  "limits": [
+    "This is a recorded-candidate replay, not a newly generated fixed-threshold video or PC measurement.",
+    "Future prompts may differ; keep full pilot and fixed-threshold control plan pending completion.",
+    "No threshold was fitted to PC; dimension-normalized0.001 was already declared in followup_proposal_v2."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "recorded_at_utc": "2026-11-26T12:43:25.301712+00:00",
+  "status": "retrospective_audit_complete; generation_validation_pending",
+  "output_directory": "/home/jm.lim/VideoREPA/runs/5b-energy-revision-audit-20261126",
+  "summary": "/home/jm.lim/VideoREPA/runs/5b-energy-revision-audit-20261126/summary.json",
+  "proposal": "/home/jm.lim/VideoREPA/runs/5b-energy-revision-audit-20261126/followup_proposal.json",
+  "numerical_tests": "4 passed",
+  "audited_candidate_spectra": 45,
+  "minimum_nonnull_singular": 0.09252981832005938,
+  "clipped_nonnull": 0,
+  "new_guided_pc_results": false,
+  "implementation_validation": "/home/jm.lim/VideoREPA/runs/5b-energy-revision-audit-20261126/implementation.json",
+  "cross_gpu_first_energy_check": "/home/jm.lim/VideoREPA/runs/5b-energy-revision-audit-20261126/gpu0_gpu3_initial_energy_parity.json"
+}

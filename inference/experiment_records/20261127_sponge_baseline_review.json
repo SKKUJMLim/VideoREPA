@@ -1,0 +1,61 @@
+{
+  "created_at_utc": "2026-11-26T19:48:01.942423+00:00",
+  "artifacts": {
+    "created_at_utc": "2026-11-26T19:47:37.754830+00:00",
+    "source": {
+      "manifest": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0007/cogvideox/manifest.json",
+      "manifest_sha256": "2215b7229c6ac5654015a74a46f4278435f4762d62c2fae2a27a28c23fd9c2db",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0007/cogvideox/prompt_000_seed_42.mp4",
+      "video_sha256": "35758d9674414db415384f95d0aef9195ca852bf936d009e78adf621c93e1bde",
+      "method": "original_cogvideox_5b",
+      "seed": 42,
+      "prompt": "In a bright kitchen sink, a soft, colorful sponge is held under a steady stream of running water. The camera zooms in as the sponge is pressed gently, releasing a thick lather of dish soap. The water flows over the sponge, rinsing the soap away, leaving the sponge clean and free of suds. The camera captures the soap bubbles dissolving into the water, which swirls down the drain, leaving the sponge ready for its next use in washing dishes.",
+      "generation_seconds": 289.0301093168091,
+      "stream": {
+        "width": 720,
+        "height": 480,
+        "avg_frame_rate": "8/1",
+        "nb_frames": "49"
+      }
+    },
+    "baseline": null,
+    "diagnostics": {
+      "mean_frame_difference": 7.160092830657959
+    },
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0007/cogvideox/review_artifacts_pre_guidance/all_frames.jpg",
+    "contact_sheet_sha256": "a96f3bf4549073805e2d913fd560fc7fe1aed98f972ec33a4bc2b6a766063f6d",
+    "script_sha256": "0a819d91d7c8094d84a58d55d8182d1fb05b21c0b5290ce87c95626b143fd9bd",
+    "pc_sa_read_by_this_tool": false,
+    "visual_review": "pending; artifact generation does not constitute visual inspection",
+    "limitations": [
+      "Pixel/motion statistics do not measure physical correctness.",
+      "These checks do not replace the frozen experiment protocol audit.",
+      "Model changes can change composition despite shared prompt/seed.",
+      "No claim that the reviewer is blinded or that scoring has not occurred."
+    ]
+  },
+  "visual_review": {
+    "created_at_utc": "2026-11-26T19:48:01.942423+00:00",
+    "line_1based": 7,
+    "variant": "cogvideox",
+    "video_sha256": "35758d9674414db415384f95d0aef9195ca852bf936d009e78adf621c93e1bde",
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0007/cogvideox/review_artifacts_pre_guidance/all_frames.jpg",
+    "contact_sheet_sha256": "a96f3bf4549073805e2d913fd560fc7fe1aed98f972ec33a4bc2b6a766063f6d",
+    "scope": "All49-frame baseline contact sheet before guided generation and this scene PC/SA; method labels and other-scene outcomes known",
+    "pc_sa_read": false,
+    "observed": [
+      "A hand holds and repositions a pink/blue porous sponge beneath a continuing faucet stream.",
+      "Water/ripples and white foam evolve around the sponge in the sink; broad hand/sponge/faucet geometry remains coherent.",
+      "The requested distinct squeeze releasing thick lather is not clearly separable from repositioning at contact-sheet resolution.",
+      "A fully rinsed foam-free endpoint and drain swirl are not verified; foam remains visible and the drain is partly obscured."
+    ],
+    "physics_verdict": "No clear physical-law violation established; broad rinsing action is present with uncertain completion of detailed prompt events.",
+    "followup_criterion": "Retain hand-held sponge motion, running water and evolving foam; distinguish improved squeeze/rinse completion from suppression of motion or foam.",
+    "limitations": [
+      "Contact-sheet inspection is not continuous playback or an independent expert assessment.",
+      "Small hand-pressure/deformation and water transport are not quantitatively measured.",
+      "Incomplete prompt events do not alone establish physical inconsistency."
+    ]
+  },
+  "pc_sa": "pending"
+}

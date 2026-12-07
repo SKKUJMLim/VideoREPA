@@ -1,0 +1,105 @@
+{
+  "recorded_at_utc": "2026-11-26T14:32:04.806513+00:00",
+  "scope": "Second completed development scene of ongoing fixed full batch; one seed42, not independent validation",
+  "line_1based": 1,
+  "conditions": [
+    {
+      "line_1based": 1,
+      "variant": "cogvideox",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0001/cogvideox/prompt_000_seed_42.mp4",
+      "sha256": "e053cb5ebee49358f36680d79878272ecc9c8ce1a61580ec0778a4dac084a0d5",
+      "generation_seconds": 288.942397933919,
+      "mean_frame_difference": 3.668673276901245,
+      "final_energy": -1429.9150906631567,
+      "final_energy_seconds": 135.2386676769238,
+      "pc": 0.2451171875,
+      "sa": 0.59375,
+      "delta_pc_vs_baseline": 0.0,
+      "delta_sa_vs_baseline": 0.0
+    },
+    {
+      "line_1based": 1,
+      "variant": "videorepa",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0001/videorepa/prompt_000_seed_42.mp4",
+      "sha256": "0510626f7535c7640015367f51179581d5a096d19451be2ec371c1a65a1b0835",
+      "generation_seconds": 289.1780318939127,
+      "mean_frame_difference": 1.4800629615783691,
+      "final_energy": -1326.2243584491212,
+      "final_energy_seconds": 136.75939421006478,
+      "pc": 0.1328125,
+      "sa": 0.34765625,
+      "delta_pc_vs_baseline": -0.1123046875,
+      "delta_sa_vs_baseline": -0.24609375
+    },
+    {
+      "line_1based": 1,
+      "variant": "physical_guidance",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0001/physical_guidance/prompt_000_seed_42.mp4",
+      "sha256": "a1fb06dcbd05d7d9bae2c9f0ec6b80321aa354d637d4339705c9daeae6f876ae",
+      "generation_seconds": 2649.8623241330497,
+      "mean_frame_difference": 3.6601784229278564,
+      "final_energy": -1545.3567360663146,
+      "final_energy_seconds": 135.63238803693093,
+      "pc": 0.3203125,
+      "sa": 0.65234375,
+      "accepted_updates": 3,
+      "delta_pc_vs_baseline": 0.0751953125,
+      "delta_sa_vs_baseline": 0.05859375
+    }
+  ],
+  "summary_sha256": "ea0b975d4c6e33dba14c7614e9a5bdf76341319baf4cb59213fceda7b7fdfc4c",
+  "protocol": {
+    "model": "CogVideoX-5B",
+    "dtype": "bfloat16",
+    "dynamic_cfg_base": 6,
+    "scheduler": "DPM trailing",
+    "generation_steps": 50,
+    "seed": 42,
+    "guidance_steps": [
+      25,
+      30,
+      35,
+      40,
+      45
+    ],
+    "proposal_rms": 0.01,
+    "minimum_relative_descent": 0.001,
+    "energy": "Complete pooled 1023-dimensional non-null JEPA log-volume",
+    "selection": "Energy-only one-next-step clean estimate; no rollout or PC in generation"
+  },
+  "accepted_steps": [
+    25,
+    30,
+    45
+  ],
+  "delta_pc": 0.0751953125,
+  "delta_sa": 0.05859375,
+  "delta_final_energy": -115.44164540315796,
+  "fp32_probability_delta_pc": 0.07573629915714264,
+  "fp32_probability_delta_sa": 0.05868828296661377,
+  "cost": {
+    "full_spectral_calls": 15,
+    "spectral_seconds": 2086.198449736694,
+    "spectral_fraction_of_generation": 0.7872855999864942,
+    "generation_ratio_to_baseline": 9.17090168518319
+  },
+  "retrospective_fixed_regularizer_check": {
+    "lambda": 8.20617960568988,
+    "energies": {
+      "cogvideox": -1958.8386469619631,
+      "videorepa": -1909.8359083413743,
+      "physical_guidance": -2033.871923931517
+    },
+    "guided_minus_baseline": -75.03327696955375,
+    "scope": "Stored final spectra only; not a new regularized-guidance intervention and no lambda tuning"
+  },
+  "interpretation": [
+    "Official PC and SA both increase; FP32 softmax of the same BF16 logits agrees in direction.",
+    "PC remains below0.5, so score increase is not a positive binary physical-correctness classification.",
+    "Broad action is preserved; a distinct mixing vortex or physical correction is not established by contact-sheet review.",
+    "Both first completed prompts show PC improvement and nondecreasing SA, but n=2 does not establish generalization.",
+    "Do not infer causal contribution from a particular accepted step, or drop rejected steps on these two outcomes alone."
+  ],
+  "comparison": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0001/comparison.mp4",
+  "next_action": "Continue unchanged full batch and all8 strength development prompts; keep reserved validation scores withheld under protocolv2."
+}

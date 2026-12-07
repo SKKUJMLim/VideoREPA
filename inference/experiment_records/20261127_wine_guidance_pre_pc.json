@@ -1,0 +1,126 @@
+{
+  "recorded_at_utc": "2026-11-26T23:42:20.374884+00:00",
+  "artifacts": {
+    "created_at_utc": "2026-11-26T23:41:21.287221+00:00",
+    "source": {
+      "manifest": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0010/physical_guidance/manifest.json",
+      "manifest_sha256": "d2727046b45de7f77dd344d70e10dd969d6d6bf7be9f7d9c26bbf66ce398890c",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0010/physical_guidance/prompt_000_seed_42.mp4",
+      "video_sha256": "b0263cf23463311676f3b6e67f3afb214dcddf089608e9bc3672bf4c27a8bee0",
+      "method": "jepa-clean",
+      "seed": 42,
+      "prompt": "In a dimly lit dining room, a bottle of red wine is gently tilted over a delicate wine glass. The camera captures the smooth, steady stream of deep red wine flowing from the bottle into the glass, the liquid catching the light as it fills the glass. The wine swirls gently, filling the glass halfway, its rich color contrasting against the crystal-clear glass. As the wine settles, the camera lingers on the glass, showcasing the elegant movement of the liquid and the anticipation of the upcoming taste.",
+      "generation_seconds": 2626.6984876841307,
+      "stream": {
+        "width": 720,
+        "height": 480,
+        "avg_frame_rate": "8/1",
+        "nb_frames": "49"
+      }
+    },
+    "baseline": {
+      "manifest": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0010/cogvideox/manifest.json",
+      "manifest_sha256": "d231174e0b98a225d269a11707f42f9cc333ea133f80b33d802bf7f1157d2473",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0010/cogvideox/prompt_000_seed_42.mp4",
+      "video_sha256": "b632e2d4f4dfbc2772e04adaae176b8aa6ad1ebc47dcf1708660d8eb4e893ff8",
+      "method": "original_cogvideox_5b",
+      "seed": 42,
+      "prompt": "In a dimly lit dining room, a bottle of red wine is gently tilted over a delicate wine glass. The camera captures the smooth, steady stream of deep red wine flowing from the bottle into the glass, the liquid catching the light as it fills the glass. The wine swirls gently, filling the glass halfway, its rich color contrasting against the crystal-clear glass. As the wine settles, the camera lingers on the glass, showcasing the elegant movement of the liquid and the anticipation of the upcoming taste.",
+      "generation_seconds": 286.75333881913684,
+      "stream": {
+        "width": 720,
+        "height": 480,
+        "avg_frame_rate": "8/1",
+        "nb_frames": "49"
+      }
+    },
+    "diagnostics": {
+      "mean_frame_difference": 8.883614540100098,
+      "pixel_mae_vs_baseline": 1.345188021659851,
+      "baseline_mean_frame_difference": 8.929275512695312
+    },
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0010/physical_guidance/review_artifacts_pre_pc/all_frames.jpg",
+    "contact_sheet_sha256": "3c9d968a444d53d24c9b08d4982bd20d675728d8e2a9b639151e49bc830c0ef7",
+    "script_sha256": "0a819d91d7c8094d84a58d55d8182d1fb05b21c0b5290ce87c95626b143fd9bd",
+    "pc_sa_read_by_this_tool": false,
+    "visual_review": "pending; artifact generation does not constitute visual inspection",
+    "limitations": [
+      "Pixel/motion statistics do not measure physical correctness.",
+      "These checks do not replace the frozen experiment protocol audit.",
+      "Model changes can change composition despite shared prompt/seed.",
+      "No claim that the reviewer is blinded or that scoring has not occurred."
+    ]
+  },
+  "visual_review": {
+    "created_at_utc": "2026-11-26T23:42:20.374884+00:00",
+    "line_1based": 10,
+    "variant": "physical_guidance",
+    "video_sha256": "b0263cf23463311676f3b6e67f3afb214dcddf089608e9bc3672bf4c27a8bee0",
+    "scope": "All49 baseline/guided frames plus native0/8/16/24/32/48 inspected before scene PC/SA. Prior research and method labels known.",
+    "pc_sa_read": false,
+    "observed": [
+      "Continuous pouring and changing surface ripples/swirl/bubbles are retained through the final frame.",
+      "Broad glass geometry remains coherent with no clear new vessel leakage, gross collapse or frozen liquid.",
+      "Small local surface/texture changes are present, but no clear improvement in net filling response or settling is established.",
+      "Both start with liquid already present and continue pouring at the endpoint; no separate settled ending is restored."
+    ],
+    "physics_verdict": "Provisional action-preservation case; no clear physical repair established.",
+    "limitations": [
+      "Dark liquid, reflections/refraction and viewpoint changes prevent calibrated fill-level or volume conclusions.",
+      "A cropped bottle/hand is not an absent physical source.",
+      "Missing precise half-full/settled ending is prompt-detail noncompletion, not alone a physical-law violation.",
+      "Manual all-frame sheets/native stills do not constitute continuous playback or independent blinded expert judgment.",
+      "Pixel/motion diagnostics are not physical scores."
+    ]
+  },
+  "updates": [
+    {
+      "step": 25,
+      "status": "rejected_all_candidates",
+      "sign": null,
+      "energy_before": -1977.9077904819408,
+      "energy_after": -1977.9077904819408
+    },
+    {
+      "step": 30,
+      "status": "rejected_all_candidates",
+      "sign": null,
+      "energy_before": -1739.7526012612634,
+      "energy_after": -1739.7526012612634
+    },
+    {
+      "step": 35,
+      "status": "applied",
+      "sign": 1,
+      "energy_before": -1664.5259387517797,
+      "energy_after": -1708.659997645558
+    },
+    {
+      "step": 40,
+      "status": "rejected_all_candidates",
+      "sign": null,
+      "energy_before": -1828.2622168143414,
+      "energy_after": -1828.2622168143414
+    },
+    {
+      "step": 45,
+      "status": "applied",
+      "sign": 1,
+      "energy_before": -1703.49532801523,
+      "energy_after": -1743.9402829616226
+    }
+  ],
+  "native_next_prediction_checks": 5,
+  "all_native_next_prediction_checks_pass": true,
+  "energy_scoring_seconds": 2069.700178776169,
+  "energy_cost_fraction": 0.7879473751861609,
+  "generation_cost_ratio": 9.160132183642546,
+  "comparison": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0010/baseline_vs_guidance_pre_pc.mp4",
+  "comparison_sha256": "78faf8ee3ed9a6ff50ed7520d560ee1cf4a885fc42b7d55928e12ba8c977d116",
+  "comparison_validation": "1152x42449frames8fps; full ffmpeg decode succeeded",
+  "artifact_sha256": {
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0010/physical_guidance/review_artifacts_pre_pc/all_frames.jpg": "3c9d968a444d53d24c9b08d4982bd20d675728d8e2a9b639151e49bc830c0ef7",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0010/physical_guidance/review_artifacts_pre_pc/native_pour_detail.jpg": "7f4407c1f027b4d4563c0659c12ab7ccd78b4c4b2ec0fb83c393cc0283fe1172"
+  },
+  "terminal_energy_pc_sa": "pending; no scene evaluation read"
+}

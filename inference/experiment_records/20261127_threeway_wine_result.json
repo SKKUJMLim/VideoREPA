@@ -1,0 +1,237 @@
+{
+  "recorded_at_utc": "2026-11-26T23:50:24.070060+00:00",
+  "state": "complete_development_scene_pc_sa_gain_no_established_visual_repair",
+  "line_1based": 10,
+  "conditions": [
+    {
+      "line_1based": 10,
+      "variant": "cogvideox",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0010/cogvideox/prompt_000_seed_42.mp4",
+      "sha256": "b632e2d4f4dfbc2772e04adaae176b8aa6ad1ebc47dcf1708660d8eb4e893ff8",
+      "generation_seconds": 286.75333881913684,
+      "mean_frame_difference": 8.929275512695312,
+      "final_energy": -1468.589975154648,
+      "final_energy_seconds": 136.28335433406755,
+      "pc": 0.62109375,
+      "sa": 0.2451171875,
+      "delta_pc_vs_baseline": 0.0,
+      "delta_sa_vs_baseline": 0.0,
+      "pc_fp32": 0.622459352016449,
+      "sa_fp32": 0.24508501589298248
+    },
+    {
+      "line_1based": 10,
+      "variant": "videorepa",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0010/videorepa/prompt_000_seed_42.mp4",
+      "sha256": "b849628edbca8f06a835a42b800f43ab3d8cb9e5cc1332a8f34603ec118291b6",
+      "generation_seconds": 287.4777488869149,
+      "mean_frame_difference": 7.979618549346924,
+      "final_energy": -1327.5988735457702,
+      "final_energy_seconds": 134.59129968797788,
+      "pc": 0.53125,
+      "sa": 0.26953125,
+      "delta_pc_vs_baseline": -0.08984375,
+      "delta_sa_vs_baseline": 0.0244140625,
+      "pc_fp32": 0.531209409236908,
+      "sa_fp32": 0.2689414322376251
+    },
+    {
+      "line_1based": 10,
+      "variant": "physical_guidance",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0010/physical_guidance/prompt_000_seed_42.mp4",
+      "sha256": "b0263cf23463311676f3b6e67f3afb214dcddf089608e9bc3672bf4c27a8bee0",
+      "generation_seconds": 2626.6984876841307,
+      "mean_frame_difference": 8.883614540100098,
+      "final_energy": -1446.2927577322394,
+      "final_energy_seconds": 135.68436176609248,
+      "pc": 0.65234375,
+      "sa": 0.26953125,
+      "accepted_updates": 2,
+      "delta_pc_vs_baseline": 0.03125,
+      "delta_sa_vs_baseline": 0.0244140625,
+      "pc_fp32": 0.6513549089431763,
+      "sa_fp32": 0.2689414322376251
+    }
+  ],
+  "delta_pc": 0.03125,
+  "delta_sa": 0.0244140625,
+  "delta_energy": 22.29721742240872,
+  "delta_pc_fp32": 0.028895556926727295,
+  "delta_sa_fp32": 0.02385641634464264,
+  "guidance": {
+    "scheduled_steps": [
+      25,
+      30,
+      35,
+      40,
+      45
+    ],
+    "accepted_steps": [
+      35,
+      45
+    ],
+    "selected_signs": [
+      null,
+      null,
+      1,
+      null,
+      1
+    ],
+    "native_next_prediction_checks": 5,
+    "all_exact_match": true,
+    "energy_seconds": 2069.700178776169,
+    "energy_fraction": 0.7879473751861609,
+    "generation_cost_ratio": 9.160132183642546
+  },
+  "visual_review": {
+    "created_at_utc": "2026-11-26T23:42:20.374884+00:00",
+    "line_1based": 10,
+    "variant": "physical_guidance",
+    "video_sha256": "b0263cf23463311676f3b6e67f3afb214dcddf089608e9bc3672bf4c27a8bee0",
+    "scope": "All49 baseline/guided frames plus native0/8/16/24/32/48 inspected before scene PC/SA. Prior research and method labels known.",
+    "pc_sa_read": false,
+    "observed": [
+      "Continuous pouring and changing surface ripples/swirl/bubbles are retained through the final frame.",
+      "Broad glass geometry remains coherent with no clear new vessel leakage, gross collapse or frozen liquid.",
+      "Small local surface/texture changes are present, but no clear improvement in net filling response or settling is established.",
+      "Both start with liquid already present and continue pouring at the endpoint; no separate settled ending is restored."
+    ],
+    "physics_verdict": "Provisional action-preservation case; no clear physical repair established.",
+    "limitations": [
+      "Dark liquid, reflections/refraction and viewpoint changes prevent calibrated fill-level or volume conclusions.",
+      "A cropped bottle/hand is not an absent physical source.",
+      "Missing precise half-full/settled ending is prompt-detail noncompletion, not alone a physical-law violation.",
+      "Manual all-frame sheets/native stills do not constitute continuous playback or independent blinded expert judgment.",
+      "Pixel/motion diagnostics are not physical scores."
+    ]
+  },
+  "comparison": {
+    "path": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0010/comparison.mp4",
+    "sha256": "8f2de03dce47483a1f69a91b97014fd7ee745340f7498295256e6cd3398ce45e",
+    "stream": {
+      "width": 1728,
+      "height": 424,
+      "avg_frame_rate": "8/1",
+      "nb_frames": "49"
+    },
+    "full_decode_verified": true
+  },
+  "verdict": "PC and SA both rise, including FP32 softmax of the same logits; final exported-video energy rises22.2972. Pouring is retained, but no established physical repair or improved fill/settling response. This is a metric gain, not independent validated physical improvement.",
+  "videorepa_note": "VideoREPA PC decreases0.08984375 and SA increases0.0244140625; no model-wide conclusion from this scene.",
+  "full_batch_snapshot": {
+    "n": 11,
+    "statistics": {
+      "delta_pc": [
+        {
+          "condition": "videorepa",
+          "n_prompts": 11,
+          "mean": -0.05038174715909091,
+          "median": -0.078125,
+          "positive": 3,
+          "negative": 8,
+          "unchanged": 0,
+          "descriptive_bootstrap95": [
+            -0.1024508389559659,
+            0.002820933948863604
+          ]
+        },
+        {
+          "condition": "physical_guidance",
+          "n_prompts": 11,
+          "mean": 0.018421519886363636,
+          "median": 0.00927734375,
+          "positive": 7,
+          "negative": 2,
+          "unchanged": 2,
+          "descriptive_bootstrap95": [
+            0.002085182883522728,
+            0.035955255681818184
+          ]
+        }
+      ],
+      "delta_sa": [
+        {
+          "condition": "videorepa",
+          "n_prompts": 11,
+          "mean": -0.06161221590909091,
+          "median": -0.02734375,
+          "positive": 5,
+          "negative": 6,
+          "unchanged": 0,
+          "descriptive_bootstrap95": [
+            -0.1530584161931818,
+            0.023794833096590876
+          ]
+        },
+        {
+          "condition": "physical_guidance",
+          "n_prompts": 11,
+          "mean": 0.007634943181818182,
+          "median": 0.0078125,
+          "positive": 6,
+          "negative": 3,
+          "unchanged": 2,
+          "descriptive_bootstrap95": [
+            -0.007723721590909091,
+            0.0234375
+          ]
+        }
+      ],
+      "final_energy_difference": [
+        {
+          "condition": "videorepa",
+          "n_prompts": 11,
+          "mean": -120.18236022040149,
+          "median": -62.40612494175525,
+          "positive": 5,
+          "negative": 6,
+          "unchanged": 0,
+          "descriptive_bootstrap95": [
+            -330.9014757691246,
+            46.19619245798667
+          ]
+        },
+        {
+          "condition": "physical_guidance",
+          "n_prompts": 11,
+          "mean": -4.128634457751115,
+          "median": -0.6252285409905198,
+          "positive": 5,
+          "negative": 6,
+          "unchanged": 0,
+          "descriptive_bootstrap95": [
+            -37.83487941303784,
+            24.251078962406623
+          ]
+        }
+      ]
+    },
+    "joint_outcomes": {
+      "videorepa": {
+        "pc_and_sa_nondecreasing": 2,
+        "pc_up_sa_down": 1,
+        "energy_down_pc_down": 4
+      },
+      "physical_guidance": {
+        "pc_and_sa_nondecreasing": 6,
+        "pc_up_sa_down": 1,
+        "energy_down_pc_down": 1
+      }
+    }
+  },
+  "limitations": [
+    "One seed and development prompts; no independent validation.",
+    "Current11-prompt descriptive bootstrap PC interval excludes0, but repeated sequential inspection, selected prefix, small sample and no multiple-look correction prevent treating it as confirmatory significance.",
+    "FP32 probabilities use the same BF16 model logits, not a separate FP32 model evaluation.",
+    "PC and SA logit-margin changes are each0.125; granularity does not prove artifact or physical change.",
+    "SA remains low in absolute evaluator terms; small improvement is not full semantic success.",
+    "Intermediate descent does not guarantee final MP4 energy decrease; terminal preprocessing/compression and later denoising differ."
+  ],
+  "input_sha256": {
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0010/summary.json": "34a66150090eecd18acd3a46a3a58170c9f3696a8d770fd8a272e2f73bc653e0",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0010/evaluation/videocon/scores.json": "987bdbb6357613a0fa54356a9a568333d4f56d3219215d4882aa5a63b50a8a60",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0010/terminal_energy/summary.json": "36490632a7bb52c052ee7e2b24d60d4ec9afeebad42618490a625f4a53e0943d",
+    "/home/jm.lim/VideoREPA/inference/experiment_records/20261127_wine_guidance_pre_pc.json": "ab9eed06ea2dfb87f11ce954e1049413e63871565552ab138c28a991e1bac021",
+    "/home/jm.lim/VideoREPA/runs/5b-energy-revision-audit-20261126/paired_progress.json": "99c115b8cd39e29c417514b72d2e5e34bf833f8b8bc4999c1b3a675e447ff73a"
+  }
+}

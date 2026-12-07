@@ -1,0 +1,186 @@
+{
+  "created_at_utc": "2026-11-26T15:13:40.318915+00:00",
+  "state": "diagnostic_complete",
+  "unique_prompts": 2,
+  "completed_trajectories": 4,
+  "scheduled_decisions": 20,
+  "accepted_positive": 12,
+  "accepted_negative": 2,
+  "rejected": 6,
+  "rows": [
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/alpha_005",
+      "step": 25,
+      "selected_sign": null,
+      "positive_gain": -5.498884345464376,
+      "negative_gain": -40.35030962186454,
+      "threshold": 0.8853598107296226
+    },
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/alpha_005",
+      "step": 30,
+      "selected_sign": 1,
+      "positive_gain": 47.955502063870824,
+      "negative_gain": 5.436149095217843,
+      "threshold": 0.49170870643662856
+    },
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/alpha_005",
+      "step": 35,
+      "selected_sign": 1,
+      "positive_gain": 7.185981057016875,
+      "negative_gain": -23.119108502460563,
+      "threshold": 0.3618550063358094
+    },
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/alpha_005",
+      "step": 40,
+      "selected_sign": 1,
+      "positive_gain": 54.93876460943301,
+      "negative_gain": 2.1760002211331084,
+      "threshold": 0.341427539105215
+    },
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/alpha_005",
+      "step": 45,
+      "selected_sign": 1,
+      "positive_gain": 3.7565550309046785,
+      "negative_gain": 0.8166985779403291,
+      "threshold": 0.05005067432413711
+    },
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/alpha_010",
+      "step": 25,
+      "selected_sign": null,
+      "positive_gain": -82.26241332367499,
+      "negative_gain": -15.087328859351715,
+      "threshold": 0.8853598107296226
+    },
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/alpha_010",
+      "step": 30,
+      "selected_sign": 1,
+      "positive_gain": 10.325024549984846,
+      "negative_gain": -25.087652269399143,
+      "threshold": 0.49170870643662856
+    },
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/alpha_010",
+      "step": 35,
+      "selected_sign": 1,
+      "positive_gain": 109.57196322639209,
+      "negative_gain": 3.457264257622171,
+      "threshold": 0.3156526647202742
+    },
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/alpha_010",
+      "step": 40,
+      "selected_sign": null,
+      "positive_gain": -27.09482234597408,
+      "negative_gain": -33.156784637475084,
+      "threshold": 0.39390527338465475
+    },
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/alpha_010",
+      "step": 45,
+      "selected_sign": -1,
+      "positive_gain": 2.8860056655717443,
+      "negative_gain": 3.7227322560816134,
+      "threshold": 0.06288333283958908
+    },
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/alpha_020",
+      "step": 25,
+      "selected_sign": null,
+      "positive_gain": -94.35420855148641,
+      "negative_gain": -65.49803863335842,
+      "threshold": 0.8853598107296226
+    },
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/alpha_020",
+      "step": 30,
+      "selected_sign": 1,
+      "positive_gain": 64.9162374735526,
+      "negative_gain": -84.38843619169097,
+      "threshold": 0.49170870643662856
+    },
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/alpha_020",
+      "step": 35,
+      "selected_sign": 1,
+      "positive_gain": 66.23714466596397,
+      "negative_gain": -6.42063260536753,
+      "threshold": 0.26419117843972784
+    },
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/alpha_020",
+      "step": 40,
+      "selected_sign": 1,
+      "positive_gain": 37.74645559068813,
+      "negative_gain": 22.011170126772186,
+      "threshold": 0.35320808865518655
+    },
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/alpha_020",
+      "step": 45,
+      "selected_sign": 1,
+      "positive_gain": 38.052247868178526,
+      "negative_gain": 13.596947261649916,
+      "threshold": 0.03693662014033741
+    },
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0001/physical_guidance",
+      "step": 25,
+      "selected_sign": -1,
+      "positive_gain": -59.52486427515987,
+      "negative_gain": 4.200764301230038,
+      "threshold": 1.7452137964095915
+    },
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0001/physical_guidance",
+      "step": 30,
+      "selected_sign": 1,
+      "positive_gain": 28.24539323946624,
+      "negative_gain": 26.57119992728076,
+      "threshold": 1.4861937036788149
+    },
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0001/physical_guidance",
+      "step": 35,
+      "selected_sign": null,
+      "positive_gain": -7.682305369816277,
+      "negative_gain": -32.24465887052202,
+      "threshold": 1.5280352090064002
+    },
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0001/physical_guidance",
+      "step": 40,
+      "selected_sign": null,
+      "positive_gain": -7.6155908283453755,
+      "negative_gain": -29.80191824340227,
+      "threshold": 1.6601175430901345
+    },
+    {
+      "folder": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0001/physical_guidance",
+      "step": 45,
+      "selected_sign": 1,
+      "positive_gain": 31.758334893247593,
+      "negative_gain": -18.129080969099277,
+      "threshold": 1.643545149254933
+    }
+  ],
+  "input_sha256": {
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/alpha_005/guidance_prompt_000_seed_42.jsonl": "1b2af4c2056fd3c6202bf48176f63e8514fcd0198a1e7d2ca055e666785e0f4a",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/alpha_010/guidance_prompt_000_seed_42.jsonl": "2755f24dec3b1b383410c86ba193342591b57ad05a2334ca9087bc4d04c87c4c",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/alpha_020/guidance_prompt_000_seed_42.jsonl": "344b36031aa20a6ffeff9b09800f36e41a0d67b594ca540b57de8e05ce31b129",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0001/physical_guidance/guidance_prompt_000_seed_42.jsonl": "70783304e6c2aa6e56dcaa3023b58387d2700e5591da3708dfa7620333165570"
+  },
+  "duplication": "Exclude GPU0 diving1% duplicate of GPU3 diving1%; repeated strengths and steps are not independent prompts.",
+  "interpretation": "Selection favors the positive normalized epsilon-CFG-residual proposal in these development trajectories. This does not show equivalence to increasing CFG scale or prove that energy is unnecessary.",
+  "next_hypothesis": "Some PC change may arise from the residual-direction perturbation itself; isolate energy selection with predetermined signed controls.",
+  "limits": [
+    "Two development prompts, no independent validation.",
+    "No PC scores are consulted in this sign audit.",
+    "Counterfactual PC cannot be inferred from stored candidate energies; actual new generation is required."
+  ]
+}

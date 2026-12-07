@@ -30,9 +30,11 @@ def checkpoint_profile(config):
     profiles = {"cogvideox-2b": ("2b", "float16"), "cogvideox-5b": ("5b", "bfloat16")}
     if name not in profiles:
         raise ValueError(f"Unsupported checkpoint family: {name}")
-    variant, dtype = profiles[name]
-    if config.get("dtype", dtype) != dtype:
-        raise ValueError(f"{name} requires the configured {dtype} precision in this runner")
+    variant, default_dtype = profiles[name]
+    dtype = config.get("dtype", default_dtype)
+    allowed = ("bfloat16", "float16") if variant == "5b" else ("float16",)
+    if dtype not in allowed:
+        raise ValueError(f"Unsupported {name} precision: {dtype}")
     return variant, dtype
 
 
@@ -45,7 +47,8 @@ def write_json(path, value):
 def parse_args():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
-    parser.add_argument("--method", choices=["baseline", "global-guidance", "event-guidance", "cogvideo-rollout", "checked-rollout"], default="baseline")
+    parser.add_argument("--method", choices=["baseline", "videorepa", "global-guidance", "event-guidance", "cogvideo-rollout", "checked-rollout", "jepa-spectral"], default="baseline")
+    parser.add_argument("--lora-path", type=Path, help="Pinned official VideoREPA-5B adapter directory")
     parser.add_argument("--physics-config", type=Path, default=ROOT / "inference/configs/physics_guidance.json")
     parser.add_argument("--world-device", help="Optional separate device for V-JEPA2, e.g. cuda:1")
     parser.add_argument("--physics-strength", type=float, help="Override normalized latent update strength")
@@ -97,7 +100,11 @@ def parse_args():
         prompts = prompts[: args.limit]
     if not prompts or any(not prompt for prompt in prompts):
         parser.error("at least one nonempty prompt is required")
-    if args.method != "baseline" and args.offload == "sequential":
+    if args.method == "videorepa" and args.lora_path is None:
+        parser.error("VideoREPA requires --lora-path")
+    if args.method == "videorepa" and checkpoint_profile(config)[0] != "5b":
+        parser.error("The released adapter is for CogVideoX-5B")
+    if args.method not in ("baseline", "videorepa") and args.offload == "sequential":
         parser.error("Physics guidance supports model CPU offload or no offload, not sequential offload")
     return args, config, prompts
 
@@ -166,7 +173,13 @@ def main():
     write_json(manifest_path, manifest)
     try:
         load_started = time.perf_counter()
-        pipe = CogVideoXPipeline.from_pretrained(str(model_path), torch_dtype=getattr(torch, dtype_name), local_files_only=True)
+        if args.method == "videorepa":
+            from videorepa_5b import load_videorepa_5b
+            pipe, adapter = load_videorepa_5b(model_path, args.lora_path, getattr(torch, dtype_name))
+            manifest['videorepa'] = adapter
+            manifest['method'] = 'videorepa_5b'
+        else:
+            pipe = CogVideoXPipeline.from_pretrained(str(model_path), torch_dtype=getattr(torch, dtype_name), local_files_only=True)
         scheduler_name = config.get("scheduler", "checkpoint")
         if scheduler_name not in ("checkpoint", "ddim", "dpm"):
             raise ValueError(f"Unknown scheduler: {scheduler_name}")
@@ -185,7 +198,7 @@ def main():
         pipe.vae.enable_tiling()
         physics = None
         callback_kwargs = {}
-        if args.method != "baseline":
+        if args.method not in ("baseline", "videorepa"):
             from physics_guidance import (
                 PhysicsGuidance,
                 PhysicsGuidedDDIMScheduler,
@@ -201,13 +214,16 @@ def main():
             validate_config(physics_config)
             if max(physics_config["guidance_steps"]) >= config["num_inference_steps"]:
                 raise ValueError("A guidance step is outside the configured sampling schedule")
-            if args.method not in ("cogvideo-rollout", "checked-rollout") and type(pipe.scheduler).__name__ != "CogVideoXDDIMScheduler":
+            if args.method not in ("cogvideo-rollout", "checked-rollout", "jepa-spectral") and type(pipe.scheduler).__name__ != "CogVideoXDDIMScheduler":
                 raise ValueError("The physics prototype currently supports the native DDIM scheduler only")
             encoder = VJEPA2Tokens(ROOT, physics_config, torch.device(args.world_device or args.device))
-            if args.method in ("cogvideo-rollout", "checked-rollout"):
+            if args.method in ("cogvideo-rollout", "checked-rollout", "jepa-spectral"):
                 from cogvideo_rollout_guidance import CogVideoRolloutGuidance
 
-                if args.method == "checked-rollout":
+                if args.method == "jepa-spectral":
+                    from jepa_spectral_guidance import JEPASpectralGuidance
+                    physics_class = JEPASpectralGuidance
+                elif args.method == "checked-rollout":
                     from checked_rollout_guidance import CheckedRolloutGuidance
                     physics_class = CheckedRolloutGuidance
                 else:
@@ -237,7 +253,7 @@ def main():
                 "latent_update": "DDIM(x_t) - strength * temporal_mask * normalized_gradient",
                 "prototype": True,
             }
-            if args.method in ("cogvideo-rollout", "checked-rollout"):
+            if args.method in ("cogvideo-rollout", "checked-rollout", "jepa-spectral"):
                 manifest["physics"].update(
                     energy="upstream_one_sided_gaussian_fd_pooled_sensitivity",
                     method_family="CogVideo reference rollout adapter",
@@ -257,6 +273,18 @@ def main():
                         method_family="Experimental bounded rollout with separate-probe energy acceptance",
                         checked_source_sha256=hashlib.sha256((ROOT / "inference/checked_rollout_guidance.py").read_bytes()).hexdigest(),
                         latent_update="Backtrack relative-RMS candidates; apply only if fit and separate-probe energies both decrease; otherwise preserve latent",
+                        acceptance_is_physics_validation=False,
+                    )
+                if args.method == "jepa-spectral":
+                    manifest["physics"].update(
+                        energy="negative_complete_pooled_jacobian_nonnull_log_singular_value_sum",
+                        method_family="JEPA-SCORE pooled adaptation; bidirectional energy-tested latent proposals",
+                        spectral_source_sha256=hashlib.sha256((ROOT/"inference/jepa_spectral_guidance.py").read_bytes()).hexdigest(),
+                        latent_update="Evaluate both signs of normalized epsilon CFG residual; accept only strict spectral energy decrease",
+                        encoder_derivatives="All 1024 FP32 reverse-AD rows; FP64 Gram; remove structural LayerNorm null; 1023 singular values",
+                        latent_gradient="Not computed; derivative-free bounded search",
+                        gradient_normalization=None,
+                        proposal_normalization="RMS-normalized epsilon CFG residual; update scaled by current latent RMS",
                         acceptance_is_physics_validation=False,
                     )
             else:

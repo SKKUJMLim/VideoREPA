@@ -1,0 +1,20 @@
+{
+  "recorded_at_utc": "2026-11-26T21:47:53.788128+00:00",
+  "line_1based": 9,
+  "prompt": "In a cozy kitchen, a hand grips a metal whisk, which is poised above a small bowl filled with a single egg. The camera zooms in as the whisk is vigorously moved in circular motions, breaking the egg yolk and blending the egg whites into a smooth mixture. The whisk stirs rapidly, creating a frothy texture as the egg is thoroughly mixed. The camera follows the rhythmic motion of the whisk, capturing the slight splashes of egg that rise from the bowl as the egg becomes a unified, silky mixture ready for cooking.",
+  "prompt_sha256": "a6ce90c499067d5c28cb2f04017678a84119b4215124d4b089262c4941d7ac31",
+  "timing": "Baseline generation in progress; no completed line9 videos or PC/SA inspected",
+  "manifest_at_recording_sha256": "e88451b7fd60ddc06da22309e637af876ae1b75e09579ef2053673310d8444c9",
+  "criteria": [
+    "Track whisk motion and its apparent immersion/contact with the egg mixture, alongside liquid movement and any splashes.",
+    "Check broad bowl/whisk/hand continuity, and whether requested whisking and changing liquid are retained.",
+    "Distinguish a missing intact initial yolk or unseen full mixing endpoint from a demonstrated physical-law violation.",
+    "Do not infer spontaneous liquid creation from occlusion, reflection, camera motion or brief splashes without temporal evidence.",
+    "Do not count freezing the mixture or suppressing whisk motion as a physical repair."
+  ],
+  "limits": [
+    "No quantitative viscosity, force, volume conservation or mixing-rate assessment from a silent49-frame clip.",
+    "Manual development review, not blind expert labels or a new generation/evaluation condition."
+  ],
+  "unchanged_protocol": true
+}

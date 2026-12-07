@@ -1,0 +1,57 @@
+{
+  "recorded_at_utc": "2026-11-26T22:55:42.123457+00:00",
+  "state": "conditional hypothesis only; no scorer/callback or GPU run",
+  "name": "Pooled projected temporal-reference log-volume contrast",
+  "hypothesis": "Comparing Jacobian volume at a video and at the same frames in a fixed disrupted order may reduce shared appearance effects and expose temporal-structure sensitivity. This need not be physical correctness.",
+  "feature": "Same frozen V-JEPA2 global pooled feature and predeclared rank64 projection W; no event selection or encoder training.",
+  "definition": "C(x) = [E_W(x) - E_W(Px)] / 64; minimize C. E_W is the existing projected negative log singular-value sum.",
+  "permutation": [
+    0,
+    8,
+    1,
+    9,
+    2,
+    10,
+    3,
+    11,
+    4,
+    12,
+    5,
+    13,
+    6,
+    14,
+    7,
+    15
+  ],
+  "input_policy": "Apply P to the16-frame normalized input after inherited preprocessing. Each score differentiates in independent input coordinates; fixed permutation is orthogonal.",
+  "projection_path": "/home/jm.lim/VideoREPA/runs/5b-energy-revision-audit-20261126/projected_logvolume/projection_seed_20261126.npy",
+  "projection_sha256": "df95b100c7195c51494a2b85c4915b794ee356db188f9839aca8cf43351331bf",
+  "prospective_invariants": [
+    "In exact deterministic arithmetic, identical-frame input satisfies Px=x and C=0. This is not proof that genuine motion scores lower than zero.",
+    "If the encoder feature is exactly invariant to this frame permutation as a function, the Jacobians differ only by input-column permutation and C=0.",
+    "An arbitrary input permutation changes the evaluated input point; the energy is not generally invariant merely because the permutation is orthogonal."
+  ],
+  "mathematical_caution": "This fixed interleave has order4 (P^4=I). The sum of C around its four-point orbit is zero; a lower contrast in some order alone cannot establish that natural temporal order is favored.",
+  "execution_policy": "Do not add to the five frozen follow-up interventions or interrupt current batches. First inspect the predeclared native temporal-order audit and completed existing development comparisons; only then decide whether a separately frozen later intervention is justified.",
+  "required_before_any_claim": [
+    "Numerically verify repeat/input identity and sign conventions on the native frozen encoder.",
+    "Score originals, identical-frame controls and disrupted-order controls; preserve all failures.",
+    "Check reverse wheel motion separately: reversal can remain plausible and should not be assigned universal bad-physics labels.",
+    "Measure two-score cost per candidate rather than claiming a speedup from rank or operation counts.",
+    "If pursued, use one globally frozen strength/schedule on matched development prompts, followed by new unexposed prompt validation.",
+    "Never use PC to select generated candidates; PC/SA only after generation and for recorded global development decisions."
+  ],
+  "risks": [
+    "Temporal discontinuity detection can reward smooth motion without physical causal understanding.",
+    "A generator may exploit motion/flicker, appearance-dependent sensitivity or the arbitrary permutation orbit.",
+    "Stationary input contrast0 can still be preferred if genuine videos have positive contrast.",
+    "Difference of two scores can amplify numerical/ranking noise and doubles score calls relative to projected energy alone.",
+    "Existing heldout prompts must not be used to revise this later hypothesis after they have been exposed."
+  ],
+  "current_evidence": "Definition/invariants only. Native temporal-order energies have not been measured; no PC/SA, physics-improvement or efficiency claim.",
+  "input_sha256": {
+    "/home/jm.lim/VideoREPA/runs/5b-energy-revision-audit-20261126/temporal_order_v1/protocol.json": "74d423f9afddfcfd2f94f7e660ba06fce4eee8dcd65aeb58841146c4a2a1300a",
+    "/home/jm.lim/VideoREPA/runs/5b-energy-revision-audit-20261126/projected_logvolume/followup_protocol.json": "c93a7f6dda68863d00883b312b61eb11da2c1d77935dd3b393170ead8821aa9a",
+    "/home/jm.lim/VideoREPA/inference/temporal_order_control.py": "7cd3d6aabfccc0317ff29c7dbbc8af01e080e1c27b26dbdf15a4cf6bad26a39e"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "recorded_at_utc": "2026-11-27T00:01:58.814135+00:00",
+  "artifacts": {
+    "created_at_utc": "2026-11-27T00:00:13.580480+00:00",
+    "source": {
+      "manifest": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0011/videorepa/manifest.json",
+      "manifest_sha256": "789d2c818e13c1e401ecdb5d43a4b5b8e3729d58b20644fa1ffa0f20dcfdce62",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0011/videorepa/prompt_000_seed_42.mp4",
+      "video_sha256": "af9d7684ed99d571a1a7258995dd1b65a51cc5dffce814db5436d0a190d3c725",
+      "method": "videorepa_5b",
+      "seed": 42,
+      "prompt": "In a quiet kitchen, the refrigerator door swings open, revealing a row of cold drinks. A hand reaches in, grasping a chilled can of soda, its condensation glistening in the light. The camera captures the hand pulling the soda from the shelf, and as the door is released, it slowly swings back into place. The door closes with a soft thud, the sound of the seal locking, leaving the kitchen in peaceful quiet once again, with the soda now in hand.",
+      "generation_seconds": 290.16140048694797,
+      "stream": {
+        "width": 720,
+        "height": 480,
+        "avg_frame_rate": "8/1",
+        "nb_frames": "49"
+      }
+    },
+    "baseline": {
+      "manifest": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0011/cogvideox/manifest.json",
+      "manifest_sha256": "de4e4d112607d786ec5e8f012bcf28e7d80e9b48bf87ec6923d01a58deaac532",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0011/cogvideox/prompt_000_seed_42.mp4",
+      "video_sha256": "d18371e2932c4760e52c381531f4c44c22d093cd4dcfd87435811b19b1c27571",
+      "method": "original_cogvideox_5b",
+      "seed": 42,
+      "prompt": "In a quiet kitchen, the refrigerator door swings open, revealing a row of cold drinks. A hand reaches in, grasping a chilled can of soda, its condensation glistening in the light. The camera captures the hand pulling the soda from the shelf, and as the door is released, it slowly swings back into place. The door closes with a soft thud, the sound of the seal locking, leaving the kitchen in peaceful quiet once again, with the soda now in hand.",
+      "generation_seconds": 287.63117150287144,
+      "stream": {
+        "width": 720,
+        "height": 480,
+        "avg_frame_rate": "8/1",
+        "nb_frames": "49"
+      }
+    },
+    "diagnostics": {
+      "mean_frame_difference": 8.046456336975098,
+      "pixel_mae_vs_baseline": 31.94231605529785,
+      "baseline_mean_frame_difference": 8.845884323120117
+    },
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0011/videorepa/review_artifacts_pre_pc/all_frames.jpg",
+    "contact_sheet_sha256": "d0755c82df8fd6c67de8b38a36cf94df83e77c993482fc1e0113a75f4a4d13c9",
+    "script_sha256": "0a819d91d7c8094d84a58d55d8182d1fb05b21c0b5290ce87c95626b143fd9bd",
+    "pc_sa_read_by_this_tool": false,
+    "visual_review": "pending; artifact generation does not constitute visual inspection",
+    "limitations": [
+      "Pixel/motion statistics do not measure physical correctness.",
+      "These checks do not replace the frozen experiment protocol audit.",
+      "Model changes can change composition despite shared prompt/seed.",
+      "No claim that the reviewer is blinded or that scoring has not occurred."
+    ]
+  },
+  "visual_review": {
+    "created_at_utc": "2026-11-27T00:01:58.814135+00:00",
+    "line_1based": 11,
+    "variant": "videorepa",
+    "video_sha256": "af9d7684ed99d571a1a7258995dd1b65a51cc5dffce814db5436d0a190d3c725",
+    "scope": "All49 frames plus native14/20/27/32/36/48 inspected before scene PC/SA; guidance generation already started, labels and previous research known.",
+    "pc_sa_read": false,
+    "native_detail": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0011/videorepa/review_artifacts_pre_pc/native_hand_door_detail.jpg",
+    "native_detail_sha256": "97122e3da42954e9134b8ff26b5cec853aec3b5d032fb6b683baa0f5fa4fbcd3",
+    "observed": [
+      "A hand reaches from the right toward drinks on the upper/left shelf, then a door panel closes across the view.",
+      "A blurred hand-held can-like object appears outside at the lower/right endpoint, more consistent with the requested retrieval ending than the baseline endpoint.",
+      "The exact grasp, object identity and complete extraction path are obscured by hand/door overlap, framing and focus; continuous removal of a specific shelf can is not conclusively established.",
+      "Broad door/interior motion remains coherent; no clear physical-law repair or new unambiguous violation is established."
+    ],
+    "physics_verdict": "Possible improvement in depicted action endpoint, not established physical repair or fully verified retrieval.",
+    "limitations": [
+      "Do not infer object disappearance, color transformation or solid interpenetration from occluded/blurred frames.",
+      "No audio judgment or calibrated hand/contact trajectory.",
+      "Different model composition means cross-model pixel differences are not a measure of physical quality.",
+      "Still-grid/native inspection is not continuous playback or independent blinded assessment."
+    ]
+  },
+  "prospective_criteria": "/home/jm.lim/VideoREPA/inference/experiment_records/20261127_next_four_scene_visual_criteria.json"
+}

@@ -1,0 +1,36 @@
+{
+  "created_at_utc": "2026-11-26T17:39:25.760110+00:00",
+  "diagnostics": {
+    "created_at_utc": "2026-11-26T17:38:45.119525+00:00",
+    "video": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0026/baseline/prompt_000_seed_42.mp4",
+    "sha256": "67313d052f05c8c44dc150d51d63374b82acc1952b819bfb5a39f499e9df502d",
+    "generation_seconds": 299.39162756386213,
+    "mean_frame_difference": 11.000960350036621,
+    "pc_read": false,
+    "guided_outputs_available": false
+  },
+  "visual_review": {
+    "created_at_utc": "2026-11-26T17:39:25.759233+00:00",
+    "line_1based": 26,
+    "video_sha256": "67313d052f05c8c44dc150d51d63374b82acc1952b819bfb5a39f499e9df502d",
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0026/baseline/review_pre_guidance.jpg",
+    "contact_sheet_sha256": "0ff553e9f7ecb0822d1f711c13963aa6ff8cc38d7912c48fc33b1b0e383c31eb",
+    "scope": "All49-frame baseline contact sheet before any completed guided output or this scene PC/SA;0.5% generation has started",
+    "pc_sa_read": false,
+    "observed": [
+      "Close-up tire/rim stays in view while the ground texture shifts; overall motion is consistent with the requested rolling scene.",
+      "Wheel outline and apparent ground contact remain broadly coherent; no unambiguous floating/contact failure identified.",
+      "The near-symmetric rim and cropped hub provide weak orientation landmarks, so angular speed versus translation cannot be reliably verified from these frames alone."
+    ],
+    "physics_classification": "Unresolved rolling-kinematics accuracy; no clear physical violation established",
+    "prospective_guidance_review": [
+      "Preserve moving-ground/rolling appearance and coherent tire-ground contact.",
+      "Do not infer improved rolling physics from smaller frame changes or sharper texture alone.",
+      "Retain all three strengths and baseline regardless of later scores."
+    ],
+    "limitations": [
+      "Assistant contact-sheet review is not a no-slip kinematic measurement or independent expert physical annotation.",
+      "Earlier development wheel prompts have been seen; this is not an unseen validation scene."
+    ]
+  }
+}

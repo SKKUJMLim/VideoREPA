@@ -1,0 +1,37 @@
+{
+  "created_at_utc": "2026-11-26T16:40:12.806069+00:00",
+  "diagnostics": {
+    "created_at_utc": "2026-11-26T16:39:44.377419+00:00",
+    "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0004/cogvideox/prompt_000_seed_42.mp4",
+    "sha256": "6d68a6f6eb703927b91a820e3afd4a7c58b0ad423794bb1841624bb9c9c0ab55",
+    "generation_seconds": 298.76390295801684,
+    "mean_frame_difference": 12.036273002624512,
+    "pc_read": false,
+    "guidance_generated": false
+  },
+  "visual_review": {
+    "created_at_utc": "2026-11-26T16:40:12.805172+00:00",
+    "line_1based": 4,
+    "video_sha256": "6d68a6f6eb703927b91a820e3afd4a7c58b0ad423794bb1841624bb9c9c0ab55",
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0004/cogvideox/review_pre_guidance.jpg",
+    "contact_sheet_sha256": "ad72b991e0ba0195324c751edcd113e62cf100bea319f336e1066db6d32cd600",
+    "reviewed_frames": "All49-frame contact sheet; baseline only before guidance generation and PC/SA",
+    "pc_sa_read": false,
+    "observed": [
+      "Viewpoint is aboard the sailboat with a large white sail, deck/rail and open-sea horizon.",
+      "Wave surfaces evolve and spray/foam appears adjacent to the visible hull/deck side, especially around frames10..20.",
+      "Boat/sail geometry remains broadly stable; sea movement is not frozen."
+    ],
+    "physics_classification": "No clear physical violation identified in this inspection; provisional natural-baseline preservation case",
+    "action_scope": "Sailing through moving water is visually consistent. Onboard viewpoint limits independent verification of forward velocity and full hull-water contact; no quantitative force/buoyancy claim.",
+    "prospective_guidance_review": [
+      "Preserve changing waves, foam/spray and stable sail/boat geometry.",
+      "Do not interpret lower energy or reduced sea motion alone as better physics.",
+      "Retain all conditions regardless of this qualitative category or later PC."
+    ],
+    "limits": [
+      "Assistant contact-sheet review, not independent expert physical validation or continuous playback.",
+      "This category is recorded before this scene guidance/PC but is not a new blinded benchmark protocol."
+    ]
+  }
+}

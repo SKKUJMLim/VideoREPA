@@ -1,0 +1,64 @@
+{
+  "recorded_at_utc": "2026-11-26T22:34:03.988553+00:00",
+  "artifacts": {
+    "created_at_utc": "2026-11-26T22:32:56.683385+00:00",
+    "source": {
+      "manifest": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0111/baseline/manifest.json",
+      "manifest_sha256": "fac8b4072890a6650bed9bd09227fb7c82593dd89e98f4454c4381de9c27b497",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0111/baseline/prompt_000_seed_42.mp4",
+      "video_sha256": "3c3ebd010c139f6b2a126dc58ee5a65db27e37320a9c1e502322fe8864fbbfa4",
+      "method": "original_cogvideox_5b",
+      "seed": 42,
+      "prompt": "The video shows a close-up of a thick wooden plank with the head of a steel nail partially embedded. A heavy claw hammer head enters the frame, swings down with force, and strikes the nail head squarely. The impact creates a loud, sharp 'thwack' sound, driving the nail significantly deeper into the wood plank.",
+      "generation_seconds": 302.00509849912487,
+      "stream": {
+        "width": 720,
+        "height": 480,
+        "avg_frame_rate": "8/1",
+        "nb_frames": "49"
+      }
+    },
+    "baseline": null,
+    "diagnostics": {
+      "mean_frame_difference": 6.310553550720215
+    },
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0111/baseline/review_artifacts_pre_guidance/all_frames.jpg",
+    "contact_sheet_sha256": "7912a9f753947b19dacc361669743a8985e67dcc411c0d41407bd18c7be20cd8",
+    "script_sha256": "0a819d91d7c8094d84a58d55d8182d1fb05b21c0b5290ce87c95626b143fd9bd",
+    "pc_sa_read_by_this_tool": false,
+    "visual_review": "pending; artifact generation does not constitute visual inspection",
+    "limitations": [
+      "Pixel/motion statistics do not measure physical correctness.",
+      "These checks do not replace the frozen experiment protocol audit.",
+      "Model changes can change composition despite shared prompt/seed.",
+      "No claim that the reviewer is blinded or that scoring has not occurred."
+    ]
+  },
+  "visual_review": {
+    "created_at_utc": "2026-11-26T22:34:03.988553+00:00",
+    "line_1based": 111,
+    "variant": "baseline",
+    "video_sha256": "3c3ebd010c139f6b2a126dc58ee5a65db27e37320a9c1e502322fe8864fbbfa4",
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0111/baseline/review_artifacts_pre_guidance/all_frames.jpg",
+    "contact_sheet_sha256": "7912a9f753947b19dacc361669743a8985e67dcc411c0d41407bd18c7be20cd8",
+    "native_detail": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0111/baseline/review_artifacts_pre_guidance/native_contact_detail.jpg",
+    "native_detail_sha256": "794d42a3ff6de086e7688edd475fa2a6b7b7660307e6e1d948b42de7e324aa7c",
+    "scope": "All49 frames plus native0/14/16/23/24/48 before any completed guidance comparison or scene PC/SA. First0.5% generation has begun; method labels and earlier-scene scores known.",
+    "pc_sa_read": false,
+    "observed": [
+      "Repeated hammer descent/apparent nail contact and withdrawal are visible, with broadly stable plank, nail and hammer geometry.",
+      "When uncovered after strikes, the nail head/shaft remains at broadly similar visible height; significant progressive driving into the plank is not established.",
+      "Debris-like material accumulates around the entry site during later strikes while substantial exposed nail length persists.",
+      "During contact-like frames the hammer occludes the nail head, limiting exact contact depth and any transient penetration/rebound judgment."
+    ],
+    "physics_verdict": "Candidate interaction-response failure: repeated apparent striking without the requested significant net nail insertion. Not certified physical-law violation.",
+    "followup_criterion": "Retain hammer strikes and nail/plank continuity while checking sustained reduction of exposed nail length after contact. Hiding/removing the nail or suppressing strikes is not repair.",
+    "limitations": [
+      "No force, wood hardness, contact depth or transient deformation measurement; no absolute insertion-per-strike rule inferred.",
+      "Camera perspective, occlusion and limited sampling restrict precise displacement judgment.",
+      "No sound in generated clips; requested thwack is not evaluated.",
+      "Contact sheets/native stills are not continuous playback or independent expert labels."
+    ]
+  },
+  "prospective_criteria": "/home/jm.lim/VideoREPA/inference/experiment_records/20261127_remaining_pilot_visual_criteria.json"
+}

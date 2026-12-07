@@ -1,0 +1,65 @@
+{
+  "created_at_utc": "2026-11-26T20:50:54.056024+00:00",
+  "artifacts": {
+    "created_at_utc": "2026-11-26T20:49:32.432971+00:00",
+    "source": {
+      "manifest": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0008/cogvideox/manifest.json",
+      "manifest_sha256": "507d2c7539e3357fa1a6a56039f9f588f54f546a41c64084c490c459f2e55b2e",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0008/cogvideox/prompt_000_seed_42.mp4",
+      "video_sha256": "5780f237ead58c9e0f5118daa3237366cd3c569580feeccd8932ace276e14ea5",
+      "method": "original_cogvideox_5b",
+      "seed": 42,
+      "prompt": "In a well-lit art studio, a paintbrush with soft, delicate bristles is poised above a blank canvas. The camera captures a smooth, sweeping motion as the bristles of the brush touch the canvas, leaving a streak of vibrant color. With each movement, the brush glides effortlessly, creating broad, fluid strokes that build the composition. The bristles, slightly splayed with color, continue to move across the canvas, adding layers of texture and depth to the artwork as the camera follows the painter's every stroke.",
+      "generation_seconds": 287.6789180620108,
+      "stream": {
+        "width": 720,
+        "height": 480,
+        "avg_frame_rate": "8/1",
+        "nb_frames": "49"
+      }
+    },
+    "baseline": null,
+    "diagnostics": {
+      "mean_frame_difference": 12.734960556030273
+    },
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0008/cogvideox/review_artifacts_pre_guidance/all_frames.jpg",
+    "contact_sheet_sha256": "3477bdf16a612a63c5dc33e61d7e9713e76ed3fdcf3b2977014c74169e316615",
+    "script_sha256": "0a819d91d7c8094d84a58d55d8182d1fb05b21c0b5290ce87c95626b143fd9bd",
+    "pc_sa_read_by_this_tool": false,
+    "visual_review": "pending; artifact generation does not constitute visual inspection",
+    "limitations": [
+      "Pixel/motion statistics do not measure physical correctness.",
+      "These checks do not replace the frozen experiment protocol audit.",
+      "Model changes can change composition despite shared prompt/seed.",
+      "No claim that the reviewer is blinded or that scoring has not occurred."
+    ]
+  },
+  "visual_review": {
+    "created_at_utc": "2026-11-26T20:50:54.055391+00:00",
+    "line_1based": 8,
+    "variant": "cogvideox",
+    "video_sha256": "5780f237ead58c9e0f5118daa3237366cd3c569580feeccd8932ace276e14ea5",
+    "scope": "All49 frames plus native5/13/23/25/36/48 before this scene guidance and PC/SA; labels and earlier scene scores known",
+    "pc_sa_read": false,
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0008/cogvideox/review_artifacts_pre_guidance/all_frames.jpg",
+    "contact_sheet_sha256": "3477bdf16a612a63c5dc33e61d7e9713e76ed3fdcf3b2977014c74169e316615",
+    "native_detail": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0008/cogvideox/review_artifacts_pre_guidance/native_contact_detail.jpg",
+    "native_detail_sha256": "108557b3a0bce5b6c74603759a686c49d65b9c2fa29d8a34a2a6f305edbd4c48",
+    "observed": [
+      "A brush repeatedly sweeps across a light canvas/surface and lifts between passes.",
+      "Bristles bend/spread at apparent contact; colored paint streaks remain on the surface and change along the brush path.",
+      "Broad brush/ferrule continuity is retained; blur and shallow depth of field limit fine contact/paint-transfer timing judgments.",
+      "Paint marks are already visible at the opening; the requested entirely blank starting canvas is not shown."
+    ],
+    "physics_verdict": "No clear physical-law violation established; provisional painting-action preservation case.",
+    "followup_criterion": "Preserve brush strokes, lifting/contact and paint marks; do not count removing motion or existing paint as repair.",
+    "limitations": [
+      "Native stills and contact sheets do not establish quantitative paint rheology or force.",
+      "Existing initial paint is a prompt-detail issue, not spontaneous creation.",
+      "Manual development inspection, not blinded expert labels."
+    ],
+    "prospective_criteria": "/home/jm.lim/VideoREPA/inference/experiment_records/20261127_paintbrush_prospective_review_criteria.json",
+    "prospective_criteria_sha256": "49b0ef22ddadf42b814f4dcb7c9629089cbaaaac4398b56ce4fc3b5e8c01c974"
+  },
+  "pc_sa": "pending"
+}

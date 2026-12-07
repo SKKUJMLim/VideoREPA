@@ -1,0 +1,59 @@
+{
+  "created_at_utc": "2026-11-26T16:38:26.506319+00:00",
+  "state": "generated_and_reviewed; PC/SA pending",
+  "diagnostics": {
+    "created_at_utc": "2026-11-26T16:37:58.911355+00:00",
+    "video": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0012/alpha_010/prompt_000_seed_42.mp4",
+    "sha256": "930c0e05429e9156098955f963381b3f533dd7563206292065dd628d49a3d533",
+    "baseline_sha256": "608a81b1c9b3bc8fc67978494584096b07697b83d778d580b85a8b0835b009c9",
+    "generation_seconds": 2626.7392713699955,
+    "validation": {
+      "width": 720,
+      "height": 480,
+      "r_frame_rate": "8/1",
+      "nb_frames": "49"
+    },
+    "accepted_steps": [
+      25,
+      35,
+      40,
+      45
+    ],
+    "selected_signs": [
+      1,
+      null,
+      1,
+      1,
+      -1
+    ],
+    "next_prediction_checks": 5,
+    "energy_seconds": 2065.1577762388624,
+    "pixel_mae_vs_baseline": 1.6491934061050415,
+    "mean_frame_difference_baseline": 1.1068166494369507,
+    "mean_frame_difference_guidance": 1.1010431051254272,
+    "pc_status": "pending; not read",
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0012/alpha_010/review_pre_pc.jpg"
+  },
+  "visual_review": {
+    "created_at_utc": "2026-11-26T16:38:26.506061+00:00",
+    "video_sha256": "930c0e05429e9156098955f963381b3f533dd7563206292065dd628d49a3d533",
+    "baseline_sha256": "608a81b1c9b3bc8fc67978494584096b07697b83d778d580b85a8b0835b009c9",
+    "scope": "All49-frame contact-sheet inspection before this scene PC/SA evaluation",
+    "pc_sa_read": false,
+    "observed": [
+      "Bottle begins lying horizontally on the tabletop, rather than first standing/tilting at an edge.",
+      "Slight later rocking/translation remains on the tabletop; no off-table fall or floor impact is shown.",
+      "Local bottle contours and wet-looking marks change subtly, without restoring the requested action."
+    ],
+    "physical_correction_established": false,
+    "action_completion_improved": false,
+    "limitations": [
+      "Apparent contact gaps, transparency and wet-looking marks are ambiguous from contact sheets; no definitive contact/causality verdict assigned.",
+      "Missing requested action is tracked separately from physical inconsistency and PC scoring.",
+      "Assistant inspection, not independent expert annotation or continuous playback."
+    ],
+    "decision": "Retain as action-missing development evidence; wait for completed four-condition PC/SA, do not select strength from this incomplete scene."
+  },
+  "energy_fraction": 0.7862058479682165,
+  "next": "GPU3 proceeds to fixed2% condition; full pilot protocol unchanged."
+}

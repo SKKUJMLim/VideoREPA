@@ -1,0 +1,119 @@
+{
+  "created_at_utc": "2026-11-26T20:50:54.224942+00:00",
+  "artifacts": {
+    "created_at_utc": "2026-11-26T20:49:51.868853+00:00",
+    "source": {
+      "manifest": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0059/alpha_005/manifest.json",
+      "manifest_sha256": "660ac6fcdc24ece6616abf2256fef81827f765103f9f2f7f2c56e073bfda5b49",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0059/alpha_005/prompt_000_seed_42.mp4",
+      "video_sha256": "5638af221eef25ecef1722c8bd9b525018ecb78291eb99442d1c8fad1c2088b1",
+      "method": "jepa-clean",
+      "seed": 42,
+      "prompt": "In a sunlit park, a swing hangs from sturdy ropes, gently swaying back and forth in the calm breeze. The camera focuses on the swing as it moves freely through the air, its motion smooth and uninterrupted. The seat rocks gently, with no one on it, creating a peaceful, rhythmic movement as it swings back and forth in the open space.",
+      "generation_seconds": 2624.5376288851257,
+      "stream": {
+        "width": 720,
+        "height": 480,
+        "avg_frame_rate": "8/1",
+        "nb_frames": "49"
+      }
+    },
+    "baseline": {
+      "manifest": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0059/baseline/manifest.json",
+      "manifest_sha256": "112a08ef1f0e8ed205cf1750d0aff97d5474af251cec7afd778ff17a802fe1d8",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0059/baseline/prompt_000_seed_42.mp4",
+      "video_sha256": "8e9852339280c9eecbfa50255396ac3a112ef47dfc00c2fbde9538141a6d1ec4",
+      "method": "original_cogvideox_5b",
+      "seed": 42,
+      "prompt": "In a sunlit park, a swing hangs from sturdy ropes, gently swaying back and forth in the calm breeze. The camera focuses on the swing as it moves freely through the air, its motion smooth and uninterrupted. The seat rocks gently, with no one on it, creating a peaceful, rhythmic movement as it swings back and forth in the open space.",
+      "generation_seconds": 287.2137882790994,
+      "stream": {
+        "width": 720,
+        "height": 480,
+        "avg_frame_rate": "8/1",
+        "nb_frames": "49"
+      }
+    },
+    "diagnostics": {
+      "mean_frame_difference": 17.58332633972168,
+      "pixel_mae_vs_baseline": 1.192988634109497,
+      "baseline_mean_frame_difference": 17.610904693603516
+    },
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0059/alpha_005/review_artifacts_pre_pc/all_frames.jpg",
+    "contact_sheet_sha256": "9b743186e8d9292aea5ee3182fb8619d378c87ac1adf4b79a789a2aa18bdacaf",
+    "script_sha256": "0a819d91d7c8094d84a58d55d8182d1fb05b21c0b5290ce87c95626b143fd9bd",
+    "pc_sa_read_by_this_tool": false,
+    "visual_review": "pending; artifact generation does not constitute visual inspection",
+    "limitations": [
+      "Pixel/motion statistics do not measure physical correctness.",
+      "These checks do not replace the frozen experiment protocol audit.",
+      "Model changes can change composition despite shared prompt/seed.",
+      "No claim that the reviewer is blinded or that scoring has not occurred."
+    ]
+  },
+  "visual_review": {
+    "created_at_utc": "2026-11-26T20:50:54.056327+00:00",
+    "line_1based": 59,
+    "variant": "alpha_005",
+    "strength": 0.005,
+    "video_sha256": "5638af221eef25ecef1722c8bd9b525018ecb78291eb99442d1c8fad1c2088b1",
+    "baseline_sha256": "8e9852339280c9eecbfa50255396ac3a112ef47dfc00c2fbde9538141a6d1ec4",
+    "scope": "All49 baseline/guided frames plus guided native0/4/20/22/35/43 reviewed before this scene PC/SA; labels and earlier scene scores known",
+    "pc_sa_read": false,
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0059/alpha_005/review_artifacts_pre_pc/all_frames.jpg",
+    "contact_sheet_sha256": "9b743186e8d9292aea5ee3182fb8619d378c87ac1adf4b79a789a2aa18bdacaf",
+    "native_detail": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0059/alpha_005/review_artifacts_pre_pc/native_support_detail.jpg",
+    "native_detail_sha256": "503bf7c2138a2895144626e08fbb9f1fdf3125044bf6edccc5ae205a0a02cddc",
+    "observed": [
+      "Repeated back-and-forth movement with reversals remains present, with similar broad seat/suspension trajectories to baseline.",
+      "Overlapping seat-like forms and multiple suspension lines are present from opening frames, as in baseline.",
+      "No clear newly detached support, gross collapse, frozen motion or established physical correction is seen.",
+      "Local edge/appearance changes do not resolve the ambiguous depth/overlap geometry."
+    ],
+    "physics_verdict": "Broad oscillation and suspension continuity preserved; no established physical repair.",
+    "limitations": [
+      "Upper supports are outside the frame and silhouetted overlap limits geometric judgments.",
+      "Wind can supply energy; no quantitative damping/period violation is inferred.",
+      "Contact sheets/native stills are not continuous playback or independent expert labels."
+    ]
+  },
+  "guidance": {
+    "scheduled_steps": [
+      25,
+      30,
+      35,
+      40,
+      45
+    ],
+    "accepted_steps": [
+      25,
+      30,
+      35,
+      40,
+      45
+    ],
+    "selected_signs": [
+      -1,
+      1,
+      -1,
+      1,
+      1
+    ],
+    "native_prediction_checks": 5,
+    "all_exact_match": true,
+    "energy_seconds": 2073.2452331306413,
+    "energy_fraction": 0.7899468501853154,
+    "generation_cost_ratio": 9.137923511996355
+  },
+  "comparison": {
+    "path": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0059/baseline_vs_alpha005_pre_pc.mp4",
+    "sha256": "250a68276d65f7bf586f1daa9b3c826464496fdba89fd8876b69927e39a74f5e",
+    "stream": {
+      "width": 1152,
+      "height": 424,
+      "avg_frame_rate": "8/1",
+      "nb_frames": "49"
+    }
+  },
+  "pc_sa": "pending until all strengths and terminal evaluation complete"
+}

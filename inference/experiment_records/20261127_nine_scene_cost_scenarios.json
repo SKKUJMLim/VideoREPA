@@ -1,0 +1,112 @@
+{
+  "recorded_at_utc": "2026-11-26T21:49:45.864703+00:00",
+  "scope": "Nine completed full-batch development prompts; no new generation, no reserved-scene inspection.",
+  "source_snapshot_sha256": "81c1fe40e308d369db88ed964f4fe370c5ef067aa75e0caf1a65c83e30a59bf7",
+  "rows": [
+    {
+      "line_1based": 1,
+      "baseline_seconds": 288.942397933919,
+      "observed_total_seconds": 2649.8623241330497,
+      "observed_energy_seconds": 2086.198449736694,
+      "residual_seconds": 563.6638743963558,
+      "conditional_zero_energy_seconds": 563.6638743963558,
+      "conditional_16x_energy_seconds": 694.0512775048992,
+      "conditional_max_speedup_if_other_cost_fixed": 4.70113917974762,
+      "summary_sha256": "ea0b975d4c6e33dba14c7614e9a5bdf76341319baf4cb59213fceda7b7fdfc4c"
+    },
+    {
+      "line_1based": 2,
+      "baseline_seconds": 286.61367390910164,
+      "observed_total_seconds": 2606.0488990009762,
+      "observed_energy_seconds": 2051.4626781148836,
+      "residual_seconds": 554.5862208860926,
+      "conditional_zero_energy_seconds": 554.5862208860926,
+      "conditional_16x_energy_seconds": 682.8026382682729,
+      "conditional_max_speedup_if_other_cost_fixed": 4.699086996494701,
+      "summary_sha256": "737a7a917ae5a70ccafb9a6f43c43a72f5b94df5e6b2ec419810846ca41d84f1"
+    },
+    {
+      "line_1based": 3,
+      "baseline_seconds": 286.42003502789885,
+      "observed_total_seconds": 2603.259891036898,
+      "observed_energy_seconds": 2050.3239529253915,
+      "residual_seconds": 552.9359381115064,
+      "conditional_zero_energy_seconds": 552.9359381115064,
+      "conditional_16x_energy_seconds": 681.0811851693434,
+      "conditional_max_speedup_if_other_cost_fixed": 4.708067809678014,
+      "summary_sha256": "7a535f7c5ff5d9b413bee083ab2d261af0a3a0893fbd9892b3bd9fc99c7ebec1"
+    },
+    {
+      "line_1based": 4,
+      "baseline_seconds": 298.76390295801684,
+      "observed_total_seconds": 2639.439156892011,
+      "observed_energy_seconds": 2074.769928533118,
+      "residual_seconds": 564.6692283588927,
+      "conditional_zero_energy_seconds": 564.6692283588927,
+      "conditional_16x_energy_seconds": 694.3423488922126,
+      "conditional_max_speedup_if_other_cost_fixed": 4.6743102409937505,
+      "summary_sha256": "99c641555b39472c818907989bca3bb39dc6b569642b803e54bac455e4b35cbc"
+    },
+    {
+      "line_1based": 5,
+      "baseline_seconds": 287.65946988901123,
+      "observed_total_seconds": 2696.7742557770107,
+      "observed_energy_seconds": 2090.543518251041,
+      "residual_seconds": 606.2307375259697,
+      "conditional_zero_energy_seconds": 606.2307375259697,
+      "conditional_16x_energy_seconds": 736.8897074166598,
+      "conditional_max_speedup_if_other_cost_fixed": 4.448428772817687,
+      "summary_sha256": "a88bb1db32db6edd3b66aa74b77c7f6bc4649e973ccc99761b127e8d5c1f5e4e"
+    },
+    {
+      "line_1based": 6,
+      "baseline_seconds": 286.89981671003625,
+      "observed_total_seconds": 2634.7646212917753,
+      "observed_energy_seconds": 2076.845499188872,
+      "residual_seconds": 557.9191221029032,
+      "conditional_zero_energy_seconds": 557.9191221029032,
+      "conditional_16x_energy_seconds": 687.7219658022077,
+      "conditional_max_speedup_if_other_cost_fixed": 4.722484885194196,
+      "summary_sha256": "46444787a6e0cbbddd8962e032a6cb0f57f810d51b99264d30c12362dfa47fab"
+    },
+    {
+      "line_1based": 7,
+      "baseline_seconds": 289.0301093168091,
+      "observed_total_seconds": 2616.494641616009,
+      "observed_energy_seconds": 2055.039848442888,
+      "residual_seconds": 561.4547931731213,
+      "conditional_zero_energy_seconds": 561.4547931731213,
+      "conditional_16x_energy_seconds": 689.8947837008018,
+      "conditional_max_speedup_if_other_cost_fixed": 4.660205369035345,
+      "summary_sha256": "f636d23e73578104c4e128531057a390242754f6e7f9b65f7318ebeb69372d7c"
+    },
+    {
+      "line_1based": 8,
+      "baseline_seconds": 287.6789180620108,
+      "observed_total_seconds": 2625.387510556029,
+      "observed_energy_seconds": 2076.271630752133,
+      "residual_seconds": 549.115879803896,
+      "conditional_zero_energy_seconds": 549.115879803896,
+      "conditional_16x_energy_seconds": 678.8828567259043,
+      "conditional_max_speedup_if_other_cost_fixed": 4.781117441902474,
+      "summary_sha256": "8b57c0d34c08c8fd2e274582fd7744c233323c42e5f8cc0d373731e120c40de6"
+    },
+    {
+      "line_1based": 32,
+      "baseline_seconds": 286.5782866179943,
+      "observed_total_seconds": 2736.2516340531874,
+      "observed_energy_seconds": 2170.2310671054292,
+      "residual_seconds": 566.0205669477582,
+      "conditional_zero_energy_seconds": 566.0205669477582,
+      "conditional_16x_energy_seconds": 701.6600086418475,
+      "conditional_max_speedup_if_other_cost_fixed": 4.8341911828545525,
+      "summary_sha256": "b1a251e65a178637c354ff14cfee447b80c62c2091d4d79bc07bc1407d11d9b7"
+    }
+  ],
+  "assumptions": [
+    "Residual wall time is generation_seconds minus serial recorded energy scoring time; excludes model load/final MP4 energy and PC evaluation outside generation_seconds.",
+    "Conditional estimates assume every non-energy cost unchanged. A future implementation may change those costs, so these are not universal lower bounds.",
+    "16x energy speed is a hypothetical scenario, not measured rank64 speed;1024/64 row reduction does not imply16x total scoring speed.",
+    "Projection changes the objective; cost reduction alone does not establish PC/SA or physical improvement."
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "recorded_at_utc": "2026-11-26T16:46:51.088737+00:00",
+  "state": "verified",
+  "line_1based": 12,
+  "conditions": [
+    "alpha_005",
+    "alpha_010",
+    "alpha_020"
+  ],
+  "step_index": 25,
+  "checks": {
+    "input_sha256": true,
+    "clean_prediction_sha256": true,
+    "noisy_latent_sha256": true,
+    "energy_density": true,
+    "singular_values": true,
+    "estimate_timestep": true,
+    "estimate_cfg_scale": true
+  },
+  "nominal_energy": -2347.939489768929,
+  "source_sha256": {
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0012/alpha_005/spectral_energy/energy_0000.json": "0ac155539484c9a292e66821f9db2cd2eaa18dd628af02d70468c8ed0075735a",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0012/alpha_010/spectral_energy/energy_0000.json": "db98f17258047dc37d6335391f1a3739cff973e1fee5c42c8253874f15a81fe7",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0012/alpha_020/spectral_energy/energy_0000.json": "c7e93b1c76860b8e62fd222ad3c78588c296cf29859ef6d0bc71f6f566da8957"
+  },
+  "scope": "All three strengths match before the first correction, including the entire singular spectrum. Numerical matching only; not PC or physical improvement evidence."
+}

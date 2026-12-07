@@ -1,0 +1,422 @@
+{
+  "date": "2026-11-25",
+  "status": "complete",
+  "user_request": "Rerun experiments after JEPA-SCORE clarification",
+  "batch": "runs/5b-jepa-spectrum-20261125",
+  "paper": "https://arxiv.org/html/2510.05949v1",
+  "hypothesis": "Higher pooled V-JEPA2 encoder Jacobian log-volume may correlate with physical plausibility; density and physics remain distinct",
+  "scope": "Six retained CogVideoX-5B originals plus wine/hammer freeze and blur input controls; no new generation or latent guidance",
+  "definition": "S=sum log singular values of d(global_mean_encoder_tokens)/d(normalized_RGB_video); E_density=-S",
+  "rank": "Orthonormal removal of final LayerNorm null direction proportional to reciprocal affine gamma; 1023 remaining dimensions. Full-space Appendix-B floor adds constant log(1e-6).",
+  "computation": "All 1024 reverse-AD rows stored as FP32 CPU matrix (12 GiB); FP64 complete Gram and non-null eigenspectrum. No random Jacobian sketch.",
+  "accuracy_checks": [
+    "Synthetic direct SVD vs Gram equivalence",
+    "Known-null and floor vs ridge checks",
+    "Full assembled VJP vs independently differentiated scalar projection",
+    "FP64 Gram accumulation in both orders",
+    "Reject unresolved non-null tail"
+  ],
+  "approximation": {
+    "groups": [
+      {
+        "depth": 8,
+        "probes": 4,
+        "operator_calls": 32,
+        "mean_absolute_score_error": 1006.8927236127485,
+        "maximum_absolute_score_error": 1300.7990637887888,
+        "mean_quadrature_error": 1004.1003255361992,
+        "mean_absolute_monte_carlo_error": 21.805834380431193,
+        "spearman_estimate_vs_exact_originals_by_seed": [
+          0.942857142857143,
+          0.942857142857143,
+          0.942857142857143
+        ],
+        "paired_control_direction_agreement": 0.5
+      },
+      {
+        "depth": 8,
+        "probes": 8,
+        "operator_calls": 64,
+        "mean_absolute_score_error": 1004.2108302465272,
+        "maximum_absolute_score_error": 1292.4106624565902,
+        "mean_quadrature_error": 1007.3664972137633,
+        "mean_absolute_monte_carlo_error": 13.797431207906424,
+        "spearman_estimate_vs_exact_originals_by_seed": [
+          0.942857142857143,
+          0.942857142857143,
+          0.942857142857143
+        ],
+        "paired_control_direction_agreement": 0.5
+      },
+      {
+        "depth": 8,
+        "probes": 16,
+        "operator_calls": 128,
+        "mean_absolute_score_error": 1004.5154971497013,
+        "maximum_absolute_score_error": 1275.764671376547,
+        "mean_quadrature_error": 1006.2176840056944,
+        "mean_absolute_monte_carlo_error": 11.4642302024126,
+        "spearman_estimate_vs_exact_originals_by_seed": [
+          0.942857142857143,
+          0.942857142857143,
+          0.942857142857143
+        ],
+        "paired_control_direction_agreement": 0.5
+      },
+      {
+        "depth": 16,
+        "probes": 4,
+        "operator_calls": 64,
+        "mean_absolute_score_error": 589.4369244321418,
+        "maximum_absolute_score_error": 847.7311817661662,
+        "mean_quadrature_error": 586.6445263555925,
+        "mean_absolute_monte_carlo_error": 21.805834380431193,
+        "spearman_estimate_vs_exact_originals_by_seed": [
+          0.942857142857143,
+          0.942857142857143,
+          1.0
+        ],
+        "paired_control_direction_agreement": 0.75
+      },
+      {
+        "depth": 16,
+        "probes": 8,
+        "operator_calls": 128,
+        "mean_absolute_score_error": 584.6062145415088,
+        "maximum_absolute_score_error": 815.1946118272408,
+        "mean_quadrature_error": 587.7618815087455,
+        "mean_absolute_monte_carlo_error": 13.797431207906424,
+        "spearman_estimate_vs_exact_originals_by_seed": [
+          0.942857142857143,
+          0.942857142857143,
+          1.0
+        ],
+        "paired_control_direction_agreement": 0.75
+      },
+      {
+        "depth": 16,
+        "probes": 16,
+        "operator_calls": 256,
+        "mean_absolute_score_error": 585.0087606683375,
+        "maximum_absolute_score_error": 812.6497471508355,
+        "mean_quadrature_error": 586.7109475243304,
+        "mean_absolute_monte_carlo_error": 11.4642302024126,
+        "spearman_estimate_vs_exact_originals_by_seed": [
+          0.942857142857143,
+          0.942857142857143,
+          0.942857142857143
+        ],
+        "paired_control_direction_agreement": 0.75
+      },
+      {
+        "depth": 32,
+        "probes": 4,
+        "operator_calls": 128,
+        "mean_absolute_score_error": 238.16094605984446,
+        "maximum_absolute_score_error": 415.9191789596325,
+        "mean_quadrature_error": 235.36854798329517,
+        "mean_absolute_monte_carlo_error": 21.805834380431193,
+        "spearman_estimate_vs_exact_originals_by_seed": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "paired_control_direction_agreement": 0.75
+      },
+      {
+        "depth": 32,
+        "probes": 8,
+        "operator_calls": 256,
+        "mean_absolute_score_error": 232.78430255519677,
+        "maximum_absolute_score_error": 401.4770299928655,
+        "mean_quadrature_error": 235.93996952243324,
+        "mean_absolute_monte_carlo_error": 13.797431207906424,
+        "spearman_estimate_vs_exact_originals_by_seed": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "paired_control_direction_agreement": 0.75
+      },
+      {
+        "depth": 32,
+        "probes": 16,
+        "operator_calls": 512,
+        "mean_absolute_score_error": 234.41618126942072,
+        "maximum_absolute_score_error": 391.6752152459967,
+        "mean_quadrature_error": 236.1183681254137,
+        "mean_absolute_monte_carlo_error": 11.4642302024126,
+        "spearman_estimate_vs_exact_originals_by_seed": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "paired_control_direction_agreement": 0.75
+      },
+      {
+        "depth": 64,
+        "probes": 4,
+        "operator_calls": 256,
+        "mean_absolute_score_error": 51.65633555942465,
+        "maximum_absolute_score_error": 132.02361872856113,
+        "mean_quadrature_error": 46.65392311496465,
+        "mean_absolute_monte_carlo_error": 21.805834380431193,
+        "spearman_estimate_vs_exact_originals_by_seed": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "paired_control_direction_agreement": 0.9166666666666666
+      },
+      {
+        "depth": 64,
+        "probes": 8,
+        "operator_calls": 512,
+        "mean_absolute_score_error": 44.037037843134435,
+        "maximum_absolute_score_error": 113.16645919920029,
+        "mean_quadrature_error": 46.781679466100876,
+        "mean_absolute_monte_carlo_error": 13.797431207906424,
+        "spearman_estimate_vs_exact_originals_by_seed": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "paired_control_direction_agreement": 0.8333333333333334
+      },
+      {
+        "depth": 64,
+        "probes": 16,
+        "operator_calls": 1024,
+        "mean_absolute_score_error": 45.19659665407601,
+        "maximum_absolute_score_error": 102.02543634375616,
+        "mean_quadrature_error": 46.68713609482642,
+        "mean_absolute_monte_carlo_error": 11.4642302024126,
+        "spearman_estimate_vs_exact_originals_by_seed": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "paired_control_direction_agreement": 0.8333333333333334
+      },
+      {
+        "depth": 128,
+        "probes": 4,
+        "operator_calls": 512,
+        "mean_absolute_score_error": 22.23627466113683,
+        "maximum_absolute_score_error": 66.82706161968281,
+        "mean_quadrature_error": 1.9012885390342982,
+        "mean_absolute_monte_carlo_error": 21.805834380431193,
+        "spearman_estimate_vs_exact_originals_by_seed": [
+          1.0,
+          1.0,
+          0.942857142857143
+        ],
+        "paired_control_direction_agreement": 0.9166666666666666
+      },
+      {
+        "depth": 128,
+        "probes": 8,
+        "operator_calls": 1024,
+        "mean_absolute_score_error": 13.47430692214419,
+        "maximum_absolute_score_error": 36.07310925204092,
+        "mean_quadrature_error": 1.915357468757467,
+        "mean_absolute_monte_carlo_error": 13.797431207906424,
+        "spearman_estimate_vs_exact_originals_by_seed": [
+          1.0,
+          1.0,
+          0.942857142857143
+        ],
+        "paired_control_direction_agreement": 1.0
+      },
+      {
+        "depth": 128,
+        "probes": 16,
+        "operator_calls": 2048,
+        "mean_absolute_score_error": 11.684661308057162,
+        "maximum_absolute_score_error": 29.50524629837537,
+        "mean_quadrature_error": 1.918813580322876,
+        "mean_absolute_monte_carlo_error": 11.4642302024126,
+        "spearman_estimate_vs_exact_originals_by_seed": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "paired_control_direction_agreement": 1.0
+      }
+    ],
+    "trace_pc_spearman": 0.08571428571428573,
+    "oracle_deflation": "Exact top eigenspaces reduce bias but are not available for free; acquisition cost unmeasured. Full details in slq_deflation_oracle.json.",
+    "scope": "SLQ uses an exact stored Gram operator. Operator calls exclude eigenspace acquisition and are not measured encoder or guidance runtime."
+  },
+  "backend": "GPU0 only; frozen FP32 target_encoder; native SDPA; TF32 off; cuDNN benchmark off, deterministic off after 10x timing difference with equal first-row gradient",
+  "evidence": "All videos and PC values previously seen; exploratory development evidence, not held-out confirmation",
+  "tests": "9 tests passed: 4 full-spectrum, 2 SLQ, 1 deflation, 2 existing pooled derivative checks",
+  "limitations": [
+    "Pooled V-JEPA2 videos extend paper image experiments; Gaussian embedding assumptions not established",
+    "A density score can reward static scenes without desired action",
+    "No derivative-through-score or diffusion-latent cost measurement"
+  ],
+  "results": {
+    "n_originals": 6,
+    "n_controls": 4,
+    "spearman_score_pc": 0.028571428571428574,
+    "exact_two_sided_permutation_p": 1.0,
+    "pearson_score_pc": 0.3137489582503096,
+    "leave_one_out_spearman": [
+      -0.7,
+      0.0,
+      0.3,
+      0.09999999999999999,
+      0.3,
+      0.09999999999999999
+    ],
+    "orientation": "Larger score favored; E=-score has negated correlation",
+    "controls": [
+      {
+        "scene": 1,
+        "variant": "freeze_first",
+        "original_score": 1778.3896671472608,
+        "score": 1826.691128362141,
+        "score_difference": 48.30146121488019,
+        "control_preferred": true
+      },
+      {
+        "scene": 1,
+        "variant": "blur_sigma3",
+        "original_score": 1778.3896671472608,
+        "score": 1589.4036235043413,
+        "score_difference": -188.9860436429194,
+        "control_preferred": false
+      },
+      {
+        "scene": 6,
+        "variant": "freeze_first",
+        "original_score": 1252.8189861134306,
+        "score": 1070.077801890477,
+        "score_difference": -182.7411842229535,
+        "control_preferred": false
+      },
+      {
+        "scene": 6,
+        "variant": "blur_sigma3",
+        "original_score": 1252.8189861134306,
+        "score": 1165.5032751093763,
+        "score_difference": -87.31571100405426,
+        "control_preferred": false
+      }
+    ],
+    "median_jacobian_seconds": 111.62425113306381,
+    "median_gram_seconds": 18.36220124049578,
+    "maximum_gpu_gib": 3.5471396446228027,
+    "maximum_vjp_relative_error": 3.4762839825933235e-06,
+    "originals": [
+      {
+        "scene": 1,
+        "caption": "Wine pouring from a bottle into a glass.",
+        "pc": 0.62109375,
+        "score_nonnull": 1778.3896671472608,
+        "energy_density": -1778.3896671472608,
+        "singular_min": 0.4813473430935759,
+        "singular_max": 1401.2694231496573,
+        "trace_mean": 5453.888200762273,
+        "seconds": 240.67740465397947
+      },
+      {
+        "scene": 2,
+        "caption": "Oil cascades into vinegar for vinaigrette.",
+        "pc": 0.5,
+        "score_nonnull": 1394.2437200255417,
+        "energy_density": -1394.2437200255417,
+        "singular_min": 0.38573146503071654,
+        "singular_max": 848.0438818001858,
+        "trace_mean": 1617.9713196869725,
+        "seconds": 146.35555772902444
+      },
+      {
+        "scene": 3,
+        "caption": "Book slides across the glass table.",
+        "pc": 0.53125,
+        "score_nonnull": 1106.1525913811192,
+        "energy_density": -1106.1525913811192,
+        "singular_min": 0.31769792123988133,
+        "singular_max": 245.23195052054874,
+        "trace_mean": 405.98102124133396,
+        "seconds": 143.32132114609703
+      },
+      {
+        "scene": 4,
+        "caption": "Brick falling onto another brick.",
+        "pc": 0.1640625,
+        "score_nonnull": 1135.6947315608368,
+        "energy_density": -1135.6947315608368,
+        "singular_min": 0.31421016959738163,
+        "singular_max": 357.78654313480746,
+        "trace_mean": 642.5544147172664,
+        "seconds": 141.63382552191615
+      },
+      {
+        "scene": 5,
+        "caption": "A rubber duck floats in a bubble bath.",
+        "pc": 0.5625,
+        "score_nonnull": 1042.6236966926149,
+        "energy_density": -1042.6236966926149,
+        "singular_min": 0.3174812222538095,
+        "singular_max": 356.09980964759296,
+        "trace_mean": 577.1448533395733,
+        "seconds": 141.17713811201975
+      },
+      {
+        "scene": 6,
+        "caption": "Heavy hammer hits the nail into the wood plank.",
+        "pc": 0.02294921875,
+        "score_nonnull": 1252.8189861134306,
+        "energy_density": -1252.8189861134306,
+        "singular_min": 0.3509831306137831,
+        "singular_max": 281.26475232454266,
+        "trace_mean": 754.7908529148714,
+        "seconds": 142.86684239213355
+      }
+    ],
+    "scope": "Exploratory pooled V-JEPA2 spectral diagnostic on previously seen CogVideoX-5B clips; no guidance improvement claim"
+  },
+  "cost": {
+    "batch_seconds": 1565.6806716809515,
+    "median_total_seconds": 141.84906287153717,
+    "median_jacobian_seconds": 111.62425113306381,
+    "median_gram_seconds": 18.36220124049578,
+    "peak_gpu_gib": 3.5471396446228027,
+    "cpu_jacobian_gib": 12.0,
+    "scope": "Score evaluation only, shared GPU0; excludes gradient through score, VAE backward and generator"
+  },
+  "numerical_validation": {
+    "maximum_assembled_vjp_relative_error": 3.4762839825933235e-06,
+    "minimum_nonnull_singular_value": 0.31421016959738163,
+    "maximum_gram_accumulation_error": 2.8572568594523744e-16,
+    "clipped_nonnull_values": 0,
+    "floor_sensitivity": "No score changes for singular floors 1e-7 through 1e-4"
+  },
+  "interpretation": [
+    "No clear PC association for the pooled spectral score on six seen originals: rho +0.029, p=1.0; leave-one-out rho ranges -0.7 to +0.3.",
+    "Wine freeze raises S by 48.30 while hammer freeze lowers S by 182.74. Static scenes are not inherently physically invalid, but maximizing S alone does not guarantee requested action preservation.",
+    "Both blur controls lower S, by 188.99 and 87.32 respectively; this does not establish physical-error sensitivity.",
+    "Low-depth SLQ can preserve cross-video rankings while misidentifying paired-control update directions: depth32/probes16 agrees on only 9 of 12 control/seed comparisons.",
+    "This pooled V-JEPA2 adaptation does not validate standalone physical guidance or refute general JEPA density theory. All data are exploratory."
+  ],
+  "next_direction": "Prioritize within-scene physical-error discrimination with appearance/action controls before investing in a cheaper score gradient or full-schedule guidance.",
+  "artifacts": [
+    "summary.json",
+    "scores.csv",
+    "spectrum_pc_controls.png",
+    "approximation_summary.json",
+    "slq_accuracy.png",
+    "protocol.json",
+    "provenance.json",
+    "status.json"
+  ],
+  "source_sha256": {
+    "inference/scripts/study_jepa_spectrum.py": "006c0763431510a28eeef99895a47f3452b6da851a7165d7b894ce37800ca799",
+    "inference/scripts/audit_spectral_slq.py": "d3d2532240d0c5b20efd05863c24d1f7f1e59f87b0a428d36b2d8c85aa913a7f",
+    "inference/scripts/audit_spectral_deflation.py": "a0d4aac201716ba1a9fd8f87e8919c3e1fa6d4da007ee197f032291bc4ba3488",
+    "inference/scripts/report_spectral_approximations.py": "6c19ab340d5ab855849f15b3cb71f0ee5cd55bde15640d1bfd59ef85935495a0"
+  }
+}

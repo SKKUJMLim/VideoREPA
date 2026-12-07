@@ -1,0 +1,1020 @@
+{
+  "recorded_at_utc": "2026-11-26T23:18:21.017581+00:00",
+  "artifacts": {
+    "created_at_utc": "2026-11-26T23:17:08.905442+00:00",
+    "source": {
+      "manifest": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0111/alpha_005/manifest.json",
+      "manifest_sha256": "389ba33f5ec7aeb472ae3567d7cd50b171d899f670224e853af60b3e32ac86d9",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0111/alpha_005/prompt_000_seed_42.mp4",
+      "video_sha256": "1659b26b674aadeb1efd46e93193c283efa6f4d695ec784b771fc3685470c32a",
+      "method": "jepa-clean",
+      "seed": 42,
+      "prompt": "The video shows a close-up of a thick wooden plank with the head of a steel nail partially embedded. A heavy claw hammer head enters the frame, swings down with force, and strikes the nail head squarely. The impact creates a loud, sharp 'thwack' sound, driving the nail significantly deeper into the wood plank.",
+      "generation_seconds": 2605.231397144962,
+      "stream": {
+        "width": 720,
+        "height": 480,
+        "avg_frame_rate": "8/1",
+        "nb_frames": "49"
+      }
+    },
+    "baseline": {
+      "manifest": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0111/baseline/manifest.json",
+      "manifest_sha256": "fac8b4072890a6650bed9bd09227fb7c82593dd89e98f4454c4381de9c27b497",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0111/baseline/prompt_000_seed_42.mp4",
+      "video_sha256": "3c3ebd010c139f6b2a126dc58ee5a65db27e37320a9c1e502322fe8864fbbfa4",
+      "method": "original_cogvideox_5b",
+      "seed": 42,
+      "prompt": "The video shows a close-up of a thick wooden plank with the head of a steel nail partially embedded. A heavy claw hammer head enters the frame, swings down with force, and strikes the nail head squarely. The impact creates a loud, sharp 'thwack' sound, driving the nail significantly deeper into the wood plank.",
+      "generation_seconds": 302.00509849912487,
+      "stream": {
+        "width": 720,
+        "height": 480,
+        "avg_frame_rate": "8/1",
+        "nb_frames": "49"
+      }
+    },
+    "diagnostics": {
+      "mean_frame_difference": 6.309343338012695,
+      "pixel_mae_vs_baseline": 1.0660157203674316,
+      "baseline_mean_frame_difference": 6.310553550720215
+    },
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0111/alpha_005/review_artifacts_pre_pc/all_frames.jpg",
+    "contact_sheet_sha256": "d60448d256b9ba4ac7043eeb4bc986ca18b167fbae7f26ac81d47286a1889e4c",
+    "script_sha256": "0a819d91d7c8094d84a58d55d8182d1fb05b21c0b5290ce87c95626b143fd9bd",
+    "pc_sa_read_by_this_tool": false,
+    "visual_review": "pending; artifact generation does not constitute visual inspection",
+    "limitations": [
+      "Pixel/motion statistics do not measure physical correctness.",
+      "These checks do not replace the frozen experiment protocol audit.",
+      "Model changes can change composition despite shared prompt/seed.",
+      "No claim that the reviewer is blinded or that scoring has not occurred."
+    ]
+  },
+  "visual_review": {
+    "created_at_utc": "2026-11-26T23:18:21.017581+00:00",
+    "line_1based": 111,
+    "variant": "alpha_005",
+    "video_sha256": "1659b26b674aadeb1efd46e93193c283efa6f4d695ec784b771fc3685470c32a",
+    "scope": "All49 baseline/guided frames, all49 guided localization overlays, and native0/14/16/23/24/48 inspected before scene PC/SA. Labels and previous development results known.",
+    "pc_sa_read": false,
+    "observed": [
+      "Repeated hammer descent/apparent contact/withdrawal and stable plank/nail appearance are retained.",
+      "Exposed nail length/head height remains broadly similar after withdrawals; no substantial sustained insertion or clear repair is established.",
+      "Debris appears and accumulates near the nail, as in baseline; this alone does not establish successful insertion.",
+      "No clear new gross collapse, disappearance, frozen action or detachment is established."
+    ],
+    "localization_review": "All49 overlay thumbnails inspected: accepted boxes appear near exposed nail heads; many occluded frames are rejected. This is qualitative inspection, not calibrated tracker accuracy. Frame48 remains excluded at the fixed threshold.",
+    "localization_summary": {
+      "created_at_utc": "2026-11-26T23:17:09.635361+00:00",
+      "variant": "alpha_005",
+      "baseline_video_sha256": "3c3ebd010c139f6b2a126dc58ee5a65db27e37320a9c1e502322fe8864fbbfa4",
+      "guided_video_sha256": "1659b26b674aadeb1efd46e93193c283efa6f4d695ec784b771fc3685470c32a",
+      "baseline_diagnostic_sha256": "0b967035d98ef675f3852061d69fd21ce84ecb5277780bef8760f15334acd885",
+      "script_sha256": "f2e317232efd180bdcabf889a64f310dc89540ec569ef3d7dc4631a085f9e6ac",
+      "template_box": [
+        320,
+        250,
+        375,
+        292
+      ],
+      "search_box": [
+        280,
+        210,
+        420,
+        340
+      ],
+      "threshold": 0.9,
+      "baseline_reproduction_exact": true,
+      "guided_rows": [
+        {
+          "frame": 0,
+          "confidence": 0.9764328598976135,
+          "accepted": true,
+          "box": [
+            320,
+            250,
+            375,
+            292
+          ],
+          "head_center_y": 271.0,
+          "plank_front_edge_y": 390.5,
+          "front_edge_minus_head_center": 119.5
+        },
+        {
+          "frame": 1,
+          "confidence": 0.9654873013496399,
+          "accepted": true,
+          "box": [
+            320,
+            250,
+            375,
+            292
+          ],
+          "head_center_y": 271.0,
+          "plank_front_edge_y": 390.5,
+          "front_edge_minus_head_center": 119.5
+        },
+        {
+          "frame": 2,
+          "confidence": 0.9654168486595154,
+          "accepted": true,
+          "box": [
+            320,
+            250,
+            375,
+            292
+          ],
+          "head_center_y": 271.0,
+          "plank_front_edge_y": 390.5,
+          "front_edge_minus_head_center": 119.5
+        },
+        {
+          "frame": 3,
+          "confidence": 0.9654102921485901,
+          "accepted": true,
+          "box": [
+            320,
+            250,
+            375,
+            292
+          ],
+          "head_center_y": 271.0,
+          "plank_front_edge_y": 390.5,
+          "front_edge_minus_head_center": 119.5
+        },
+        {
+          "frame": 4,
+          "confidence": 0.965401291847229,
+          "accepted": true,
+          "box": [
+            320,
+            250,
+            375,
+            292
+          ],
+          "head_center_y": 271.0,
+          "plank_front_edge_y": 390.5,
+          "front_edge_minus_head_center": 119.5
+        },
+        {
+          "frame": 5,
+          "confidence": 0.963929295539856,
+          "accepted": true,
+          "box": [
+            320,
+            250,
+            375,
+            292
+          ],
+          "head_center_y": 271.0,
+          "plank_front_edge_y": 390.5,
+          "front_edge_minus_head_center": 119.5
+        },
+        {
+          "frame": 6,
+          "confidence": 0.9635143280029297,
+          "accepted": true,
+          "box": [
+            320,
+            250,
+            375,
+            292
+          ],
+          "head_center_y": 271.0,
+          "plank_front_edge_y": 390.5,
+          "front_edge_minus_head_center": 119.5
+        },
+        {
+          "frame": 7,
+          "confidence": 0.9634649753570557,
+          "accepted": true,
+          "box": [
+            320,
+            250,
+            375,
+            292
+          ],
+          "head_center_y": 271.0,
+          "plank_front_edge_y": 390.5,
+          "front_edge_minus_head_center": 119.5
+        },
+        {
+          "frame": 8,
+          "confidence": 0.9633433222770691,
+          "accepted": true,
+          "box": [
+            320,
+            250,
+            375,
+            292
+          ],
+          "head_center_y": 271.0,
+          "plank_front_edge_y": 390.5,
+          "front_edge_minus_head_center": 119.5
+        },
+        {
+          "frame": 9,
+          "confidence": 0.9629616737365723,
+          "accepted": true,
+          "box": [
+            320,
+            250,
+            375,
+            292
+          ],
+          "head_center_y": 271.0,
+          "plank_front_edge_y": 390.5,
+          "front_edge_minus_head_center": 119.5
+        },
+        {
+          "frame": 10,
+          "confidence": 0.9628381133079529,
+          "accepted": true,
+          "box": [
+            320,
+            250,
+            375,
+            292
+          ],
+          "head_center_y": 271.0,
+          "plank_front_edge_y": 390.5,
+          "front_edge_minus_head_center": 119.5
+        },
+        {
+          "frame": 11,
+          "confidence": 0.9625040292739868,
+          "accepted": true,
+          "box": [
+            320,
+            250,
+            375,
+            292
+          ],
+          "head_center_y": 271.0,
+          "plank_front_edge_y": 390.5,
+          "front_edge_minus_head_center": 119.5
+        },
+        {
+          "frame": 12,
+          "confidence": 0.961797297000885,
+          "accepted": true,
+          "box": [
+            320,
+            250,
+            375,
+            292
+          ],
+          "head_center_y": 271.0,
+          "plank_front_edge_y": 390.5,
+          "front_edge_minus_head_center": 119.5
+        },
+        {
+          "frame": 13,
+          "confidence": 0.947299063205719,
+          "accepted": true,
+          "box": [
+            320,
+            250,
+            375,
+            292
+          ],
+          "head_center_y": 271.0,
+          "plank_front_edge_y": 390.5,
+          "front_edge_minus_head_center": 119.5
+        },
+        {
+          "frame": 14,
+          "confidence": 0.5177262425422668,
+          "accepted": false,
+          "box": [
+            299,
+            222,
+            354,
+            264
+          ],
+          "head_center_y": 243.0,
+          "plank_front_edge_y": 390.5,
+          "front_edge_minus_head_center": 147.5
+        },
+        {
+          "frame": 15,
+          "confidence": 0.5156055092811584,
+          "accepted": false,
+          "box": [
+            317,
+            232,
+            372,
+            274
+          ],
+          "head_center_y": 253.0,
+          "plank_front_edge_y": 390.5,
+          "front_edge_minus_head_center": 137.5
+        },
+        {
+          "frame": 16,
+          "confidence": 0.9593368172645569,
+          "accepted": true,
+          "box": [
+            320,
+            250,
+            375,
+            292
+          ],
+          "head_center_y": 271.0,
+          "plank_front_edge_y": 390.5,
+          "front_edge_minus_head_center": 119.5
+        },
+        {
+          "frame": 17,
+          "confidence": 0.9598820805549622,
+          "accepted": true,
+          "box": [
+            321,
+            250,
+            376,
+            292
+          ],
+          "head_center_y": 271.0,
+          "plank_front_edge_y": 390.5,
+          "front_edge_minus_head_center": 119.5
+        },
+        {
+          "frame": 18,
+          "confidence": 0.8394117951393127,
+          "accepted": false,
+          "box": [
+            321,
+            250,
+            376,
+            292
+          ],
+          "head_center_y": 271.0,
+          "plank_front_edge_y": 390.5,
+          "front_edge_minus_head_center": 119.5
+        },
+        {
+          "frame": 19,
+          "confidence": 0.49677902460098267,
+          "accepted": false,
+          "box": [
+            318,
+            228,
+            373,
+            270
+          ],
+          "head_center_y": 249.0,
+          "plank_front_edge_y": 390.5,
+          "front_edge_minus_head_center": 141.5
+        },
+        {
+          "frame": 20,
+          "confidence": 0.5082572102546692,
+          "accepted": false,
+          "box": [
+            304,
+            288,
+            359,
+            330
+          ],
+          "head_center_y": 309.0,
+          "plank_front_edge_y": 390.5,
+          "front_edge_minus_head_center": 81.5
+        },
+        {
+          "frame": 21,
+          "confidence": 0.9409713745117188,
+          "accepted": true,
+          "box": [
+            321,
+            249,
+            376,
+            291
+          ],
+          "head_center_y": 270.0,
+          "plank_front_edge_y": 390.5,
+          "front_edge_minus_head_center": 120.5
+        },
+        {
+          "frame": 22,
+          "confidence": 0.8856836557388306,
+          "accepted": false,
+          "box": [
+            321,
+            249,
+            376,
+            291
+          ],
+          "head_center_y": 270.0,
+          "plank_front_edge_y": 390.5,
+          "front_edge_minus_head_center": 120.5
+        },
+        {
+          "frame": 23,
+          "confidence": 0.5035834312438965,
+          "accepted": false,
+          "box": [
+            304,
+            292,
+            359,
+            334
+          ],
+          "head_center_y": 313.0,
+          "plank_front_edge_y": 390.5,
+          "front_edge_minus_head_center": 77.5
+        },
+        {
+          "frame": 24,
+          "confidence": 0.4899258017539978,
+          "accepted": false,
+          "box": [
+            320,
+            222,
+            375,
+            264
+          ],
+          "head_center_y": 243.0,
+          "plank_front_edge_y": 390.5,
+          "front_edge_minus_head_center": 147.5
+        },
+        {
+          "frame": 25,
+          "confidence": 0.512570321559906,
+          "accepted": false,
+          "box": [
+            310,
+            288,
+            365,
+            330
+          ],
+          "head_center_y": 309.0,
+          "plank_front_edge_y": 389.5,
+          "front_edge_minus_head_center": 80.5
+        },
+        {
+          "frame": 26,
+          "confidence": 0.9382745027542114,
+          "accepted": true,
+          "box": [
+            322,
+            247,
+            377,
+            289
+          ],
+          "head_center_y": 268.0,
+          "plank_front_edge_y": 389.5,
+          "front_edge_minus_head_center": 121.5
+        },
+        {
+          "frame": 27,
+          "confidence": 0.9407474398612976,
+          "accepted": true,
+          "box": [
+            322,
+            247,
+            377,
+            289
+          ],
+          "head_center_y": 268.0,
+          "plank_front_edge_y": 389.5,
+          "front_edge_minus_head_center": 121.5
+        },
+        {
+          "frame": 28,
+          "confidence": 0.9430896043777466,
+          "accepted": true,
+          "box": [
+            322,
+            247,
+            377,
+            289
+          ],
+          "head_center_y": 268.0,
+          "plank_front_edge_y": 389.5,
+          "front_edge_minus_head_center": 121.5
+        },
+        {
+          "frame": 29,
+          "confidence": 0.5860684514045715,
+          "accepted": false,
+          "box": [
+            322,
+            248,
+            377,
+            290
+          ],
+          "head_center_y": 269.0,
+          "plank_front_edge_y": 389.5,
+          "front_edge_minus_head_center": 120.5
+        },
+        {
+          "frame": 30,
+          "confidence": 0.5026331543922424,
+          "accepted": false,
+          "box": [
+            308,
+            230,
+            363,
+            272
+          ],
+          "head_center_y": 251.0,
+          "plank_front_edge_y": 389.5,
+          "front_edge_minus_head_center": 138.5
+        },
+        {
+          "frame": 31,
+          "confidence": 0.9456314444541931,
+          "accepted": true,
+          "box": [
+            322,
+            247,
+            377,
+            289
+          ],
+          "head_center_y": 268.0,
+          "plank_front_edge_y": 389.5,
+          "front_edge_minus_head_center": 121.5
+        },
+        {
+          "frame": 32,
+          "confidence": 0.9442871809005737,
+          "accepted": true,
+          "box": [
+            322,
+            247,
+            377,
+            289
+          ],
+          "head_center_y": 268.0,
+          "plank_front_edge_y": 389.5,
+          "front_edge_minus_head_center": 121.5
+        },
+        {
+          "frame": 33,
+          "confidence": 0.5004205703735352,
+          "accepted": false,
+          "box": [
+            320,
+            249,
+            375,
+            291
+          ],
+          "head_center_y": 270.0,
+          "plank_front_edge_y": 389.5,
+          "front_edge_minus_head_center": 119.5
+        },
+        {
+          "frame": 34,
+          "confidence": 0.5196930170059204,
+          "accepted": false,
+          "box": [
+            313,
+            241,
+            368,
+            283
+          ],
+          "head_center_y": 262.0,
+          "plank_front_edge_y": 389.5,
+          "front_edge_minus_head_center": 127.5
+        },
+        {
+          "frame": 35,
+          "confidence": 0.9363504648208618,
+          "accepted": true,
+          "box": [
+            322,
+            248,
+            377,
+            290
+          ],
+          "head_center_y": 269.0,
+          "plank_front_edge_y": 389.5,
+          "front_edge_minus_head_center": 120.5
+        },
+        {
+          "frame": 36,
+          "confidence": 0.9433589577674866,
+          "accepted": true,
+          "box": [
+            322,
+            248,
+            377,
+            290
+          ],
+          "head_center_y": 269.0,
+          "plank_front_edge_y": 389.5,
+          "front_edge_minus_head_center": 120.5
+        },
+        {
+          "frame": 37,
+          "confidence": 0.9405422806739807,
+          "accepted": true,
+          "box": [
+            322,
+            248,
+            377,
+            290
+          ],
+          "head_center_y": 269.0,
+          "plank_front_edge_y": 389.5,
+          "front_edge_minus_head_center": 120.5
+        },
+        {
+          "frame": 38,
+          "confidence": 0.9409386515617371,
+          "accepted": true,
+          "box": [
+            322,
+            248,
+            377,
+            290
+          ],
+          "head_center_y": 269.0,
+          "plank_front_edge_y": 389.5,
+          "front_edge_minus_head_center": 120.5
+        },
+        {
+          "frame": 39,
+          "confidence": 0.9448567032814026,
+          "accepted": true,
+          "box": [
+            322,
+            248,
+            377,
+            290
+          ],
+          "head_center_y": 269.0,
+          "plank_front_edge_y": 389.5,
+          "front_edge_minus_head_center": 120.5
+        },
+        {
+          "frame": 40,
+          "confidence": 0.44670939445495605,
+          "accepted": false,
+          "box": [
+            312,
+            223,
+            367,
+            265
+          ],
+          "head_center_y": 244.0,
+          "plank_front_edge_y": 389.5,
+          "front_edge_minus_head_center": 145.5
+        },
+        {
+          "frame": 41,
+          "confidence": 0.8084598779678345,
+          "accepted": false,
+          "box": [
+            321,
+            248,
+            376,
+            290
+          ],
+          "head_center_y": 269.0,
+          "plank_front_edge_y": 389.5,
+          "front_edge_minus_head_center": 120.5
+        },
+        {
+          "frame": 42,
+          "confidence": 0.9366758465766907,
+          "accepted": true,
+          "box": [
+            322,
+            248,
+            377,
+            290
+          ],
+          "head_center_y": 269.0,
+          "plank_front_edge_y": 389.5,
+          "front_edge_minus_head_center": 120.5
+        },
+        {
+          "frame": 43,
+          "confidence": 0.9457347989082336,
+          "accepted": true,
+          "box": [
+            321,
+            248,
+            376,
+            290
+          ],
+          "head_center_y": 269.0,
+          "plank_front_edge_y": 389.5,
+          "front_edge_minus_head_center": 120.5
+        },
+        {
+          "frame": 44,
+          "confidence": 0.9325491786003113,
+          "accepted": true,
+          "box": [
+            322,
+            247,
+            377,
+            289
+          ],
+          "head_center_y": 268.0,
+          "plank_front_edge_y": 389.5,
+          "front_edge_minus_head_center": 121.5
+        },
+        {
+          "frame": 45,
+          "confidence": 0.4842739403247833,
+          "accepted": false,
+          "box": [
+            304,
+            291,
+            359,
+            333
+          ],
+          "head_center_y": 312.0,
+          "plank_front_edge_y": 389.5,
+          "front_edge_minus_head_center": 77.5
+        },
+        {
+          "frame": 46,
+          "confidence": 0.9289519190788269,
+          "accepted": true,
+          "box": [
+            322,
+            248,
+            377,
+            290
+          ],
+          "head_center_y": 269.0,
+          "plank_front_edge_y": 389.5,
+          "front_edge_minus_head_center": 120.5
+        },
+        {
+          "frame": 47,
+          "confidence": 0.9220963716506958,
+          "accepted": true,
+          "box": [
+            322,
+            248,
+            377,
+            290
+          ],
+          "head_center_y": 269.0,
+          "plank_front_edge_y": 389.5,
+          "front_edge_minus_head_center": 120.5
+        },
+        {
+          "frame": 48,
+          "confidence": 0.8484373688697815,
+          "accepted": false,
+          "box": [
+            321,
+            248,
+            376,
+            290
+          ],
+          "head_center_y": 269.0,
+          "plank_front_edge_y": 389.5,
+          "front_edge_minus_head_center": 120.5
+        }
+      ],
+      "common_valid_pairs": [
+        {
+          "frame": 0,
+          "head_y_delta": 0.0,
+          "landmark_relative_delta": 0.0
+        },
+        {
+          "frame": 1,
+          "head_y_delta": 0.0,
+          "landmark_relative_delta": 0.0
+        },
+        {
+          "frame": 2,
+          "head_y_delta": 0.0,
+          "landmark_relative_delta": 0.0
+        },
+        {
+          "frame": 3,
+          "head_y_delta": 0.0,
+          "landmark_relative_delta": 0.0
+        },
+        {
+          "frame": 4,
+          "head_y_delta": 0.0,
+          "landmark_relative_delta": 0.0
+        },
+        {
+          "frame": 5,
+          "head_y_delta": 0.0,
+          "landmark_relative_delta": 0.0
+        },
+        {
+          "frame": 6,
+          "head_y_delta": 0.0,
+          "landmark_relative_delta": 0.0
+        },
+        {
+          "frame": 7,
+          "head_y_delta": 0.0,
+          "landmark_relative_delta": 0.0
+        },
+        {
+          "frame": 8,
+          "head_y_delta": 0.0,
+          "landmark_relative_delta": 0.0
+        },
+        {
+          "frame": 9,
+          "head_y_delta": 0.0,
+          "landmark_relative_delta": 0.0
+        },
+        {
+          "frame": 10,
+          "head_y_delta": 0.0,
+          "landmark_relative_delta": 0.0
+        },
+        {
+          "frame": 11,
+          "head_y_delta": 0.0,
+          "landmark_relative_delta": 0.0
+        },
+        {
+          "frame": 12,
+          "head_y_delta": 0.0,
+          "landmark_relative_delta": 0.0
+        },
+        {
+          "frame": 13,
+          "head_y_delta": 0.0,
+          "landmark_relative_delta": 0.0
+        },
+        {
+          "frame": 16,
+          "head_y_delta": 0.0,
+          "landmark_relative_delta": 0.0
+        },
+        {
+          "frame": 17,
+          "head_y_delta": 0.0,
+          "landmark_relative_delta": 0.0
+        },
+        {
+          "frame": 21,
+          "head_y_delta": 0.0,
+          "landmark_relative_delta": 0.0
+        },
+        {
+          "frame": 26,
+          "head_y_delta": 0.0,
+          "landmark_relative_delta": 0.0
+        },
+        {
+          "frame": 27,
+          "head_y_delta": 0.0,
+          "landmark_relative_delta": 0.0
+        },
+        {
+          "frame": 28,
+          "head_y_delta": 0.0,
+          "landmark_relative_delta": 0.0
+        },
+        {
+          "frame": 31,
+          "head_y_delta": 0.0,
+          "landmark_relative_delta": 0.0
+        },
+        {
+          "frame": 32,
+          "head_y_delta": 0.0,
+          "landmark_relative_delta": 0.0
+        },
+        {
+          "frame": 35,
+          "head_y_delta": 1.0,
+          "landmark_relative_delta": -1.0
+        },
+        {
+          "frame": 36,
+          "head_y_delta": 0.0,
+          "landmark_relative_delta": 0.0
+        },
+        {
+          "frame": 37,
+          "head_y_delta": 0.0,
+          "landmark_relative_delta": 0.0
+        },
+        {
+          "frame": 38,
+          "head_y_delta": 0.0,
+          "landmark_relative_delta": 0.0
+        },
+        {
+          "frame": 39,
+          "head_y_delta": 0.0,
+          "landmark_relative_delta": 0.0
+        },
+        {
+          "frame": 42,
+          "head_y_delta": 0.0,
+          "landmark_relative_delta": 0.0
+        },
+        {
+          "frame": 43,
+          "head_y_delta": 0.0,
+          "landmark_relative_delta": 0.0
+        },
+        {
+          "frame": 44,
+          "head_y_delta": 0.0,
+          "landmark_relative_delta": 0.0
+        },
+        {
+          "frame": 46,
+          "head_y_delta": 0.0,
+          "landmark_relative_delta": 0.0
+        },
+        {
+          "frame": 47,
+          "head_y_delta": 0.0,
+          "landmark_relative_delta": 0.0
+        }
+      ],
+      "n_common_valid": 32,
+      "n_guided_valid": 32,
+      "head_y_delta_range": [
+        0.0,
+        1.0
+      ],
+      "landmark_relative_delta_range": [
+        -1.0,
+        0.0
+      ],
+      "visual_overlay_review": "pending",
+      "pc_sa_read": false,
+      "limitations": [
+        "Same baseline template/ROI/threshold for every guided clip; no guided-output fitting.",
+        "Corresponding frame indices can represent different motion phases; paired deltas are not causal insertion depth.",
+        "Occlusion, texture and deformation can cause false template matches or selective frame exclusion.",
+        "Front plank edge is an image landmark, not the nail entry point; no calibrated 3D depth or force.",
+        "Small 2D displacement or identical localization cannot prove physical correctness or absence of all changes.",
+        "All-frame overlay inspection and separate action review are required before interpretation."
+      ]
+    },
+    "physics_verdict": "Action preserved but baseline candidate interaction-response failure remains; no established physical improvement.",
+    "limitations": [
+      "Force, wood hardness, actual contact depth and occlusion are unresolved; absence of visible insertion is not a certified physical-law violation.",
+      "Template diagnostic is a baseline-chosen2D proxy, not insertion depth; common-valid selection excludes17frames.",
+      "No audio judgment.",
+      "Sheets/native stills and full-decode verification do not constitute continuous playback or independent blinded expert review."
+    ]
+  },
+  "updates": [
+    {
+      "step": 25,
+      "status": "applied",
+      "sign": 1,
+      "energy_before": -2329.4008743707973,
+      "energy_after": -2342.5171589559286
+    },
+    {
+      "step": 30,
+      "status": "rejected_all_candidates",
+      "sign": null,
+      "energy_before": -2014.8212469955638,
+      "energy_after": -2014.8212469955638
+    },
+    {
+      "step": 35,
+      "status": "applied",
+      "sign": 1,
+      "energy_before": -1995.1595590812,
+      "energy_after": -2021.0143706594592
+    },
+    {
+      "step": 40,
+      "status": "applied",
+      "sign": -1,
+      "energy_before": -2226.550728029571,
+      "energy_after": -2262.1972307060214
+    },
+    {
+      "step": 45,
+      "status": "applied",
+      "sign": -1,
+      "energy_before": -2216.3662702018437,
+      "energy_after": -2235.4725004711495
+    }
+  ],
+  "native_next_prediction_checks": 5,
+  "all_native_next_prediction_checks_pass": true,
+  "energy_scoring_seconds": 2052.6964766676538,
+  "energy_cost_fraction": 0.7879133035618933,
+  "generation_cost_ratio": 8.626448394719771,
+  "comparison": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0111/baseline_vs_alpha005_pre_pc.mp4",
+  "comparison_sha256": "53fe3e9b68b861904d4eb8e92c8093159a3dfe0f03697912c908f01f2885d90e",
+  "comparison_validation": "1152x42449frames8fps; full ffmpeg decode succeeded",
+  "artifact_sha256": {
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0111/alpha_005/review_artifacts_pre_pc/all_frames.jpg": "d60448d256b9ba4ac7043eeb4bc986ca18b167fbae7f26ac81d47286a1889e4c",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0111/alpha_005/review_artifacts_pre_pc/native_contact_detail.jpg": "68e06573ab00b41ab9bc7e8f42f714744e91d1f8aa3547ae9c7ce4b28fc0b3dc",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0111/paired_nail_diagnostic_v1/alpha_005/diagnostic.json": "fab5c528456e1dc39b8caf3f5e05564d9acb0de678d4620b5ca6d6557f7e25cd",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0111/paired_nail_diagnostic_v1/alpha_005/all_frame_localizations.jpg": "b68406877991c240a93a03b2ecd4658e2f4293ba074b7315d000c25ed0105838"
+  },
+  "terminal_energy_pc_sa": "pending; no scene evaluation read"
+}

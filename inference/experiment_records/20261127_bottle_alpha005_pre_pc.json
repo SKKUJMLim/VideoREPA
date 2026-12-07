@@ -1,0 +1,30 @@
+{
+  "created_at_utc": "2026-11-26T15:55:35.419798+00:00",
+  "scope": "All49 guided frames inspected before PC/SA; compare with prior baseline review",
+  "video_sha256": "ddcd827771bdf1fdf1c7430881a0c166da81be60d3ecfde21730cc7d34f15421",
+  "observations": [
+    "The bottle remains in the tabletop region throughout the clip; slight rocking/translation develops later.",
+    "The requested fall off the table and floor impact remain absent.",
+    "Broad bottle/table composition is similar to baseline, with subtle local differences. No clear physical correction or major new visual collapse is established."
+  ],
+  "assessment": "Requested action still missing after0.5% guidance; final PC/SA pending, so not labeled a PC failure or success.",
+  "accepted_steps": [
+    25,
+    45
+  ],
+  "rejected_steps": [
+    30,
+    35,
+    40
+  ],
+  "verified_next_predictions": 5,
+  "generation_seconds": 2601.3852781229652,
+  "pixel_mae_vs_baseline": 1.206712007522583,
+  "mean_frame_difference": 1.1029846668243408,
+  "baseline_frame_difference": 1.1068166494369507,
+  "limitations": [
+    "Contact-sheet review is not continuous playback or expert physical annotation.",
+    "Changes in pixels or internal energy are not proof of improved physics.",
+    "Keep remaining fixed pilot strengths and retain this output regardless of eventual PC."
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "recorded_at_utc": "2026-11-26T23:55:20.671519+00:00",
+  "artifacts": {
+    "created_at_utc": "2026-11-26T23:54:27.229768+00:00",
+    "source": {
+      "manifest": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0011/cogvideox/manifest.json",
+      "manifest_sha256": "de4e4d112607d786ec5e8f012bcf28e7d80e9b48bf87ec6923d01a58deaac532",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0011/cogvideox/prompt_000_seed_42.mp4",
+      "video_sha256": "d18371e2932c4760e52c381531f4c44c22d093cd4dcfd87435811b19b1c27571",
+      "method": "original_cogvideox_5b",
+      "seed": 42,
+      "prompt": "In a quiet kitchen, the refrigerator door swings open, revealing a row of cold drinks. A hand reaches in, grasping a chilled can of soda, its condensation glistening in the light. The camera captures the hand pulling the soda from the shelf, and as the door is released, it slowly swings back into place. The door closes with a soft thud, the sound of the seal locking, leaving the kitchen in peaceful quiet once again, with the soda now in hand.",
+      "generation_seconds": 287.63117150287144,
+      "stream": {
+        "width": 720,
+        "height": 480,
+        "avg_frame_rate": "8/1",
+        "nb_frames": "49"
+      }
+    },
+    "baseline": null,
+    "diagnostics": {
+      "mean_frame_difference": 8.845884323120117
+    },
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0011/cogvideox/review_artifacts_pre_guidance/all_frames.jpg",
+    "contact_sheet_sha256": "453ddcc02b18d96aab2592ea9f8961473d6443dcc015ea938a18487bee459ec1",
+    "script_sha256": "0a819d91d7c8094d84a58d55d8182d1fb05b21c0b5290ce87c95626b143fd9bd",
+    "pc_sa_read_by_this_tool": false,
+    "visual_review": "pending; artifact generation does not constitute visual inspection",
+    "limitations": [
+      "Pixel/motion statistics do not measure physical correctness.",
+      "These checks do not replace the frozen experiment protocol audit.",
+      "Model changes can change composition despite shared prompt/seed.",
+      "No claim that the reviewer is blinded or that scoring has not occurred."
+    ]
+  },
+  "visual_review": {
+    "created_at_utc": "2026-11-26T23:55:20.671519+00:00",
+    "line_1based": 11,
+    "variant": "cogvideox",
+    "video_sha256": "d18371e2932c4760e52c381531f4c44c22d093cd4dcfd87435811b19b1c27571",
+    "scope": "All49 frames plus native0/14/20/27/32/35 inspected before current guidance/scene PC-SA; labels and previous research known.",
+    "pc_sa_read": false,
+    "native_detail": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0011/cogvideox/review_artifacts_pre_guidance/native_hand_door_detail.jpg",
+    "native_detail_sha256": "47d279a6ad14015cebfeea15581cbc764d4bf6739791a062f9f7991699352288",
+    "observed": [
+      "Refrigerator interior and drinks are visible from the opening; a blue can and hand enter from upper/right around frames14..20.",
+      "The held can moves down/left toward the visible shelf region. A clear grasp from that shelf followed by outward retrieval is not shown.",
+      "A door panel moves across and occludes the hand/can around frames29..35; the endpoint shows a closed or nearly closed exterior.",
+      "Broad fridge, door and drink identities remain coherent, though motion/focus blur limits fine contact assessment."
+    ],
+    "classification": "Primarily prompt-action noncompletion/direction ambiguity; not an established physical-law failure showcase.",
+    "physics_verdict": "No unambiguous unsupported can motion, disappearance through an unoccluded boundary, or other physical-law violation established from this inspection.",
+    "followup_criterion": "Check whether matching guidance preserves hand-can contact and coherent door motion, and whether requested outward retrieval becomes visible. Do not label door occlusion, frozen motion or hidden can as repair.",
+    "limitations": [
+      "Door occlusion can hide withdrawal; apparent concealment is not demonstrated interpenetration or object destruction.",
+      "Depth/camera view does not establish exact can trajectory; apparent movement toward the shelf is not a calibrated3D placement claim.",
+      "Door closing after release can be mechanism-driven or affected by unseen forces.",
+      "No audio judgment; missing visible opening/complete retrieval is not alone a physical-law violation.",
+      "All-frame sheets/native stills are not continuous playback or independent expert ground truth."
+    ]
+  },
+  "prospective_criteria": "/home/jm.lim/VideoREPA/inference/experiment_records/20261127_next_four_scene_visual_criteria.json",
+  "batch_policy": "Continue all frozen conditions; no new exclusion or configuration change."
+}

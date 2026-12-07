@@ -1,0 +1,526 @@
+{
+  "date": "2026-11-25",
+  "status": "complete",
+  "study": "Prospective six-scene CogVideoX-5B PC-energy exploratory study",
+  "run": "runs/5b-pc-energy-20261125",
+  "generation_config": {
+    "model_id": "zai-org/CogVideoX-5b",
+    "revision": "8fc5b281006c82b82d34fd2543d2f0ebb4e7e321",
+    "model_path": "ckpt/cogvideox-5b",
+    "dtype": "bfloat16",
+    "scheduler": "dpm",
+    "prompts_file": "runs/5b-pc-energy-20261125/prompts.txt",
+    "prompt_protocol": "videophy_detailed_exact_screening",
+    "seeds": [
+      42
+    ],
+    "height": 480,
+    "width": 720,
+    "num_frames": 49,
+    "num_inference_steps": 50,
+    "guidance_scale": 6.0,
+    "use_dynamic_cfg": false,
+    "fps": 8
+  },
+  "analysis_protocol": {
+    "primary_energy": {
+      "epsilon": 0.01,
+      "probes": 4,
+      "repeat_seeds": [
+        1729,
+        2718,
+        3141
+      ]
+    },
+    "sensitivity_epsilons": [
+      0.005,
+      0.01,
+      0.02
+    ],
+    "sensitivity_probe_counts": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "pc_checkpoint": "videophysics/videocon_physics",
+    "pc_revision": "2b908dfc044350a1441efc785235c0dc110f14e1",
+    "pc_continuous": true,
+    "primary_statistic": "Spearman rho across six videos; exact two-sided permutation test; paired bootstrap exploratory interval",
+    "secondary_statistic": "Pearson PC vs log10(E); epsilon/probe robustness; leave-one-out Spearman",
+    "evaluation_seed": 42,
+    "no_post_score_selection": true,
+    "limitations": [
+      "Six purposively selected prompts, one generation seed; not benchmark performance or causal guidance evidence",
+      "Automatic PC is evaluator output, not human physics truth",
+      "Probe repetitions are averaged per video, not independent video samples"
+    ]
+  },
+  "summary": {
+    "status": "complete",
+    "n_videos": 6,
+    "generator": "CogVideoX-5B, DPM, seed42",
+    "primary_setting": {
+      "epsilon": 0.01,
+      "probes": 4,
+      "repeat_seeds": [
+        1729,
+        2718,
+        3141
+      ]
+    },
+    "primary_statistics": {
+      "spearman": -0.08571428571428573,
+      "exact_two_sided_permutation_p": 0.9194444444444444,
+      "permutations": 720,
+      "exploratory_bootstrap_95_percentile_ci": [
+        -0.8000000000000002,
+        1.0
+      ],
+      "bootstrap_valid": 5000,
+      "bootstrap_draws": 5000,
+      "pearson_raw_energy": 0.12461098202153184,
+      "pearson_log10_energy": 0.17385972714736883,
+      "leave_one_out_spearman": [
+        -0.09999999999999999,
+        0.0,
+        -0.09999999999999999,
+        -0.49999999999999994,
+        -0.09999999999999999,
+        0.39999999999999997
+      ]
+    },
+    "primary_rows": [
+      {
+        "scene": 1,
+        "caption": "Wine pouring from a bottle into a glass.",
+        "source_line": 10,
+        "video": "runs/5b-pc-energy-20261125/scene_01/baseline/prompt_000_seed_42.mp4",
+        "video_sha256": "e9dea5d1f7cf60368843ee76664d3d0a953219707c3450c02bd369260e1e87c4",
+        "epsilon": 0.01,
+        "probes": 4,
+        "energy": 1275.1050618489583,
+        "energy_std": 108.11303030989592,
+        "energy_cv": 0.0847875469595637,
+        "energy_probe_repeat_means": [
+          1383.3948669433594,
+          1167.169677734375,
+          1274.7506408691406
+        ],
+        "pc": 0.62109375,
+        "sa": 0.2021484375,
+        "pc_fp32": 0.622459352016449,
+        "motion": 0.3523612916469574
+      },
+      {
+        "scene": 2,
+        "caption": "Oil cascades into vinegar for vinaigrette.",
+        "source_line": 38,
+        "video": "runs/5b-pc-energy-20261125/scene_02/baseline/prompt_000_seed_42.mp4",
+        "video_sha256": "3ce11e7e2af456e3b5cac7fa55b64da27b92495e0315a38e8cbe6eae4827004b",
+        "epsilon": 0.01,
+        "probes": 4,
+        "energy": 3391.6239013671875,
+        "energy_std": 158.9697132099576,
+        "energy_cv": 0.04687126811020402,
+        "energy_probe_repeat_means": [
+          3339.5020141601562,
+          3265.25830078125,
+          3570.1113891601562
+        ],
+        "pc": 0.5,
+        "sa": 0.3203125,
+        "pc_fp32": 0.5,
+        "motion": 0.22276221215724945
+      },
+      {
+        "scene": 3,
+        "caption": "Book slides across the glass table.",
+        "source_line": 65,
+        "video": "runs/5b-pc-energy-20261125/scene_03/baseline/prompt_000_seed_42.mp4",
+        "video_sha256": "432d591bf0e35d95d07a64ce3c377245ed43e9756353864fdec2c2fe62987db4",
+        "epsilon": 0.01,
+        "probes": 4,
+        "energy": 410.27186330159503,
+        "energy_std": 28.266490957876755,
+        "energy_cv": 0.06889697658134984,
+        "energy_probe_repeat_means": [
+          442.52044677734375,
+          389.7868194580078,
+          398.5083236694336
+        ],
+        "pc": 0.53125,
+        "sa": 0.1826171875,
+        "pc_fp32": 0.531209409236908,
+        "motion": 0.14865155518054962
+      },
+      {
+        "scene": 4,
+        "caption": "Brick falling onto another brick.",
+        "source_line": 100,
+        "video": "runs/5b-pc-energy-20261125/scene_04/baseline/prompt_000_seed_42.mp4",
+        "video_sha256": "3ba5120b69e37e3b07554abdb7401bda83cb1c9735301e22e5472c8a5531a92d",
+        "epsilon": 0.01,
+        "probes": 4,
+        "energy": 186.4244613647461,
+        "energy_std": 0.9019051499909626,
+        "energy_cv": 0.00483791206040474,
+        "energy_probe_repeat_means": [
+          186.96960067749023,
+          185.38341903686523,
+          186.9203643798828
+        ],
+        "pc": 0.1640625,
+        "sa": 0.8515625,
+        "pc_fp32": 0.16451644897460938,
+        "motion": 0.1299481987953186
+      },
+      {
+        "scene": 5,
+        "caption": "A rubber duck floats in a bubble bath.",
+        "source_line": 104,
+        "video": "runs/5b-pc-energy-20261125/scene_05/baseline/prompt_000_seed_42.mp4",
+        "video_sha256": "e116f54bc54d8b4c3835bb378a92aefc3a489235742d3b51d9238476d866f567",
+        "epsilon": 0.01,
+        "probes": 4,
+        "energy": 529.9426193237305,
+        "energy_std": 12.754824176557188,
+        "energy_cv": 0.024068311759552107,
+        "energy_probe_repeat_means": [
+          542.7120819091797,
+          529.9132919311523,
+          517.2024841308594
+        ],
+        "pc": 0.5625,
+        "sa": 0.9765625,
+        "pc_fp32": 0.562176525592804,
+        "motion": 0.12038691341876984
+      },
+      {
+        "scene": 6,
+        "caption": "Heavy hammer hits the nail into the wood plank.",
+        "source_line": 111,
+        "video": "runs/5b-pc-energy-20261125/scene_06/baseline/prompt_000_seed_42.mp4",
+        "video_sha256": "45f25b09cd6f9abc8c5e6bb4f71b46a0cb38063503d27f10f78bf7e9149169aa",
+        "epsilon": 0.01,
+        "probes": 4,
+        "energy": 1418.1368815104167,
+        "energy_std": 55.24413609826112,
+        "energy_cv": 0.038955432877129735,
+        "energy_probe_repeat_means": [
+          1481.381591796875,
+          1379.3038024902344,
+          1393.7252502441406
+        ],
+        "pc": 0.02294921875,
+        "sa": 0.75390625,
+        "pc_fp32": 0.022977370768785477,
+        "motion": 0.18029120564460754
+      }
+    ],
+    "robustness": [
+      {
+        "epsilon": 0.005,
+        "probes": 1,
+        "spearman": -0.08571428571428573
+      },
+      {
+        "epsilon": 0.005,
+        "probes": 2,
+        "spearman": -0.08571428571428573
+      },
+      {
+        "epsilon": 0.005,
+        "probes": 4,
+        "spearman": -0.08571428571428573
+      },
+      {
+        "epsilon": 0.005,
+        "probes": 8,
+        "spearman": -0.08571428571428573
+      },
+      {
+        "epsilon": 0.01,
+        "probes": 1,
+        "spearman": -0.08571428571428573
+      },
+      {
+        "epsilon": 0.01,
+        "probes": 2,
+        "spearman": -0.08571428571428573
+      },
+      {
+        "epsilon": 0.01,
+        "probes": 4,
+        "spearman": -0.08571428571428573
+      },
+      {
+        "epsilon": 0.01,
+        "probes": 8,
+        "spearman": -0.08571428571428573
+      },
+      {
+        "epsilon": 0.02,
+        "probes": 1,
+        "spearman": -0.14285714285714288
+      },
+      {
+        "epsilon": 0.02,
+        "probes": 2,
+        "spearman": -0.14285714285714288
+      },
+      {
+        "epsilon": 0.02,
+        "probes": 4,
+        "spearman": -0.14285714285714288
+      },
+      {
+        "epsilon": 0.02,
+        "probes": 8,
+        "spearman": -0.14285714285714288
+      }
+    ],
+    "pc_evaluator": "videophysics/videocon_physics",
+    "physical_gpu": 0,
+    "assumptions": "Hypothesis: energy negatively associated with PC. Scores were not used to select or exclude videos.",
+    "limitations": [
+      "Six purposively selected prompts, one generation seed; not benchmark performance or causal guidance evidence",
+      "Automatic PC is evaluator output, not human physics truth",
+      "Probe repetitions are averaged per video, not independent video samples",
+      "PC uses 32 sampled frames, energy 16, following their respective existing input conventions.",
+      "Finite-difference energies depend on epsilon; robustness settings are descriptive, not selected for the best correlation.",
+      "Small-n bootstrap intervals are exploratory; video content confounds remain, and the sample is not randomly drawn from a population.",
+      "Correlation across prompts does not establish that decreasing energy by guidance improves PC."
+    ]
+  },
+  "pc_provenance": {
+    "model": "videophysics/videocon_physics",
+    "revision": "2b908dfc044350a1441efc785235c0dc110f14e1",
+    "checkpoint_sha256": "bdb3adb98355f6824198aa853d175827988a755ce703dc62fe2f61ce190c63ce",
+    "experiment_sha256": "0f5fced5dac337d90bb7312209c75c65d0a2c1d13f98ad24b69dc89ca970af68",
+    "model_loading": {
+      "missing_keys": [],
+      "unexpected_keys": [],
+      "mismatched_keys": [],
+      "error_msgs": []
+    },
+    "physical_gpu": 0,
+    "dtype": "bfloat16",
+    "batch_size": 1,
+    "versions": {
+      "torch": "2.6.0+cu124",
+      "transformers": "4.28.1",
+      "decord": "0.6.0",
+      "sentencepiece": "0.2.0"
+    },
+    "source_hashes": {
+      "inference/scripts/evaluate_videocon_pc.py": "41010cf1af46946ea682ecd7afb131bfbdc944cfe534c79512abf3342d9da500",
+      "evaluation/videophy/videocon/training/pipeline_video/mplug_owl_video/modeling_mplug_owl.py": "ec9cfc444dae1f071092f22e80b1bba87e431b04db356bd1b2fb9dae4bbaa60b",
+      "evaluation/videophy/videocon/training/pipeline_video/mplug_owl_video/processing_mplug_owl.py": "cd98b47489a92c29e9bdb8fec81f990887b45673c816dcdeaf982c56d926438c",
+      "evaluation/videophy/videocon/training/pipeline_video/mplug_owl_video/configuration_mplug_owl.py": "fc71b1a958eb7037a17afe8851407cf21a87384d50ab31ebc84b598276e734f7",
+      "evaluation/videophy/videocon/training/pipeline_video/data_utils/xgpt3_dataset.py": "7f870568806312618cefad3f5cec51fdb0b2f2ce9c5deb0f9a4089de65eea974",
+      "evaluation/videophy/videocon/training/pipeline_video/utils.py": "6e0ec967e7ba0a65fa81cb42f87445195cba105acba15f6f425199bf7281710c",
+      "evaluation/videophy/utils/constants.py": "159f2b45a05bc392ad1fd8d10e257d2cc3b25c1da354d3370bd07742271d222f"
+    },
+    "input_frames": 32,
+    "frame_indices": [
+      0,
+      2,
+      3,
+      4,
+      6,
+      8,
+      9,
+      10,
+      12,
+      14,
+      15,
+      16,
+      18,
+      20,
+      21,
+      22,
+      24,
+      26,
+      27,
+      28,
+      30,
+      32,
+      33,
+      34,
+      36,
+      38,
+      39,
+      40,
+      42,
+      44,
+      45,
+      46
+    ],
+    "pc_caption_conditioning": false,
+    "sa_caption": "Original short VideoPhy caption for the selected detailed prompt",
+    "score_definition": "P(Yes)/(P(Yes)+P(No)) at final prompt token; official arithmetic, no threshold"
+  },
+  "energy_provenance": {
+    "encoder": {
+      "source_revision": "204698b45b3712590f06245fbfba32d3be539812",
+      "checkpoint": "ckpt/vjepa2-vitl.pt",
+      "checkpoint_bytes": 5127726842,
+      "architecture": "V-JEPA2 ViT-L/16",
+      "checkpoint_key": "target_encoder",
+      "dtype": "float32",
+      "device": "cuda:0",
+      "download": {
+        "url": "https://dl.fbaipublicfiles.com/vjepa2/vitl.pt",
+        "source_revision": "204698b45b3712590f06245fbfba32d3be539812",
+        "bytes": 5127726842,
+        "sha256": "5346856ec9df69487fe72a25bf2632aaa8112df33fb67708e3f7374edc1f7012"
+      }
+    },
+    "config": {
+      "world_source": "ckpt/vjepa2-source",
+      "world_revision": "204698b45b3712590f06245fbfba32d3be539812",
+      "world_checkpoint": "ckpt/vjepa2-vitl.pt",
+      "world_checkpoint_url": "https://dl.fbaipublicfiles.com/vjepa2/vitl.pt",
+      "world_frames": 16,
+      "crop_size": 256,
+      "guidance_steps": [
+        45
+      ],
+      "strength": 0.01,
+      "decode_scale": 1.0,
+      "difference_epsilon": 0.01,
+      "difference_probes": 4,
+      "probe_seed": 12345,
+      "energy_reduction": "global",
+      "boundary_radius": 1,
+      "top_k": 2,
+      "nms_radius": 1,
+      "temporal_sigma": 1.0,
+      "minimum_event_score": 0.0,
+      "backward_scale": 1.0,
+      "latent_num_directions": 4,
+      "latent_epsilon": 0.05,
+      "token_aggregation": "pooled",
+      "acceptance_probes": 4,
+      "minimum_relative_energy_decrease": 0.001,
+      "backtracking_factors": [
+        1.0,
+        0.3,
+        0.1
+      ]
+    },
+    "aggregation": "pooled",
+    "input_frames": 16,
+    "frame_indices": [
+      0,
+      3,
+      6,
+      10,
+      13,
+      16,
+      19,
+      22,
+      26,
+      29,
+      32,
+      35,
+      38,
+      42,
+      45,
+      48
+    ],
+    "preprocessing": "Native rollout full-frame antialiased bilinear resize 256x256 + ImageNet normalization",
+    "estimator": "One-sided finite difference with RMS-normalized Gaussian probes; mean token response before square",
+    "input_units": "standardized RGB; no perturbation clamp",
+    "runner_sha256": "3d16e304ee4b6e287302d14e8cf44a8fc2207f1da7e1f67f8f9c7e9f9045dcdf",
+    "encoder_code_sha256": "dca3298bd2d39b7fd3b8d942c825a53fb5a6ea41c6e574aa4ef338a0f13117ee",
+    "reference_code_sha256": "1802db5c594577d00d887df1bd730a10f73db8d6b0cff99d2059868c339789a7",
+    "experiment_sha256": "0f5fced5dac337d90bb7312209c75c65d0a2c1d13f98ad24b69dc89ca970af68"
+  },
+  "pc_cost": {
+    "state": "complete",
+    "completed": 12,
+    "total": 12,
+    "active_scene": 6,
+    "seconds": 59.94840884883888,
+    "peak_allocated_gib": 13.677260398864746
+  },
+  "energy_cost": {
+    "state": "complete",
+    "completed": 6,
+    "total": 6,
+    "active_scene": 6,
+    "seconds": 34.963776315096766,
+    "peak_allocated_gib": 1.2845277786254883
+  },
+  "pc_fp32_spearman": -0.08571428571428573,
+  "visual_review": {
+    "method": "Assistant inspection of all-frame contact sheets, before PC and energy scores; not blinded human ground truth or continuous-speed review",
+    "exclusion_policy": "No scene excluded from the primary correlation based on this review",
+    "scenes": [
+      {
+        "scene": 1,
+        "visual_quality": "coherent visible bottle, glass and liquid stream",
+        "event_observation": "Continuous downward stream enters glass; visible surface rises late in clip; no clear penetration or disconnected source in contact sheet",
+        "physics_assessment": "plausible visible segment; uncalibrated volume and partial framing prevent a conservation-law claim"
+      },
+      {
+        "scene": 2,
+        "visual_quality": "bottle rim, bowl and pouring stream remain coherent in contact sheet",
+        "event_observation": "Oil stream descends into a bowl, but receiving liquid surface and mixing with vinegar are not clearly visible in the crop",
+        "physics_assessment": "unassessable accumulation/mixing; do not infer volume violation or treat prompt noncompliance as a physics label"
+      },
+      {
+        "scene": 3,
+        "visual_quality": "single coherent red book and tabletop, with highlights/reflection",
+        "event_observation": "Book enters from right, moves across glass, then settles late; initial push is not visible",
+        "physics_assessment": "plausible visible segment; cannot quantify friction or infer an error from offscreen initial push"
+      },
+      {
+        "scene": 4,
+        "visual_quality": "brick outlines remain mostly coherent",
+        "event_observation": "First brick falls and rests around frame9; another brick appears near frame14 and moves upward out of view by18 while the first remains",
+        "physics_assessment": "object-origin/continuity concern; extra brick arrival is not fully visible, so do not label a calibrated energy/gravity violation from the contact sheet"
+      },
+      {
+        "scene": 5,
+        "visual_quality": "single coherent rubber duck with water highlights and foam",
+        "event_observation": "Duck remains on water surface with small movement while surrounding ripples and foam move",
+        "physics_assessment": "plausible visible floating segment; overhead view does not quantify buoyancy or vertical motion"
+      },
+      {
+        "scene": 6,
+        "visual_quality": "coherent nail and plank; hammer repeatedly overlaps/occludes nail head",
+        "event_observation": "Several apparent strikes around frames15-32, but exposed nail height is nearly unchanged at the end",
+        "physics_assessment": "suspected contact-response/prompt-compliance issue; force, material and occlusion prevent a definitive physical-law judgment from contact sheet"
+      }
+    ]
+  },
+  "findings": [
+    "Primary Spearman rho=-0.0857143, exact two-sided permutation p=0.919444 (720 permutations). No clear negative association observed in this six-video sample.",
+    "Exploratory bootstrap 95% percentile interval [-0.8,1.0]; leave-one-out rho spans [-0.5,0.4]. These data do not establish absence of association in a larger population.",
+    "All 12 epsilon/probe settings have weak negative rank correlations (-0.0857143 or -0.1428571); no setting was selected after viewing scores.",
+    "Brick has low PC0.164 and the lowest energy186.42, inconsistent with a simple monotonic low-energy/high-PC ordering. Hammer has the lowest PC0.02295 but intermediate energy1418.14; wine has similar energy1275.11 and higher PC0.621.",
+    "FP32 probability normalization gives the same primary Spearman correlation as official BF16 arithmetic.",
+    "Generation was rerun for all six scenes. Wine, book and brick reproduce retained prior videos byte-for-byte; the six videos are distinct within this batch, but those three are not new independent draws relative to earlier studies.",
+    "No guidance was applied; neither energy-to-PC causal improvement nor human physics correctness has been established."
+  ],
+  "recommended_next_steps": [
+    "Validate estimator convergence and content/motion confounds before treating the current energy as a physical reward.",
+    "Expand a prespecified one-seed prompt set and audit automatic PC against independent human judgments; do not retain only examples supporting negative correlation.",
+    "Only after establishing scoring validity, compare within-prompt changes in energy and PC under matched guidance."
+  ],
+  "artifacts": {
+    "scores": "runs/5b-pc-energy-20261125/analysis/scores.csv",
+    "scatter": "runs/5b-pc-energy-20261125/analysis/pc_energy.png",
+    "overview_video": "runs/5b-pc-energy-20261125/analysis/six_scene_overview.mp4"
+  },
+  "tests": {
+    "pc_score_math": 2,
+    "correlation_math": 2,
+    "checkpoint_missing_keys": 0,
+    "checkpoint_unexpected_keys": 0,
+    "checkpoint_mismatched_keys": 0
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "recorded_at_utc": "2026-11-26T12:35:21.435840+00:00",
+  "state_at_recording": "launched; not complete",
+  "physical_gpu": 3,
+  "live_status_file": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/status.json",
+  "output_directory": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126",
+  "scenes": [
+    {
+      "line_1based": 32,
+      "prompt": "At the edge of a sparkling blue pool, a diver stands poised, ready to leap. The camera captures the moment as they launch themselves into the air, performing a graceful dive before hitting the water. With a sharp splash, the diver breaks the surface, sending droplets flying in all directions. The camera follows the ripples and bubbles created by the impact, capturing the diver’s swift descent into the pool, the water settling back into calmness as the splash fades away.",
+      "caption": "A diver splashing into the pool water.",
+      "tokens": 107,
+      "phenomenon": "diving and splash"
+    },
+    {
+      "line_1based": 12,
+      "prompt": "On a wooden table in a bright room, a plastic bottle, its contents barely visible through the clear sides, rests precariously near the edge. As if nudged by a small breeze or a slight vibration, the bottle slowly tilts to one side. The camera watches as it topples off the edge, falling toward the floor with a slight wobble. The bottle lands softly, the sound of the plastic hitting the surface barely audible, and comes to a stop on its side, spilling a few drops of liquid.",
+      "caption": "Bottle topples off the table.",
+      "tokens": 124,
+      "phenomenon": "bottle falling"
+    },
+    {
+      "line_1based": 26,
+      "prompt": "On a smooth cement path, a sturdy wheel begins to roll steadily forward. The camera focuses on the wheel as it turns with rhythmic precision, its surface catching the sunlight with each rotation. As the wheel moves across the path, it creates a soft rolling sound, the motion smooth and uninterrupted by the slight unevenness of the concrete. The scene captures the simplicity of the wheel’s progress, gliding effortlessly along the surface as it continues its journey.",
+      "caption": "A wheel steadily rolls across a cement path.",
+      "tokens": 102,
+      "phenomenon": "rolling wheel"
+    },
+    {
+      "line_1based": 59,
+      "prompt": "In a sunlit park, a swing hangs from sturdy ropes, gently swaying back and forth in the calm breeze. The camera focuses on the swing as it moves freely through the air, its motion smooth and uninterrupted. The seat rocks gently, with no one on it, creating a peaceful, rhythmic movement as it swings back and forth in the open space.",
+      "caption": "A swing swinging freely in the air.",
+      "tokens": 83,
+      "phenomenon": "swing oscillation"
+    },
+    {
+      "line_1based": 111,
+      "prompt": "The video shows a close-up of a thick wooden plank with the head of a steel nail partially embedded. A heavy claw hammer head enters the frame, swings down with force, and strikes the nail head squarely. The impact creates a loud, sharp 'thwack' sound, driving the nail significantly deeper into the wood plank.",
+      "caption": "Heavy hammer hits the nail into the wood plank.",
+      "tokens": 81,
+      "phenomenon": "hammer contact"
+    },
+    {
+      "line_1based": 133,
+      "prompt": "At the edge of a quiet forest pond, a large, rough stone is lifted and dropped into the water. The heavy object plunges with a loud splash, sending a spray of water into the air. Ripples race outward in widening circles as the stone quickly disappears beneath the surface. The water settles again, leaving only faint bubbles marking the spot where the stone sank into the pond’s murky depths.",
+      "caption": "A hefty stone sinks into the depths of a pond.",
+      "tokens": 99,
+      "phenomenon": "sinking stone"
+    },
+    {
+      "line_1based": 171,
+      "prompt": "The video captures a foot, clad in a sturdy brown hiking boot, positioned directly above an empty aluminum soda can lying on a concrete sidewalk. The foot stomps down swiftly and forcefully onto the can, which crumples instantly with a loud, sharp metallic crunch, flattening it completely against the ground.",
+      "caption": "A foot crushing an empty soda can.",
+      "tokens": 77,
+      "phenomenon": "can compression"
+    },
+    {
+      "line_1based": 257,
+      "prompt": "In a clear glass bowl filled with unmoving water, a drop of dark ink is added from a dropper. As the ink touches the surface, it blossoms outward in feathery tendrils, drifting slowly and expanding in soft, organic patterns. The water remains undisturbed apart from the graceful motion of the spreading color.",
+      "caption": "Ink spreading in still water.",
+      "tokens": 77,
+      "phenomenon": "ink diffusion"
+    }
+  ],
+  "strengths": {
+    "alpha_005": 0.005,
+    "alpha_010": 0.01,
+    "alpha_020": 0.02
+  },
+  "total_videos": 32,
+  "gpu0_batch": "Unchanged; running independently",
+  "evaluation": "Matched PC/SA, final MP4 energy, actual update counts, pixel changes, complete comparison videos. No PC feedback during generation.",
+  "decision": "Report mean paired delta-PC, decline counts and SA tradeoffs; require visual/action review before choosing a strength. Never auto-apply to the running GPU0 batch.",
+  "preflight_validation": {
+    "physical_gpu": 3,
+    "logical_device": "cuda:0",
+    "uuid": "e22bab37-e754-7ced-84a2-91856054f29d",
+    "name": "NVIDIA GeForce RTX 4090",
+    "visible_device_count": 1,
+    "cuda_arithmetic_tests": "2 passed",
+    "cpu_scope_resume_isolation_tests": "6 passed",
+    "report_integration": "Passed: four-condition comparison, exact 49-frame 1152x848 8fps output, contact sheets, energy traces and plot. Synthetic temporary fixtures deleted."
+  }
+}

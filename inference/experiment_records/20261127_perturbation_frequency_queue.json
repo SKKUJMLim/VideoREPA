@@ -1,0 +1,56 @@
+{
+  "created_at_utc": "2026-11-27T08:43:31.883437+00:00",
+  "authorization": "User requested start only after current GPU3 dataset experiment completes.",
+  "study": "/home/jm.lim/VideoREPA/runs/5b-perturbation-frequency-after-dataset-20261127",
+  "queue_status": {
+    "state": "waiting_for_dataset_completion",
+    "created_at_utc": "2026-11-27T08:42:43.404015+00:00",
+    "child_pid": null,
+    "updated_at_utc": "2026-11-27T08:42:46.944868+00:00",
+    "dataset_completed_videos": 95,
+    "dataset_total_videos": 684,
+    "dataset_completed_pairs": 47,
+    "dataset_driver_live": true
+  },
+  "predecessor_status": {
+    "state": "running",
+    "physical_gpu": 3,
+    "total_videos": 684,
+    "total_pairs": 342,
+    "completed_videos": 96,
+    "completed_pairs": 48,
+    "reused_videos": 28,
+    "child_pid": 3545488,
+    "active_line": 49,
+    "active_variant": "cogvideox",
+    "phase": "generation",
+    "updated_at_utc": "2026-11-27T08:43:30.812600+00:00",
+    "active_log": "/home/jm.lim/VideoREPA/runs/5b-videophy-pair-gpu3-20261127/line_0049/cogvideox.log",
+    "last_exit_code": 0
+  },
+  "study_protocol_sha256": "3eecc37601b02b05863244c282828ce8f8ef5d010ecd47eb29d0e1452c177013",
+  "queue_protocol_sha256": "43d7edc57a1cf25d7125706c0cb3119eac0e221498263ef3ab8f0e4b254c5b16",
+  "tmux_session": "perturbation-frequency-after-dataset-20261127",
+  "scenes": [
+    32,
+    12,
+    26,
+    59,
+    111,
+    133,
+    171,
+    257
+  ],
+  "variants": [
+    "baseline",
+    "guide5",
+    "guide50"
+  ],
+  "total_conditions": 24,
+  "reused_baselines": 8,
+  "new_guided_videos": 16,
+  "tests": "Five CPU tests passed: native50-step/terminal parity,5-step/no-update parity,positive-energy acceptance,queue state admission,real batch lock exclusion; scorer math/RNG tests previously4passed.",
+  "runtime_validation": "Actual GPU smoke deferred until successful predecessor completion; no study GPU process launched now.",
+  "history": "Initial CPU test caught alpha0 direction degeneracy; normalized continuous v-residual direction added and all50 steps retested successfully.",
+  "old_research": "Not resumed; old queues remain stopped."
+}

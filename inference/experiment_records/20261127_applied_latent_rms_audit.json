@@ -1,0 +1,1468 @@
+{
+  "created_at_utc": "2026-11-26T23:19:26.154345+00:00",
+  "scope": "Completed four-scene pilot plus hammer0.5%; candidate RMS implementation audit only, not unequal-sample strength comparison.",
+  "source_measurement": "FP32 RMS(candidate.float()-current.float()) divided by current latent RMS after candidate is cast back to the pipeline latent dtype.",
+  "input_sha256": {
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/alpha_005/manifest.json": "b18df532e2ddf0555388950318f9b3ebe29c93c275a8dbd21d2c42850430334b",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/alpha_005.json": "f034727870ad69084c1e3b1fdc16bde02f8c55e105d91008cb632a90334d5e92",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/alpha_005/guidance_prompt_000_seed_42.jsonl": "1b2af4c2056fd3c6202bf48176f63e8514fcd0198a1e7d2ca055e666785e0f4a",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/alpha_010/manifest.json": "3f62c803e7d7c217781e1ee444da0d46c8ed15909a00031fd177e47dc60ff2ec",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/alpha_010.json": "8254f27024845fdf257a1e15cee07dd44835a1f81bd1afb911c6f56e7a52d05b",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/alpha_010/guidance_prompt_000_seed_42.jsonl": "2755f24dec3b1b383410c86ba193342591b57ad05a2334ca9087bc4d04c87c4c",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/alpha_020/manifest.json": "5ca07020574ccd9e5e50a1aec979506e0e1e5d72f5963c6c77b996f817a638e3",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/alpha_020.json": "57a06b9798ae93bae2095abc4d899fbcb57ffa0ccf557dc6aef7d3b322dbfdd4",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/alpha_020/guidance_prompt_000_seed_42.jsonl": "344b36031aa20a6ffeff9b09800f36e41a0d67b594ca540b57de8e05ce31b129",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0012/alpha_005/manifest.json": "6eeaf0aadf8f73692c76b94c60cac50c4d9adc7677fc1b213655919a097c9232",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0012/alpha_005/guidance_prompt_000_seed_42.jsonl": "3682b9f1160999d69d53b99f8195325789adfd7ba31cce15b8d064e3e73ed1eb",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0012/alpha_010/manifest.json": "10ee83d98b3b6242677dc831965537a3c670872bb4148f5b60d028ee6fecf10c",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0012/alpha_010/guidance_prompt_000_seed_42.jsonl": "c0320e04d8b581c5fa82e0db370408ea5e4a6c89791cbcf78666a4f57ce090dc",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0012/alpha_020/manifest.json": "4f3513a63535a89b00228a3718294d43459b638792808de97c03a5d200fbdb10",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0012/alpha_020/guidance_prompt_000_seed_42.jsonl": "f946a2eb6d1f23f1205dcc60a166ec91d33772520339e7f1feaaa6f8896afd9c",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0026/alpha_005/manifest.json": "7e32820cfc60c2cf2cca5bab4fcb8c588402e87c50850b7e6bbc0ce447f91887",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0026/alpha_005/guidance_prompt_000_seed_42.jsonl": "da7691807445c2e44f6efbeb721bce629f3e26dedddd611c9b83042b4d2a014d",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0026/alpha_010/manifest.json": "5c2000c7664d43c52d1a6a85c051a1fa63b02d036bf3a48cac1b3bbdfdb8c05f",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0026/alpha_010/guidance_prompt_000_seed_42.jsonl": "a8156ee661eed8d6331e75436fc0f3baa29ed6fa2d7ef6b0c8f2584c565f75b0",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0026/alpha_020/manifest.json": "27d4ef0554e75642ed6869273498130a708f579d8a8349fe284e8c71ab276eb9",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0026/alpha_020/guidance_prompt_000_seed_42.jsonl": "9ac2436dc329c9141a5e3113575381f3ad8e3cecc818b9be41aea51dd156d9f4",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0059/alpha_005/manifest.json": "660ac6fcdc24ece6616abf2256fef81827f765103f9f2f7f2c56e073bfda5b49",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0059/alpha_005/guidance_prompt_000_seed_42.jsonl": "f2adcd1738a77a183bfcd90ac77973bef2b7d767b52acd939a4194feb77a4153",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0059/alpha_010/manifest.json": "0226044a9c107e71ce9a0ee24005f7a15fcc3aebea3308116b62127d19528592",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0059/alpha_010/guidance_prompt_000_seed_42.jsonl": "c20016b87887388475cc6d7a96ac7ce637cb1adea67af981c6bd626e944f0360",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0059/alpha_020/manifest.json": "3bbda4b35a52c5f4846b7afb9af8d6437c0c9e5aefe13b67b34e6a94ca7ef5e1",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0059/alpha_020/guidance_prompt_000_seed_42.jsonl": "f714ba622d5275063367cd83b5a8a4b3f9d5ff761a27224ce52d6ff1a60a3bf4",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0111/alpha_005/manifest.json": "389ba33f5ec7aeb472ae3567d7cd50b171d899f670224e853af60b3e32ac86d9",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0111/alpha_005/guidance_prompt_000_seed_42.jsonl": "395fe2db1c529d748778fd69e166b3bce05bd3ac028489b57194f5d861c1ddc8",
+    "/home/jm.lim/VideoREPA/inference/clean_jepa_guidance.py": "84ef7e984493b518883f362b5661bfecaaf9cb590d4c2e5b31f1e2d0a588be42"
+  },
+  "summary": {
+    "alpha_005": {
+      "candidate_count": 50,
+      "selected_count": 18,
+      "actual_rms_range": [
+        0.004907718859612942,
+        0.005501963198184967
+      ],
+      "actual_rms_mean": 0.005114217372611165,
+      "ratio_range": [
+        0.9815437719225883,
+        1.1003926396369934
+      ]
+    },
+    "alpha_010": {
+      "candidate_count": 40,
+      "selected_count": 15,
+      "actual_rms_range": [
+        0.00991507712751627,
+        0.010308810509741306
+      ],
+      "actual_rms_mean": 0.01010814136825502,
+      "ratio_range": [
+        0.991507712751627,
+        1.0308810509741306
+      ]
+    },
+    "alpha_020": {
+      "candidate_count": 40,
+      "selected_count": 11,
+      "actual_rms_range": [
+        0.019763801246881485,
+        0.020290642976760864
+      ],
+      "actual_rms_mean": 0.020058645587414502,
+      "ratio_range": [
+        0.9881900623440742,
+        1.0145321488380432
+      ]
+    }
+  },
+  "trajectories": [
+    {
+      "line": 32,
+      "variant": "alpha_005",
+      "accepted": 4,
+      "next_prediction_checks": 5
+    },
+    {
+      "line": 32,
+      "variant": "alpha_010",
+      "accepted": 3,
+      "next_prediction_checks": 5
+    },
+    {
+      "line": 32,
+      "variant": "alpha_020",
+      "accepted": 4,
+      "next_prediction_checks": 5
+    },
+    {
+      "line": 12,
+      "variant": "alpha_005",
+      "accepted": 2,
+      "next_prediction_checks": 5
+    },
+    {
+      "line": 12,
+      "variant": "alpha_010",
+      "accepted": 4,
+      "next_prediction_checks": 5
+    },
+    {
+      "line": 12,
+      "variant": "alpha_020",
+      "accepted": 4,
+      "next_prediction_checks": 5
+    },
+    {
+      "line": 26,
+      "variant": "alpha_005",
+      "accepted": 3,
+      "next_prediction_checks": 5
+    },
+    {
+      "line": 26,
+      "variant": "alpha_010",
+      "accepted": 4,
+      "next_prediction_checks": 5
+    },
+    {
+      "line": 26,
+      "variant": "alpha_020",
+      "accepted": 1,
+      "next_prediction_checks": 5
+    },
+    {
+      "line": 59,
+      "variant": "alpha_005",
+      "accepted": 5,
+      "next_prediction_checks": 5
+    },
+    {
+      "line": 59,
+      "variant": "alpha_010",
+      "accepted": 4,
+      "next_prediction_checks": 5
+    },
+    {
+      "line": 59,
+      "variant": "alpha_020",
+      "accepted": 2,
+      "next_prediction_checks": 5
+    },
+    {
+      "line": 111,
+      "variant": "alpha_005",
+      "accepted": 4,
+      "next_prediction_checks": 5
+    }
+  ],
+  "per_candidate": [
+    {
+      "line": 32,
+      "variant": "alpha_005",
+      "step": 25,
+      "sign": 1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.005122870206832886,
+      "ratio_actual_to_nominal": 1.0245740413665771,
+      "selected": false
+    },
+    {
+      "line": 32,
+      "variant": "alpha_005",
+      "step": 25,
+      "sign": -1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.00512346439063549,
+      "ratio_actual_to_nominal": 1.024692878127098,
+      "selected": false
+    },
+    {
+      "line": 32,
+      "variant": "alpha_005",
+      "step": 30,
+      "sign": 1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.005096982233226299,
+      "ratio_actual_to_nominal": 1.0193964466452599,
+      "selected": true
+    },
+    {
+      "line": 32,
+      "variant": "alpha_005",
+      "step": 30,
+      "sign": -1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.00509719317778945,
+      "ratio_actual_to_nominal": 1.01943863555789,
+      "selected": false
+    },
+    {
+      "line": 32,
+      "variant": "alpha_005",
+      "step": 35,
+      "sign": 1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.005100521259009838,
+      "ratio_actual_to_nominal": 1.0201042518019676,
+      "selected": true
+    },
+    {
+      "line": 32,
+      "variant": "alpha_005",
+      "step": 35,
+      "sign": -1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.005100294481962919,
+      "ratio_actual_to_nominal": 1.0200588963925838,
+      "selected": false
+    },
+    {
+      "line": 32,
+      "variant": "alpha_005",
+      "step": 40,
+      "sign": 1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.005221404600888491,
+      "ratio_actual_to_nominal": 1.0442809201776981,
+      "selected": true
+    },
+    {
+      "line": 32,
+      "variant": "alpha_005",
+      "step": 40,
+      "sign": -1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.00522180600091815,
+      "ratio_actual_to_nominal": 1.04436120018363,
+      "selected": false
+    },
+    {
+      "line": 32,
+      "variant": "alpha_005",
+      "step": 45,
+      "sign": 1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.005209190770983696,
+      "ratio_actual_to_nominal": 1.0418381541967392,
+      "selected": true
+    },
+    {
+      "line": 32,
+      "variant": "alpha_005",
+      "step": 45,
+      "sign": -1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.005209768190979958,
+      "ratio_actual_to_nominal": 1.0419536381959915,
+      "selected": false
+    },
+    {
+      "line": 32,
+      "variant": "alpha_010",
+      "step": 25,
+      "sign": 1,
+      "nominal_strength": 0.01,
+      "actual_relative_rms": 0.0101588424295187,
+      "ratio_actual_to_nominal": 1.01588424295187,
+      "selected": false
+    },
+    {
+      "line": 32,
+      "variant": "alpha_010",
+      "step": 25,
+      "sign": -1,
+      "nominal_strength": 0.01,
+      "actual_relative_rms": 0.0101595688611269,
+      "ratio_actual_to_nominal": 1.01595688611269,
+      "selected": false
+    },
+    {
+      "line": 32,
+      "variant": "alpha_010",
+      "step": 30,
+      "sign": 1,
+      "nominal_strength": 0.01,
+      "actual_relative_rms": 0.010067446157336235,
+      "ratio_actual_to_nominal": 1.0067446157336235,
+      "selected": true
+    },
+    {
+      "line": 32,
+      "variant": "alpha_010",
+      "step": 30,
+      "sign": -1,
+      "nominal_strength": 0.01,
+      "actual_relative_rms": 0.01006722915917635,
+      "ratio_actual_to_nominal": 1.006722915917635,
+      "selected": false
+    },
+    {
+      "line": 32,
+      "variant": "alpha_010",
+      "step": 35,
+      "sign": 1,
+      "nominal_strength": 0.01,
+      "actual_relative_rms": 0.00991507712751627,
+      "ratio_actual_to_nominal": 0.991507712751627,
+      "selected": true
+    },
+    {
+      "line": 32,
+      "variant": "alpha_010",
+      "step": 35,
+      "sign": -1,
+      "nominal_strength": 0.01,
+      "actual_relative_rms": 0.009915447793900967,
+      "ratio_actual_to_nominal": 0.9915447793900967,
+      "selected": false
+    },
+    {
+      "line": 32,
+      "variant": "alpha_010",
+      "step": 40,
+      "sign": 1,
+      "nominal_strength": 0.01,
+      "actual_relative_rms": 0.010067651979625225,
+      "ratio_actual_to_nominal": 1.0067651979625225,
+      "selected": false
+    },
+    {
+      "line": 32,
+      "variant": "alpha_010",
+      "step": 40,
+      "sign": -1,
+      "nominal_strength": 0.01,
+      "actual_relative_rms": 0.010066782124340534,
+      "ratio_actual_to_nominal": 1.0066782124340534,
+      "selected": false
+    },
+    {
+      "line": 32,
+      "variant": "alpha_010",
+      "step": 45,
+      "sign": 1,
+      "nominal_strength": 0.01,
+      "actual_relative_rms": 0.010169773362576962,
+      "ratio_actual_to_nominal": 1.0169773362576962,
+      "selected": false
+    },
+    {
+      "line": 32,
+      "variant": "alpha_010",
+      "step": 45,
+      "sign": -1,
+      "nominal_strength": 0.01,
+      "actual_relative_rms": 0.010169189423322678,
+      "ratio_actual_to_nominal": 1.0169189423322678,
+      "selected": true
+    },
+    {
+      "line": 32,
+      "variant": "alpha_020",
+      "step": 25,
+      "sign": 1,
+      "nominal_strength": 0.02,
+      "actual_relative_rms": 0.020138628780841827,
+      "ratio_actual_to_nominal": 1.0069314390420914,
+      "selected": false
+    },
+    {
+      "line": 32,
+      "variant": "alpha_020",
+      "step": 25,
+      "sign": -1,
+      "nominal_strength": 0.02,
+      "actual_relative_rms": 0.020138708874583244,
+      "ratio_actual_to_nominal": 1.0069354437291622,
+      "selected": false
+    },
+    {
+      "line": 32,
+      "variant": "alpha_020",
+      "step": 30,
+      "sign": 1,
+      "nominal_strength": 0.02,
+      "actual_relative_rms": 0.020050598308444023,
+      "ratio_actual_to_nominal": 1.0025299154222012,
+      "selected": true
+    },
+    {
+      "line": 32,
+      "variant": "alpha_020",
+      "step": 30,
+      "sign": -1,
+      "nominal_strength": 0.02,
+      "actual_relative_rms": 0.02004988119006157,
+      "ratio_actual_to_nominal": 1.0024940595030785,
+      "selected": false
+    },
+    {
+      "line": 32,
+      "variant": "alpha_020",
+      "step": 35,
+      "sign": 1,
+      "nominal_strength": 0.02,
+      "actual_relative_rms": 0.020145880058407784,
+      "ratio_actual_to_nominal": 1.0072940029203892,
+      "selected": true
+    },
+    {
+      "line": 32,
+      "variant": "alpha_020",
+      "step": 35,
+      "sign": -1,
+      "nominal_strength": 0.02,
+      "actual_relative_rms": 0.020145010203123093,
+      "ratio_actual_to_nominal": 1.0072505101561546,
+      "selected": false
+    },
+    {
+      "line": 32,
+      "variant": "alpha_020",
+      "step": 40,
+      "sign": 1,
+      "nominal_strength": 0.02,
+      "actual_relative_rms": 0.019763801246881485,
+      "ratio_actual_to_nominal": 0.9881900623440742,
+      "selected": true
+    },
+    {
+      "line": 32,
+      "variant": "alpha_020",
+      "step": 40,
+      "sign": -1,
+      "nominal_strength": 0.02,
+      "actual_relative_rms": 0.01976444385945797,
+      "ratio_actual_to_nominal": 0.9882221929728985,
+      "selected": false
+    },
+    {
+      "line": 32,
+      "variant": "alpha_020",
+      "step": 45,
+      "sign": 1,
+      "nominal_strength": 0.02,
+      "actual_relative_rms": 0.0200518649071455,
+      "ratio_actual_to_nominal": 1.002593245357275,
+      "selected": true
+    },
+    {
+      "line": 32,
+      "variant": "alpha_020",
+      "step": 45,
+      "sign": -1,
+      "nominal_strength": 0.02,
+      "actual_relative_rms": 0.020051825791597366,
+      "ratio_actual_to_nominal": 1.0025912895798683,
+      "selected": false
+    },
+    {
+      "line": 12,
+      "variant": "alpha_005",
+      "step": 25,
+      "sign": 1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.005067083984613419,
+      "ratio_actual_to_nominal": 1.0134167969226837,
+      "selected": true
+    },
+    {
+      "line": 12,
+      "variant": "alpha_005",
+      "step": 25,
+      "sign": -1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.005066448822617531,
+      "ratio_actual_to_nominal": 1.0132897645235062,
+      "selected": false
+    },
+    {
+      "line": 12,
+      "variant": "alpha_005",
+      "step": 30,
+      "sign": 1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.004973036702722311,
+      "ratio_actual_to_nominal": 0.9946073405444622,
+      "selected": false
+    },
+    {
+      "line": 12,
+      "variant": "alpha_005",
+      "step": 30,
+      "sign": -1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.004973060917109251,
+      "ratio_actual_to_nominal": 0.9946121834218502,
+      "selected": false
+    },
+    {
+      "line": 12,
+      "variant": "alpha_005",
+      "step": 35,
+      "sign": 1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.004908234812319279,
+      "ratio_actual_to_nominal": 0.9816469624638557,
+      "selected": false
+    },
+    {
+      "line": 12,
+      "variant": "alpha_005",
+      "step": 35,
+      "sign": -1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.004907718859612942,
+      "ratio_actual_to_nominal": 0.9815437719225883,
+      "selected": false
+    },
+    {
+      "line": 12,
+      "variant": "alpha_005",
+      "step": 40,
+      "sign": 1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.004965581465512514,
+      "ratio_actual_to_nominal": 0.9931162931025028,
+      "selected": false
+    },
+    {
+      "line": 12,
+      "variant": "alpha_005",
+      "step": 40,
+      "sign": -1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.004964428022503853,
+      "ratio_actual_to_nominal": 0.9928856045007706,
+      "selected": false
+    },
+    {
+      "line": 12,
+      "variant": "alpha_005",
+      "step": 45,
+      "sign": 1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.005086321383714676,
+      "ratio_actual_to_nominal": 1.0172642767429352,
+      "selected": true
+    },
+    {
+      "line": 12,
+      "variant": "alpha_005",
+      "step": 45,
+      "sign": -1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.0050858971662819386,
+      "ratio_actual_to_nominal": 1.0171794332563877,
+      "selected": false
+    },
+    {
+      "line": 12,
+      "variant": "alpha_010",
+      "step": 25,
+      "sign": 1,
+      "nominal_strength": 0.01,
+      "actual_relative_rms": 0.010193776339292526,
+      "ratio_actual_to_nominal": 1.0193776339292526,
+      "selected": true
+    },
+    {
+      "line": 12,
+      "variant": "alpha_010",
+      "step": 25,
+      "sign": -1,
+      "nominal_strength": 0.01,
+      "actual_relative_rms": 0.010194750502705574,
+      "ratio_actual_to_nominal": 1.0194750502705574,
+      "selected": false
+    },
+    {
+      "line": 12,
+      "variant": "alpha_010",
+      "step": 30,
+      "sign": 1,
+      "nominal_strength": 0.01,
+      "actual_relative_rms": 0.009970393031835556,
+      "ratio_actual_to_nominal": 0.9970393031835556,
+      "selected": false
+    },
+    {
+      "line": 12,
+      "variant": "alpha_010",
+      "step": 30,
+      "sign": -1,
+      "nominal_strength": 0.01,
+      "actual_relative_rms": 0.009970138780772686,
+      "ratio_actual_to_nominal": 0.9970138780772686,
+      "selected": false
+    },
+    {
+      "line": 12,
+      "variant": "alpha_010",
+      "step": 35,
+      "sign": 1,
+      "nominal_strength": 0.01,
+      "actual_relative_rms": 0.010087926872074604,
+      "ratio_actual_to_nominal": 1.0087926872074604,
+      "selected": true
+    },
+    {
+      "line": 12,
+      "variant": "alpha_010",
+      "step": 35,
+      "sign": -1,
+      "nominal_strength": 0.01,
+      "actual_relative_rms": 0.010087586008012295,
+      "ratio_actual_to_nominal": 1.0087586008012295,
+      "selected": false
+    },
+    {
+      "line": 12,
+      "variant": "alpha_010",
+      "step": 40,
+      "sign": 1,
+      "nominal_strength": 0.01,
+      "actual_relative_rms": 0.010098986327648163,
+      "ratio_actual_to_nominal": 1.0098986327648163,
+      "selected": true
+    },
+    {
+      "line": 12,
+      "variant": "alpha_010",
+      "step": 40,
+      "sign": -1,
+      "nominal_strength": 0.01,
+      "actual_relative_rms": 0.010100097395479679,
+      "ratio_actual_to_nominal": 1.010009739547968,
+      "selected": false
+    },
+    {
+      "line": 12,
+      "variant": "alpha_010",
+      "step": 45,
+      "sign": 1,
+      "nominal_strength": 0.01,
+      "actual_relative_rms": 0.010173816233873367,
+      "ratio_actual_to_nominal": 1.0173816233873367,
+      "selected": false
+    },
+    {
+      "line": 12,
+      "variant": "alpha_010",
+      "step": 45,
+      "sign": -1,
+      "nominal_strength": 0.01,
+      "actual_relative_rms": 0.010175863280892372,
+      "ratio_actual_to_nominal": 1.0175863280892372,
+      "selected": true
+    },
+    {
+      "line": 12,
+      "variant": "alpha_020",
+      "step": 25,
+      "sign": 1,
+      "nominal_strength": 0.02,
+      "actual_relative_rms": 0.020290642976760864,
+      "ratio_actual_to_nominal": 1.0145321488380432,
+      "selected": false
+    },
+    {
+      "line": 12,
+      "variant": "alpha_020",
+      "step": 25,
+      "sign": -1,
+      "nominal_strength": 0.02,
+      "actual_relative_rms": 0.020289316773414612,
+      "ratio_actual_to_nominal": 1.0144658386707306,
+      "selected": true
+    },
+    {
+      "line": 12,
+      "variant": "alpha_020",
+      "step": 30,
+      "sign": 1,
+      "nominal_strength": 0.02,
+      "actual_relative_rms": 0.02016102336347103,
+      "ratio_actual_to_nominal": 1.0080511681735516,
+      "selected": false
+    },
+    {
+      "line": 12,
+      "variant": "alpha_020",
+      "step": 30,
+      "sign": -1,
+      "nominal_strength": 0.02,
+      "actual_relative_rms": 0.020159991458058357,
+      "ratio_actual_to_nominal": 1.0079995729029179,
+      "selected": true
+    },
+    {
+      "line": 12,
+      "variant": "alpha_020",
+      "step": 35,
+      "sign": 1,
+      "nominal_strength": 0.02,
+      "actual_relative_rms": 0.020188402384519577,
+      "ratio_actual_to_nominal": 1.0094201192259789,
+      "selected": false
+    },
+    {
+      "line": 12,
+      "variant": "alpha_020",
+      "step": 35,
+      "sign": -1,
+      "nominal_strength": 0.02,
+      "actual_relative_rms": 0.02018922008574009,
+      "ratio_actual_to_nominal": 1.0094610042870045,
+      "selected": true
+    },
+    {
+      "line": 12,
+      "variant": "alpha_020",
+      "step": 40,
+      "sign": 1,
+      "nominal_strength": 0.02,
+      "actual_relative_rms": 0.020186152309179306,
+      "ratio_actual_to_nominal": 1.0093076154589653,
+      "selected": false
+    },
+    {
+      "line": 12,
+      "variant": "alpha_020",
+      "step": 40,
+      "sign": -1,
+      "nominal_strength": 0.02,
+      "actual_relative_rms": 0.020184313878417015,
+      "ratio_actual_to_nominal": 1.0092156939208508,
+      "selected": true
+    },
+    {
+      "line": 12,
+      "variant": "alpha_020",
+      "step": 45,
+      "sign": 1,
+      "nominal_strength": 0.02,
+      "actual_relative_rms": 0.020097725093364716,
+      "ratio_actual_to_nominal": 1.0048862546682358,
+      "selected": false
+    },
+    {
+      "line": 12,
+      "variant": "alpha_020",
+      "step": 45,
+      "sign": -1,
+      "nominal_strength": 0.02,
+      "actual_relative_rms": 0.020097285509109497,
+      "ratio_actual_to_nominal": 1.0048642754554749,
+      "selected": false
+    },
+    {
+      "line": 26,
+      "variant": "alpha_005",
+      "step": 25,
+      "sign": 1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.005069367121905088,
+      "ratio_actual_to_nominal": 1.0138734243810177,
+      "selected": true
+    },
+    {
+      "line": 26,
+      "variant": "alpha_005",
+      "step": 25,
+      "sign": -1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.005069071892648935,
+      "ratio_actual_to_nominal": 1.013814378529787,
+      "selected": false
+    },
+    {
+      "line": 26,
+      "variant": "alpha_005",
+      "step": 30,
+      "sign": 1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.0050195190124213696,
+      "ratio_actual_to_nominal": 1.003903802484274,
+      "selected": false
+    },
+    {
+      "line": 26,
+      "variant": "alpha_005",
+      "step": 30,
+      "sign": -1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.005019230302423239,
+      "ratio_actual_to_nominal": 1.0038460604846478,
+      "selected": false
+    },
+    {
+      "line": 26,
+      "variant": "alpha_005",
+      "step": 35,
+      "sign": 1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.005110934376716614,
+      "ratio_actual_to_nominal": 1.0221868753433228,
+      "selected": false
+    },
+    {
+      "line": 26,
+      "variant": "alpha_005",
+      "step": 35,
+      "sign": -1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.005110758822411299,
+      "ratio_actual_to_nominal": 1.0221517644822598,
+      "selected": true
+    },
+    {
+      "line": 26,
+      "variant": "alpha_005",
+      "step": 40,
+      "sign": 1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.005179163068532944,
+      "ratio_actual_to_nominal": 1.0358326137065887,
+      "selected": false
+    },
+    {
+      "line": 26,
+      "variant": "alpha_005",
+      "step": 40,
+      "sign": -1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.0051785982213914394,
+      "ratio_actual_to_nominal": 1.0357196442782879,
+      "selected": true
+    },
+    {
+      "line": 26,
+      "variant": "alpha_005",
+      "step": 45,
+      "sign": 1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.005500917788594961,
+      "ratio_actual_to_nominal": 1.1001835577189922,
+      "selected": false
+    },
+    {
+      "line": 26,
+      "variant": "alpha_005",
+      "step": 45,
+      "sign": -1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.005501963198184967,
+      "ratio_actual_to_nominal": 1.1003926396369934,
+      "selected": false
+    },
+    {
+      "line": 26,
+      "variant": "alpha_010",
+      "step": 25,
+      "sign": 1,
+      "nominal_strength": 0.01,
+      "actual_relative_rms": 0.010001305490732193,
+      "ratio_actual_to_nominal": 1.0001305490732193,
+      "selected": false
+    },
+    {
+      "line": 26,
+      "variant": "alpha_010",
+      "step": 25,
+      "sign": -1,
+      "nominal_strength": 0.01,
+      "actual_relative_rms": 0.010001937858760357,
+      "ratio_actual_to_nominal": 1.0001937858760357,
+      "selected": false
+    },
+    {
+      "line": 26,
+      "variant": "alpha_010",
+      "step": 30,
+      "sign": 1,
+      "nominal_strength": 0.01,
+      "actual_relative_rms": 0.009947952814400196,
+      "ratio_actual_to_nominal": 0.9947952814400196,
+      "selected": true
+    },
+    {
+      "line": 26,
+      "variant": "alpha_010",
+      "step": 30,
+      "sign": -1,
+      "nominal_strength": 0.01,
+      "actual_relative_rms": 0.009947877377271652,
+      "ratio_actual_to_nominal": 0.9947877377271652,
+      "selected": false
+    },
+    {
+      "line": 26,
+      "variant": "alpha_010",
+      "step": 35,
+      "sign": 1,
+      "nominal_strength": 0.01,
+      "actual_relative_rms": 0.01003885269165039,
+      "ratio_actual_to_nominal": 1.003885269165039,
+      "selected": false
+    },
+    {
+      "line": 26,
+      "variant": "alpha_010",
+      "step": 35,
+      "sign": -1,
+      "nominal_strength": 0.01,
+      "actual_relative_rms": 0.010039224289357662,
+      "ratio_actual_to_nominal": 1.0039224289357662,
+      "selected": true
+    },
+    {
+      "line": 26,
+      "variant": "alpha_010",
+      "step": 40,
+      "sign": 1,
+      "nominal_strength": 0.01,
+      "actual_relative_rms": 0.010306200012564659,
+      "ratio_actual_to_nominal": 1.030620001256466,
+      "selected": true
+    },
+    {
+      "line": 26,
+      "variant": "alpha_010",
+      "step": 40,
+      "sign": -1,
+      "nominal_strength": 0.01,
+      "actual_relative_rms": 0.010305949486792088,
+      "ratio_actual_to_nominal": 1.0305949486792088,
+      "selected": false
+    },
+    {
+      "line": 26,
+      "variant": "alpha_010",
+      "step": 45,
+      "sign": 1,
+      "nominal_strength": 0.01,
+      "actual_relative_rms": 0.01030871830880642,
+      "ratio_actual_to_nominal": 1.030871830880642,
+      "selected": true
+    },
+    {
+      "line": 26,
+      "variant": "alpha_010",
+      "step": 45,
+      "sign": -1,
+      "nominal_strength": 0.01,
+      "actual_relative_rms": 0.010308810509741306,
+      "ratio_actual_to_nominal": 1.0308810509741306,
+      "selected": false
+    },
+    {
+      "line": 26,
+      "variant": "alpha_020",
+      "step": 25,
+      "sign": 1,
+      "nominal_strength": 0.02,
+      "actual_relative_rms": 0.019972840324044228,
+      "ratio_actual_to_nominal": 0.9986420162022114,
+      "selected": false
+    },
+    {
+      "line": 26,
+      "variant": "alpha_020",
+      "step": 25,
+      "sign": -1,
+      "nominal_strength": 0.02,
+      "actual_relative_rms": 0.019973743706941605,
+      "ratio_actual_to_nominal": 0.9986871853470802,
+      "selected": false
+    },
+    {
+      "line": 26,
+      "variant": "alpha_020",
+      "step": 30,
+      "sign": 1,
+      "nominal_strength": 0.02,
+      "actual_relative_rms": 0.019905317574739456,
+      "ratio_actual_to_nominal": 0.9952658787369728,
+      "selected": false
+    },
+    {
+      "line": 26,
+      "variant": "alpha_020",
+      "step": 30,
+      "sign": -1,
+      "nominal_strength": 0.02,
+      "actual_relative_rms": 0.019905515015125275,
+      "ratio_actual_to_nominal": 0.9952757507562637,
+      "selected": false
+    },
+    {
+      "line": 26,
+      "variant": "alpha_020",
+      "step": 35,
+      "sign": 1,
+      "nominal_strength": 0.02,
+      "actual_relative_rms": 0.020069897174835205,
+      "ratio_actual_to_nominal": 1.0034948587417603,
+      "selected": false
+    },
+    {
+      "line": 26,
+      "variant": "alpha_020",
+      "step": 35,
+      "sign": -1,
+      "nominal_strength": 0.02,
+      "actual_relative_rms": 0.020070750266313553,
+      "ratio_actual_to_nominal": 1.0035375133156776,
+      "selected": false
+    },
+    {
+      "line": 26,
+      "variant": "alpha_020",
+      "step": 40,
+      "sign": 1,
+      "nominal_strength": 0.02,
+      "actual_relative_rms": 0.019860392436385155,
+      "ratio_actual_to_nominal": 0.9930196218192577,
+      "selected": false
+    },
+    {
+      "line": 26,
+      "variant": "alpha_020",
+      "step": 40,
+      "sign": -1,
+      "nominal_strength": 0.02,
+      "actual_relative_rms": 0.019860032945871353,
+      "ratio_actual_to_nominal": 0.9930016472935677,
+      "selected": false
+    },
+    {
+      "line": 26,
+      "variant": "alpha_020",
+      "step": 45,
+      "sign": 1,
+      "nominal_strength": 0.02,
+      "actual_relative_rms": 0.020124057307839394,
+      "ratio_actual_to_nominal": 1.0062028653919697,
+      "selected": true
+    },
+    {
+      "line": 26,
+      "variant": "alpha_020",
+      "step": 45,
+      "sign": -1,
+      "nominal_strength": 0.02,
+      "actual_relative_rms": 0.020124437287449837,
+      "ratio_actual_to_nominal": 1.0062218643724918,
+      "selected": false
+    },
+    {
+      "line": 59,
+      "variant": "alpha_005",
+      "step": 25,
+      "sign": 1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.004978153854608536,
+      "ratio_actual_to_nominal": 0.9956307709217072,
+      "selected": false
+    },
+    {
+      "line": 59,
+      "variant": "alpha_005",
+      "step": 25,
+      "sign": -1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.004978220909833908,
+      "ratio_actual_to_nominal": 0.9956441819667816,
+      "selected": true
+    },
+    {
+      "line": 59,
+      "variant": "alpha_005",
+      "step": 30,
+      "sign": 1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.005096242763102055,
+      "ratio_actual_to_nominal": 1.019248552620411,
+      "selected": true
+    },
+    {
+      "line": 59,
+      "variant": "alpha_005",
+      "step": 30,
+      "sign": -1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.005095949396491051,
+      "ratio_actual_to_nominal": 1.0191898792982101,
+      "selected": false
+    },
+    {
+      "line": 59,
+      "variant": "alpha_005",
+      "step": 35,
+      "sign": 1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.005163614638149738,
+      "ratio_actual_to_nominal": 1.0327229276299477,
+      "selected": false
+    },
+    {
+      "line": 59,
+      "variant": "alpha_005",
+      "step": 35,
+      "sign": -1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.005163160152733326,
+      "ratio_actual_to_nominal": 1.0326320305466652,
+      "selected": true
+    },
+    {
+      "line": 59,
+      "variant": "alpha_005",
+      "step": 40,
+      "sign": 1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.005161757115274668,
+      "ratio_actual_to_nominal": 1.0323514230549335,
+      "selected": true
+    },
+    {
+      "line": 59,
+      "variant": "alpha_005",
+      "step": 40,
+      "sign": -1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.005162123125046492,
+      "ratio_actual_to_nominal": 1.0324246250092983,
+      "selected": false
+    },
+    {
+      "line": 59,
+      "variant": "alpha_005",
+      "step": 45,
+      "sign": 1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.005196546204388142,
+      "ratio_actual_to_nominal": 1.0393092408776283,
+      "selected": true
+    },
+    {
+      "line": 59,
+      "variant": "alpha_005",
+      "step": 45,
+      "sign": -1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.005196349695324898,
+      "ratio_actual_to_nominal": 1.0392699390649796,
+      "selected": false
+    },
+    {
+      "line": 59,
+      "variant": "alpha_010",
+      "step": 25,
+      "sign": 1,
+      "nominal_strength": 0.01,
+      "actual_relative_rms": 0.009997263550758362,
+      "ratio_actual_to_nominal": 0.9997263550758362,
+      "selected": false
+    },
+    {
+      "line": 59,
+      "variant": "alpha_010",
+      "step": 25,
+      "sign": -1,
+      "nominal_strength": 0.01,
+      "actual_relative_rms": 0.009996562264859676,
+      "ratio_actual_to_nominal": 0.9996562264859676,
+      "selected": false
+    },
+    {
+      "line": 59,
+      "variant": "alpha_010",
+      "step": 30,
+      "sign": 1,
+      "nominal_strength": 0.01,
+      "actual_relative_rms": 0.010116626508533955,
+      "ratio_actual_to_nominal": 1.0116626508533955,
+      "selected": false
+    },
+    {
+      "line": 59,
+      "variant": "alpha_010",
+      "step": 30,
+      "sign": -1,
+      "nominal_strength": 0.01,
+      "actual_relative_rms": 0.010116943158209324,
+      "ratio_actual_to_nominal": 1.0116943158209324,
+      "selected": true
+    },
+    {
+      "line": 59,
+      "variant": "alpha_010",
+      "step": 35,
+      "sign": 1,
+      "nominal_strength": 0.01,
+      "actual_relative_rms": 0.010170577093958855,
+      "ratio_actual_to_nominal": 1.0170577093958855,
+      "selected": true
+    },
+    {
+      "line": 59,
+      "variant": "alpha_010",
+      "step": 35,
+      "sign": -1,
+      "nominal_strength": 0.01,
+      "actual_relative_rms": 0.010172474198043346,
+      "ratio_actual_to_nominal": 1.0172474198043346,
+      "selected": false
+    },
+    {
+      "line": 59,
+      "variant": "alpha_010",
+      "step": 40,
+      "sign": 1,
+      "nominal_strength": 0.01,
+      "actual_relative_rms": 0.010164255276322365,
+      "ratio_actual_to_nominal": 1.0164255276322365,
+      "selected": true
+    },
+    {
+      "line": 59,
+      "variant": "alpha_010",
+      "step": 40,
+      "sign": -1,
+      "nominal_strength": 0.01,
+      "actual_relative_rms": 0.010163238272070885,
+      "ratio_actual_to_nominal": 1.0163238272070885,
+      "selected": false
+    },
+    {
+      "line": 59,
+      "variant": "alpha_010",
+      "step": 45,
+      "sign": 1,
+      "nominal_strength": 0.01,
+      "actual_relative_rms": 0.010204839520156384,
+      "ratio_actual_to_nominal": 1.0204839520156384,
+      "selected": true
+    },
+    {
+      "line": 59,
+      "variant": "alpha_010",
+      "step": 45,
+      "sign": -1,
+      "nominal_strength": 0.01,
+      "actual_relative_rms": 0.010205702856183052,
+      "ratio_actual_to_nominal": 1.0205702856183052,
+      "selected": false
+    },
+    {
+      "line": 59,
+      "variant": "alpha_020",
+      "step": 25,
+      "sign": 1,
+      "nominal_strength": 0.02,
+      "actual_relative_rms": 0.020064542070031166,
+      "ratio_actual_to_nominal": 1.0032271035015583,
+      "selected": false
+    },
+    {
+      "line": 59,
+      "variant": "alpha_020",
+      "step": 25,
+      "sign": -1,
+      "nominal_strength": 0.02,
+      "actual_relative_rms": 0.020064501091837883,
+      "ratio_actual_to_nominal": 1.0032250545918941,
+      "selected": false
+    },
+    {
+      "line": 59,
+      "variant": "alpha_020",
+      "step": 30,
+      "sign": 1,
+      "nominal_strength": 0.02,
+      "actual_relative_rms": 0.02003471739590168,
+      "ratio_actual_to_nominal": 1.001735869795084,
+      "selected": false
+    },
+    {
+      "line": 59,
+      "variant": "alpha_020",
+      "step": 30,
+      "sign": -1,
+      "nominal_strength": 0.02,
+      "actual_relative_rms": 0.020034000277519226,
+      "ratio_actual_to_nominal": 1.0017000138759613,
+      "selected": false
+    },
+    {
+      "line": 59,
+      "variant": "alpha_020",
+      "step": 35,
+      "sign": 1,
+      "nominal_strength": 0.02,
+      "actual_relative_rms": 0.02002381719648838,
+      "ratio_actual_to_nominal": 1.001190859824419,
+      "selected": true
+    },
+    {
+      "line": 59,
+      "variant": "alpha_020",
+      "step": 35,
+      "sign": -1,
+      "nominal_strength": 0.02,
+      "actual_relative_rms": 0.02002132683992386,
+      "ratio_actual_to_nominal": 1.001066341996193,
+      "selected": false
+    },
+    {
+      "line": 59,
+      "variant": "alpha_020",
+      "step": 40,
+      "sign": 1,
+      "nominal_strength": 0.02,
+      "actual_relative_rms": 0.020014576613903046,
+      "ratio_actual_to_nominal": 1.0007288306951523,
+      "selected": false
+    },
+    {
+      "line": 59,
+      "variant": "alpha_020",
+      "step": 40,
+      "sign": -1,
+      "nominal_strength": 0.02,
+      "actual_relative_rms": 0.02001730166375637,
+      "ratio_actual_to_nominal": 1.0008650831878185,
+      "selected": false
+    },
+    {
+      "line": 59,
+      "variant": "alpha_020",
+      "step": 45,
+      "sign": 1,
+      "nominal_strength": 0.02,
+      "actual_relative_rms": 0.020029738545417786,
+      "ratio_actual_to_nominal": 1.0014869272708893,
+      "selected": true
+    },
+    {
+      "line": 59,
+      "variant": "alpha_020",
+      "step": 45,
+      "sign": -1,
+      "nominal_strength": 0.02,
+      "actual_relative_rms": 0.020029600709676743,
+      "ratio_actual_to_nominal": 1.0014800354838371,
+      "selected": false
+    },
+    {
+      "line": 111,
+      "variant": "alpha_005",
+      "step": 25,
+      "sign": 1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.005113224033266306,
+      "ratio_actual_to_nominal": 1.0226448066532612,
+      "selected": true
+    },
+    {
+      "line": 111,
+      "variant": "alpha_005",
+      "step": 25,
+      "sign": -1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.005112697370350361,
+      "ratio_actual_to_nominal": 1.0225394740700722,
+      "selected": false
+    },
+    {
+      "line": 111,
+      "variant": "alpha_005",
+      "step": 30,
+      "sign": 1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.005173053126782179,
+      "ratio_actual_to_nominal": 1.0346106253564358,
+      "selected": false
+    },
+    {
+      "line": 111,
+      "variant": "alpha_005",
+      "step": 30,
+      "sign": -1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.005173753947019577,
+      "ratio_actual_to_nominal": 1.0347507894039154,
+      "selected": false
+    },
+    {
+      "line": 111,
+      "variant": "alpha_005",
+      "step": 35,
+      "sign": 1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.005094978492707014,
+      "ratio_actual_to_nominal": 1.0189956985414028,
+      "selected": true
+    },
+    {
+      "line": 111,
+      "variant": "alpha_005",
+      "step": 35,
+      "sign": -1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.005095111671835184,
+      "ratio_actual_to_nominal": 1.0190223343670368,
+      "selected": false
+    },
+    {
+      "line": 111,
+      "variant": "alpha_005",
+      "step": 40,
+      "sign": 1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.005121772643178701,
+      "ratio_actual_to_nominal": 1.0243545286357403,
+      "selected": false
+    },
+    {
+      "line": 111,
+      "variant": "alpha_005",
+      "step": 40,
+      "sign": -1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.00512268953025341,
+      "ratio_actual_to_nominal": 1.024537906050682,
+      "selected": true
+    },
+    {
+      "line": 111,
+      "variant": "alpha_005",
+      "step": 45,
+      "sign": 1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.0051254951395094395,
+      "ratio_actual_to_nominal": 1.025099027901888,
+      "selected": false
+    },
+    {
+      "line": 111,
+      "variant": "alpha_005",
+      "step": 45,
+      "sign": -1,
+      "nominal_strength": 0.005,
+      "actual_relative_rms": 0.005125143565237522,
+      "ratio_actual_to_nominal": 1.0250287130475044,
+      "selected": true
+    }
+  ],
+  "conclusion": "Logged applied noisy-latent changes have nonzero RMS near nominal strength. Complete elimination of updates by dtype rounding is not supported. This does not explain why event semantics remain nearly unchanged.",
+  "limitations": [
+    "No stored candidate tensors were replayed here; relies on audited measurement implementation and preserved runtime logs.",
+    "RMS does not measure per-coordinate sparsity, direction cosine, semantic effect, or cumulative trajectory distance.",
+    "BF16 numerical effects can exist even with near-nominal RMS; no FP32 matched generation was performed.",
+    "Main next-prediction hashes establish selected-clean-estimate consistency, not physical quality.",
+    "Do not compare quality across unequal counts; no PC/SA read or strength selected."
+  ]
+}

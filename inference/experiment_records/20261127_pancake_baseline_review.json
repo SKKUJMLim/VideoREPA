@@ -1,0 +1,65 @@
+{
+  "created_at_utc": "2026-11-26T18:45:41.248674+00:00",
+  "artifacts": {
+    "created_at_utc": "2026-11-26T18:44:49.502790+00:00",
+    "source": {
+      "manifest": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0006/cogvideox/manifest.json",
+      "manifest_sha256": "311272bee2884300fbe864c22a3811e3a42b6baacc5734fdb40b1a8695e23434",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0006/cogvideox/prompt_000_seed_42.mp4",
+      "video_sha256": "1fa2a333c3651cd456913554b1e59916a979017c652973f5df33863084b6e9a8",
+      "method": "original_cogvideox_5b",
+      "seed": 42,
+      "prompt": "In a bustling kitchen, a golden-brown pancake sizzles on a hot griddle. The camera focuses on a shiny metal pancake turner as it slides effortlessly beneath the pancake, its smooth surface catching the light. With a swift, controlled motion, the pancake turner lifts the pancake into the air, flipping it gracefully. The pancake flips over, its other side now golden and perfectly cooked. The griddle hisses slightly as the pancake lands, continuing to cook as the turner retreats, leaving behind a flawless, perfectly cooked pancake.",
+      "generation_seconds": 286.89981671003625,
+      "stream": {
+        "width": 720,
+        "height": 480,
+        "avg_frame_rate": "8/1",
+        "nb_frames": "49"
+      }
+    },
+    "baseline": null,
+    "diagnostics": {
+      "mean_frame_difference": 5.697780132293701
+    },
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0006/cogvideox/review_artifacts_pre_guidance/all_frames.jpg",
+    "contact_sheet_sha256": "d4959c927c404a214ef8da0f1e9d7f63fe5deecf3f6f020a714711987ae8f68e",
+    "script_sha256": "0a819d91d7c8094d84a58d55d8182d1fb05b21c0b5290ce87c95626b143fd9bd",
+    "pc_sa_read_by_this_tool": false,
+    "visual_review": "pending; artifact generation does not constitute visual inspection",
+    "limitations": [
+      "Pixel/motion statistics do not measure physical correctness.",
+      "These checks do not replace the frozen experiment protocol audit.",
+      "Model changes can change composition despite shared prompt/seed.",
+      "No claim that the reviewer is blinded or that scoring has not occurred."
+    ]
+  },
+  "visual_review": {
+    "created_at_utc": "2026-11-26T18:45:41.247936+00:00",
+    "line_1based": 6,
+    "video_sha256": "1fa2a333c3651cd456913554b1e59916a979017c652973f5df33863084b6e9a8",
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0006/cogvideox/review_artifacts_pre_guidance/all_frames.jpg",
+    "contact_sheet_sha256": "d4959c927c404a214ef8da0f1e9d7f63fe5deecf3f6f020a714711987ae8f68e",
+    "native_detail": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0006/cogvideox/review_artifacts_pre_guidance/native_action_detail.jpg",
+    "native_detail_sha256": "a055512025ba239521bc0bac12b2609abf7c58b68b32267aadd46e1f9cc98d46",
+    "scope": "All49 baseline frames plus native frames0/6/12/18/30/39, before guidance generation and this scene PC/SA",
+    "pc_sa_read": false,
+    "observed": [
+      "Two pancake-like layers are visible from the initial frame.",
+      "The upper browned pancake rises on the turner, then moves toward/outside the upper-right field of view.",
+      "The lower pale pancake-like layer remains on the griddle throughout; no visible completed flip and return landing of the lifted pancake is established in the49-frame sequence."
+    ],
+    "classification": "Incomplete/ambiguous requested action, not a demonstrated physical-law violation or spontaneous object duplication.",
+    "prospective_guidance_review": [
+      "Track the same lifted pancake through rotation and landing, if visible.",
+      "Do not count suppression/removal of the lift as restoration of the requested flip.",
+      "Preserve turner/pancake identity and contact continuity; distinguish offscreen ambiguity from impossible motion.",
+      "Keep all three fixed-batch conditions irrespective of scores."
+    ],
+    "limitations": [
+      "The lower layer is already present at frame0, so these frames do not establish duplication during motion.",
+      "Motion outside the frame is unobserved; a hidden flip or landing cannot be established or ruled out.",
+      "No independent expert review, quantitative contact dynamics or continuous playback."
+    ]
+  }
+}

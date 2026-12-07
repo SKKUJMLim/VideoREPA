@@ -1,0 +1,57 @@
+{
+  "recorded_at_utc": "2026-11-26T12:23:31.022808+00:00",
+  "state_at_recording": "launched; not complete",
+  "live_status_file": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/status.json",
+  "output_directory": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126",
+  "scope": {
+    "source": "inference/videophy_detailed.txt",
+    "excluded_lines": [
+      135,
+      322
+    ],
+    "prompts": 342,
+    "variants": [
+      "cogvideox",
+      "videorepa",
+      "physical_guidance"
+    ],
+    "total_videos": 1026,
+    "seed": 42
+  },
+  "physical_gpu": 0,
+  "runtime": "T2V_cogvideox; matched BF16, DPM50 trailing, Dynamic CFG6, model CPU offload",
+  "adapter": {
+    "repo_id": "aHapBean/VideoREPA",
+    "revision": "5438a0208c973fa5bec7d74486694f03e72ec939",
+    "file": "ckpt/videorepa-5b/VideoREPA_5B/pytorch_lora_weights.safetensors",
+    "sha256": "f2d45a9a04c178eb53bae6f0ace42869d69e48e643565fec955125ac51a44127",
+    "download_seconds": 27.357457987964153
+  },
+  "guidance": {
+    "energy": "E=-sum log(non-null singular values), complete pooled V-JEPA2 Jacobian",
+    "evaluation": "Next-timestep clean estimate, no rollout",
+    "scheduled_steps": [
+      25,
+      30,
+      35,
+      40,
+      45
+    ],
+    "proposal": "Both signs of CFG residual, 1% relative latent RMS; retain original if neither lowers energy",
+    "minimum_relative_energy_decrease": 0.001,
+    "pooled": true,
+    "input_gradient": "Full FP32 reverse AD rows, FP64 Gram, known LayerNorm null removed",
+    "latent_gradient": "Not computed; derivative-free candidate selection",
+    "logged_energy": "Nominal/positive/negative/selected at every scheduled step; final exported video scored separately"
+  },
+  "evaluation": "Final exported MP4 PC/SA and full JEPA energy for all three conditions; no feedback to guidance",
+  "preflight_validation_file": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/preflight_validation.json",
+  "launcher_file": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/launcher.json",
+  "results_file_when_available": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/results.csv",
+  "limitations": [
+    "New matched BF16 batch; prior FP16 videos are not reused",
+    "Energy decrease on an estimated clean video does not guarantee a final PC or energy improvement",
+    "One seed per prompt; many prompts previously seen in development; no unfiltered benchmark claim",
+    "Comparison is between complete methods, not an isolated energy-only ablation"
+  ]
+}

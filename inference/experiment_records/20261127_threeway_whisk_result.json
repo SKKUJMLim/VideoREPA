@@ -1,0 +1,216 @@
+{
+  "recorded_at_utc": "2026-11-26T22:48:11.468903+00:00",
+  "state": "complete_development_scene_no_pc_gain",
+  "line_1based": 9,
+  "conditions": [
+    {
+      "line_1based": 9,
+      "variant": "cogvideox",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0009/cogvideox/prompt_000_seed_42.mp4",
+      "sha256": "a6a02300c00f5be460ca30084b6e39c2762ae6cc992f87667490bec984d2c8db",
+      "generation_seconds": 286.25739677087404,
+      "mean_frame_difference": 17.55156707763672,
+      "final_energy": -746.6882728991799,
+      "final_energy_seconds": 135.01379637303762,
+      "pc": 0.22265625,
+      "sa": 0.87890625,
+      "delta_pc_vs_baseline": 0.0,
+      "delta_sa_vs_baseline": 0.0,
+      "pc_fp32": 0.22270014882087708,
+      "sa_fp32": 0.8807970285415649
+    },
+    {
+      "line_1based": 9,
+      "variant": "videorepa",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0009/videorepa/prompt_000_seed_42.mp4",
+      "sha256": "e9506ec5ac2276b1449746a4e48abe927c3a290ddfcfe94eddeb3550fdbcef85",
+      "generation_seconds": 287.2180072059855,
+      "mean_frame_difference": 7.0945563316345215,
+      "final_energy": -581.7466397937787,
+      "final_energy_seconds": 133.3052820218727,
+      "pc": 0.3203125,
+      "sa": 0.81640625,
+      "delta_pc_vs_baseline": 0.09765625,
+      "delta_sa_vs_baseline": -0.0625,
+      "pc_fp32": 0.3208213150501251,
+      "sa_fp32": 0.8175744414329529
+    },
+    {
+      "line_1based": 9,
+      "variant": "physical_guidance",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0009/physical_guidance/prompt_000_seed_42.mp4",
+      "sha256": "b090decaa72fcf0a90e38951909809963ada260ef13d4b195d4ba750f3b5f644",
+      "generation_seconds": 2591.8884378110524,
+      "mean_frame_difference": 17.551061630249023,
+      "final_energy": -749.8036452999132,
+      "final_energy_seconds": 134.9179296689108,
+      "pc": 0.22265625,
+      "sa": 0.89453125,
+      "accepted_updates": 1,
+      "delta_pc_vs_baseline": 0.0,
+      "delta_sa_vs_baseline": 0.015625,
+      "pc_fp32": 0.22270014882087708,
+      "sa_fp32": 0.8933094143867493
+    }
+  ],
+  "delta_energy": -3.1153724007333494,
+  "delta_pc": 0.0,
+  "delta_sa": 0.015625,
+  "delta_pc_fp32": 0.0,
+  "delta_sa_fp32": 0.012512385845184326,
+  "guidance": {
+    "scheduled_steps": [
+      25,
+      30,
+      35,
+      40,
+      45
+    ],
+    "accepted_steps": [
+      45
+    ],
+    "selected_signs": [
+      null,
+      null,
+      null,
+      null,
+      -1
+    ],
+    "native_prediction_checks": 5,
+    "all_exact_match": true,
+    "energy_seconds": 2040.9190563310403,
+    "energy_fraction": 0.7874255027946625,
+    "generation_cost_ratio": 9.054398129267032
+  },
+  "decisions": [
+    {
+      "step": 25,
+      "nominal_energy": -1055.4692486886797,
+      "legacy_threshold": 1.0554692486886796,
+      "candidate_gains": [
+        {
+          "sign": 1,
+          "nominal_minus_candidate": -7.063985198799401
+        },
+        {
+          "sign": -1,
+          "nominal_minus_candidate": -35.209682409830975
+        }
+      ],
+      "selected": null
+    },
+    {
+      "step": 30,
+      "nominal_energy": -900.8320237726373,
+      "legacy_threshold": 0.9008320237726373,
+      "candidate_gains": [
+        {
+          "sign": 1,
+          "nominal_minus_candidate": -7.7926583585885965
+        },
+        {
+          "sign": -1,
+          "nominal_minus_candidate": -30.089978031606393
+        }
+      ],
+      "selected": null
+    },
+    {
+      "step": 35,
+      "nominal_energy": -872.2477771342087,
+      "legacy_threshold": 0.8722477771342088,
+      "candidate_gains": [
+        {
+          "sign": 1,
+          "nominal_minus_candidate": -26.35151467136393
+        },
+        {
+          "sign": -1,
+          "nominal_minus_candidate": -39.19234104130669
+        }
+      ],
+      "selected": null
+    },
+    {
+      "step": 40,
+      "nominal_energy": -918.2997463596096,
+      "legacy_threshold": 0.9182997463596095,
+      "candidate_gains": [
+        {
+          "sign": 1,
+          "nominal_minus_candidate": -5.793488506157473
+        },
+        {
+          "sign": -1,
+          "nominal_minus_candidate": -43.064713434778696
+        }
+      ],
+      "selected": null
+    },
+    {
+      "step": 45,
+      "nominal_energy": -838.1204598246202,
+      "legacy_threshold": 0.8381204598246202,
+      "candidate_gains": [
+        {
+          "sign": 1,
+          "nominal_minus_candidate": -8.583928682530086
+        },
+        {
+          "sign": -1,
+          "nominal_minus_candidate": 16.30444030367721
+        }
+      ],
+      "selected": -1
+    }
+  ],
+  "selection_diagnostic": "At25/30/35/40 both tested endpoints have higher energy than nominal; lowering any nonnegative descent threshold alone cannot accept them. This does not exclude a useful smaller step or another direction.45 accepts negative proposal with16.30444 energy decrease; denoising-step index is not a video-frame index.",
+  "visual_review": {
+    "created_at_utc": "2026-11-26T22:40:28.014754+00:00",
+    "line_1based": 9,
+    "variant": "physical_guidance",
+    "video_sha256": "b090decaa72fcf0a90e38951909809963ada260ef13d4b195d4ba750f3b5f644",
+    "baseline_sha256": "a6a02300c00f5be460ca30084b6e39c2762ae6cc992f87667490bec984d2c8db",
+    "scope": "All49 guided frames plus native0/7/18/29/41/48 inspected against previously reviewed baseline before this scene PC/SA; method labels and earlier scene scores known.",
+    "pc_sa_read": false,
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0009/physical_guidance/review_artifacts_pre_pc/all_frames.jpg",
+    "contact_sheet_sha256": "95aec6eb681516c9cfb96bffb7bc62be357da4cd97a6fc52b12450e5bb3fb8ce",
+    "native_detail": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0009/physical_guidance/review_artifacts_pre_pc/native_mixing_detail.jpg",
+    "native_detail_sha256": "b0326a49230972e52d1f6400b5c0aded76cd09ed085d278b0d4e8ce2ade7929c",
+    "observed": [
+      "Repeated whisk sweeps/oscillations and surrounding liquid disturbance remain, with broad bowl/whisk geometry retained.",
+      "A distinct rounded orange yolk-like body persists to the final frame; clear completed rupture or uniform blending is still not established.",
+      "Small local liquid/edge/appearance changes do not establish restoration of the requested mixing outcome or a physical repair."
+    ],
+    "physics_verdict": "Broad whisking action preserved, but no established restoration of yolk rupture/unified mixing or physical correction.",
+    "limitations": [
+      "Blur and depth ambiguity obscure fine wire/yolk contact.",
+      "No measured immersion depth, force, viscosity or minimum mixing time; missing completion is not alone physical-law violation.",
+      "Contact sheets/native stills are not continuous playback or independent expert assessment."
+    ]
+  },
+  "comparison": {
+    "path": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0009/comparison.mp4",
+    "sha256": "51a1f84924ed17d81543f824a53e8e42a11f979a06c86ec82a812e39993de62e",
+    "stream": {
+      "width": 1728,
+      "height": 424,
+      "avg_frame_rate": "8/1",
+      "nb_frames": "49"
+    }
+  },
+  "verdict": "PC exactly ties including FP32-softmax and both source logits; SA increases slightly. Final energy decreases3.11537, but requested yolk rupture/unified mixing remains missing. No established physical or action-completion repair.",
+  "videorepa_note": "VideoREPA PC increases0.09765625 while SA decreases0.0625; pre-PC review did not establish completed rupture/unified mixing. Different composition prevents interpreting lower frame change as improved physics.",
+  "limitations": [
+    "One seed, one development prompt; no independent validation.",
+    "FP32 probabilities use the same BF16 model logits, not a separate FP32-model inference.",
+    "Guidance changes actual exported frames; PC tie is not evidence that the video is identical.",
+    "Both candidates at firstfour points increase energy; no nonnegative acceptance-threshold relaxation alone would select those endpoints. Useful smaller steps/other directions remain untested."
+  ],
+  "input_sha256": {
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0009/summary.json": "f4d644d144f5697140ba4447da14e7b2df6909e5e9aab86d1495d4fe6f594c16",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0009/evaluation/videocon/scores.json": "103cace733b6ccc14cf375087203986c7378952fc4401eeaeaed970fca163bb3",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0009/terminal_energy/summary.json": "8c889e969e60589e4bfc2703809909ea6d4e0cf73ce17fdb94515ccd4eaeaf44",
+    "/home/jm.lim/VideoREPA/inference/experiment_records/20261127_whisk_guidance_pre_pc.json": "695a21b8f9ea083c714052b5fd5d9bbcbccfba9bcd0ada1cd367f002e19f5f54"
+  }
+}

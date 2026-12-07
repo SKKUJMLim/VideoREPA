@@ -1,0 +1,79 @@
+{
+  "created_at_utc": "2026-11-26T20:54:57.151039+00:00",
+  "artifacts": {
+    "created_at_utc": "2026-11-26T20:54:15.712597+00:00",
+    "source": {
+      "manifest": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0008/videorepa/manifest.json",
+      "manifest_sha256": "c405672404240c2ad4a2ab5da7af0e844b8d1fb76db9d9e1a9df93d0b9ade707",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0008/videorepa/prompt_000_seed_42.mp4",
+      "video_sha256": "00399e92c5254185f263c834ff29d298c04fce8a696177ae289f106906d00c76",
+      "method": "videorepa_5b",
+      "seed": 42,
+      "prompt": "In a well-lit art studio, a paintbrush with soft, delicate bristles is poised above a blank canvas. The camera captures a smooth, sweeping motion as the bristles of the brush touch the canvas, leaving a streak of vibrant color. With each movement, the brush glides effortlessly, creating broad, fluid strokes that build the composition. The bristles, slightly splayed with color, continue to move across the canvas, adding layers of texture and depth to the artwork as the camera follows the painter's every stroke.",
+      "generation_seconds": 287.49511616909876,
+      "stream": {
+        "width": 720,
+        "height": 480,
+        "avg_frame_rate": "8/1",
+        "nb_frames": "49"
+      }
+    },
+    "baseline": {
+      "manifest": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0008/cogvideox/manifest.json",
+      "manifest_sha256": "507d2c7539e3357fa1a6a56039f9f588f54f546a41c64084c490c459f2e55b2e",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0008/cogvideox/prompt_000_seed_42.mp4",
+      "video_sha256": "5780f237ead58c9e0f5118daa3237366cd3c569580feeccd8932ace276e14ea5",
+      "method": "original_cogvideox_5b",
+      "seed": 42,
+      "prompt": "In a well-lit art studio, a paintbrush with soft, delicate bristles is poised above a blank canvas. The camera captures a smooth, sweeping motion as the bristles of the brush touch the canvas, leaving a streak of vibrant color. With each movement, the brush glides effortlessly, creating broad, fluid strokes that build the composition. The bristles, slightly splayed with color, continue to move across the canvas, adding layers of texture and depth to the artwork as the camera follows the painter's every stroke.",
+      "generation_seconds": 287.6789180620108,
+      "stream": {
+        "width": 720,
+        "height": 480,
+        "avg_frame_rate": "8/1",
+        "nb_frames": "49"
+      }
+    },
+    "diagnostics": {
+      "mean_frame_difference": 5.842462062835693,
+      "pixel_mae_vs_baseline": 40.63410568237305,
+      "baseline_mean_frame_difference": 12.734960556030273
+    },
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0008/videorepa/review_artifacts_pre_pc/all_frames.jpg",
+    "contact_sheet_sha256": "c85495deb33d00e432deb060e22df2f177685ddd8401208d5e6f0c38b8d78096",
+    "script_sha256": "0a819d91d7c8094d84a58d55d8182d1fb05b21c0b5290ce87c95626b143fd9bd",
+    "pc_sa_read_by_this_tool": false,
+    "visual_review": "pending; artifact generation does not constitute visual inspection",
+    "limitations": [
+      "Pixel/motion statistics do not measure physical correctness.",
+      "These checks do not replace the frozen experiment protocol audit.",
+      "Model changes can change composition despite shared prompt/seed.",
+      "No claim that the reviewer is blinded or that scoring has not occurred."
+    ]
+  },
+  "visual_review": {
+    "created_at_utc": "2026-11-26T20:54:57.150432+00:00",
+    "line_1based": 8,
+    "variant": "videorepa",
+    "video_sha256": "00399e92c5254185f263c834ff29d298c04fce8a696177ae289f106906d00c76",
+    "scope": "All49 frames plus native5/8/12/18/25/48 before this scene PC/SA; baseline and condition labels known",
+    "pc_sa_read": false,
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0008/videorepa/review_artifacts_pre_pc/all_frames.jpg",
+    "contact_sheet_sha256": "c85495deb33d00e432deb060e22df2f177685ddd8401208d5e6f0c38b8d78096",
+    "native_detail": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0008/videorepa/review_artifacts_pre_pc/native_contact_detail.jpg",
+    "native_detail_sha256": "c8b34addf0baeb7fd8e507ee4218a67f3cb58985003e816d439a3dfa73dc75df",
+    "observed": [
+      "Brush approaches a near-blank area, makes apparent contact, lifts and later sweeps across the painted region.",
+      "A roughly oval blue/purple paint patch forms, versus elongated multicolor lines in baseline; camera/composition and brush appearance differ.",
+      "Around frames8 through18 the brush appears above the surface while the paint patch enlarges and its internal pattern changes.",
+      "Subsequent broad sweeping/contact motion remains visible; no gross object collapse is established."
+    ],
+    "physics_verdict": "Potential contact-versus-paint-change inconsistency, not confirmed: passive paint spreading, blur and perspective remain alternative explanations. No established physical correction over baseline.",
+    "limitations": [
+      "No quantitative paint flow/material or depth measurement; hover/paint-change co-occurrence alone does not prove spontaneous paint creation.",
+      "Different compositions confound pixel MAE and frame-difference comparisons.",
+      "Contact sheets/native stills are not continuous playback or independent expert assessment."
+    ]
+  },
+  "pc_sa": "pending"
+}

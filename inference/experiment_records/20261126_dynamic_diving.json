@@ -1,0 +1,464 @@
+{
+  "status": "complete",
+  "date": "2026-11-26",
+  "batch": "/home/jm.lim/VideoREPA/runs/5b-dynamic-diving-20261126",
+  "request": "Generate diving video in VideoREPA with physical guidance and documented CogVideo settings",
+  "settings": {
+    "model_id": "zai-org/CogVideoX-5b",
+    "revision": "8fc5b281006c82b82d34fd2543d2f0ebb4e7e321",
+    "model_path": "ckpt/cogvideox-5b",
+    "dtype": "float16",
+    "scheduler": "dpm",
+    "prompts_file": "/home/jm.lim/VideoREPA/runs/5b-dynamic-diving-20261126/prompts.txt",
+    "prompt_protocol": "Exact VideoPhy detailed line32; user-provided diving prompt",
+    "seeds": [
+      42
+    ],
+    "height": 480,
+    "width": 720,
+    "num_frames": 49,
+    "num_inference_steps": 50,
+    "guidance_scale": 6.0,
+    "use_dynamic_cfg": true,
+    "fps": 8
+  },
+  "protocol": {
+    "date": "2026-11-26",
+    "physical_gpu": 0,
+    "seed": 42,
+    "variants": [
+      "baseline",
+      "physical_guidance"
+    ],
+    "scenes": [
+      {
+        "name": "diving",
+        "line_1based": 32,
+        "prompt": "At the edge of a sparkling blue pool, a diver stands poised, ready to leap. The camera captures the moment as they launch themselves into the air, performing a graceful dive before hitting the water. With a sharp splash, the diver breaks the surface, sending droplets flying in all directions. The camera follows the ripples and bubbles created by the impact, capturing the diver’s swift descent into the pool, the water settling back into calmness as the splash fades away.",
+        "caption": "A diver splashing into the pool water."
+      }
+    ],
+    "schedules": {
+      "physical_guidance": [
+        25,
+        30,
+        35,
+        40,
+        45
+      ]
+    },
+    "analysis_protocol": {
+      "pc_revision": "2b908dfc044350a1441efc785235c0dc110f14e1"
+    },
+    "objective": "Full pooled JEPA E=-sum(log sigma), 1024 Jacobian rows, 1023 non-null singular values",
+    "proposal": "Both signs of normalized main epsilon CFG residual; 3% latent RMS; min relative descent 0.001",
+    "evaluation": "One next-timestep clean prediction per candidate, native Dynamic CFG; no rollout",
+    "historical_match": "DPM trailing, Dynamic CFG base6, FP16, CPU seed42, 50 steps, 49frames, 480x720, 8fps",
+    "historical_limits": [
+      "Historical MP4/runtime not located; no bitwise historical reproduction claim",
+      "Matched pair uses model CPU offload; saved historical batch used sequential offload",
+      "Current pinned original 5B checkpoint and installed libraries recorded in manifests"
+    ],
+    "limitations": [
+      "One previously seen prompt and one seed; development result",
+      "Local clean-estimate energy decrease does not guarantee final-video energy decrease",
+      "Energy selection is derivative-free; PC is only a final evaluator, not candidate selector"
+    ],
+    "source_hashes": {
+      "inference/cogvideox_baseline.py": "09e3b0364c8a15902623f1e8fd34197dbf3b7f012ee2903b81c48c793a7a6258",
+      "inference/clean_jepa_guidance.py": "84ef7e984493b518883f362b5661bfecaaf9cb590d4c2e5b31f1e2d0a588be42",
+      "inference/cogvideo_rollout_guidance.py": "5eec0a5100e87d24077cabd9126b798ce55422f75a8aea2e82b0826f6d4472a0",
+      "inference/jepa_spectral_guidance.py": "768be0ebd8c1acc8506dd6d337aa5e5be6d4c6f03a26363325c3ba9e0e86168f",
+      "inference/scripts/run_clean_jepa_video.py": "f64a6f552124a3e7813d594702d65d86bee828e7de5ea15f27120c4beba71b68",
+      "inference/scripts/run_dynamic_diving.py": "12804a97690e2202f5568303513ef153975daba92501f0d0fed0b0e4e280af6a",
+      "inference/scripts/study_jepa_spectrum.py": "006c0763431510a28eeef99895a47f3452b6da851a7165d7b894ce37800ca799",
+      "inference/scripts/run_jepa_pc_intervention.py": "0032d125f9316f5688fa36677d0b304fd5281cad60f037afda40838dceb8a6ab",
+      "inference/tests/test_clean_jepa_guidance.py": "a16782d66de052d2496dd2bae3c3b7957748b5bb7564c09d4accab1802985682",
+      "finetune/diffusers/src/diffusers/pipelines/cogvideo/pipeline_cogvideox.py": "561c52325c5bae68222d465d8b3dc68aabe224c12c48515e1ad7d3257702c3f1",
+      "finetune/diffusers/src/diffusers/schedulers/scheduling_dpm_cogvideox.py": "d82d8c54c11341f5c8b60c4ce1919f1a53b2e4b199f881fecea096c28c5544dd"
+    },
+    "file_hashes": {
+      "baseline_config.json": "a9beefdefbc97198cbf96c7e80061740c89fbc0d211610cbfad16194ebe23072",
+      "physics_config.json": "840e717b6b39fd663709381aa1f3fea6e7b0f3f1451d09103372f3473f6a44aa",
+      "prompts.txt": "9a62ce5acefca6bb5df865b5635689176426326cb835a62b8fcdde2ed5d806a6"
+    }
+  },
+  "tests": {
+    "passed": 18,
+    "log": "/home/jm.lim/VideoREPA/runs/5b-dynamic-diving-20261126/tests.log"
+  },
+  "results": {
+    "state": "complete",
+    "conditions": [
+      {
+        "variant": "baseline",
+        "video": "/home/jm.lim/VideoREPA/runs/5b-dynamic-diving-20261126/scene_01/baseline/prompt_000_seed_42.mp4",
+        "sha256": "6f323277a6d1fb37c36f3c4b79c6d124a29969aeab011460a7f9b7af338950b0",
+        "generation_seconds": 287.844469595002,
+        "peak_allocated_gib": 13.050017356872559,
+        "mean_frame_difference": 14.384096145629883,
+        "pc": 0.1328125,
+        "sa": 0.95703125
+      },
+      {
+        "variant": "physical_guidance",
+        "video": "/home/jm.lim/VideoREPA/runs/5b-dynamic-diving-20261126/scene_01/physical_guidance/prompt_000_seed_42.mp4",
+        "sha256": "d7dd620257e284901669d3ed1559675cfc6d849051d97d42e65553aaffd49675",
+        "generation_seconds": 2604.6046585058793,
+        "peak_allocated_gib": 14.63407278060913,
+        "mean_frame_difference": 15.28418254852295,
+        "pc": 0.07568359375,
+        "sa": 0.94140625,
+        "pixel_mae_from_baseline": 6.135748863220215,
+        "updates": [
+          {
+            "kind": "update",
+            "step_index": 25,
+            "timestep": 499,
+            "estimate_timestep": 479,
+            "main_cfg_scale": 1.5212656935026643,
+            "estimate_cfg_scale": 1.7616373041094846,
+            "status": "applied",
+            "energy_before": -397.63664573418254,
+            "energy_after": -438.9461066902067,
+            "nominal": {
+              "energy": -397.63664573418254,
+              "score": 397.63664573418254,
+              "clean_prediction_sha256": "5b6c50bf5af6a74c6c3f67728eb7445100ea5ab8c844f02ef6d7069dfe702263",
+              "energy_call": 0,
+              "energy_seconds": 139.0754939520266,
+              "evaluation_seconds": 156.8587908630725
+            },
+            "attempts": [
+              {
+                "sign": 1,
+                "energy": -356.57186125233244,
+                "score": 356.57186125233244,
+                "clean_prediction_sha256": "251eef4da0c2ebfafffcc5ae2d1f21a108b43718a01581d8591c6ede933f20e0",
+                "energy_call": 1,
+                "energy_seconds": 137.98598719900474,
+                "evaluation_seconds": 162.49897520896047,
+                "relative_update_rms": 0.03000248596072197
+              },
+              {
+                "sign": -1,
+                "energy": -438.9461066902067,
+                "score": 438.9461066902067,
+                "clean_prediction_sha256": "a2313be6ec8fc8b839b2501fe69a4683722140da7e9717ec45d6fae4f2112d73",
+                "energy_call": 2,
+                "energy_seconds": 134.77670198492706,
+                "evaluation_seconds": 152.7501937248744,
+                "relative_update_rms": 0.030002359300851822
+              }
+            ],
+            "selected_sign": -1,
+            "relative_update_rms": 0.030002359300851822,
+            "proposal": "Same normalized main epsilon CFG residual and noisy-latent RMS as rollout pilot",
+            "auxiliary_denoiser_calls": 3,
+            "rollout_steps": 0,
+            "main_history_unchanged": true,
+            "energy_scope": "Current clean estimate only; no guarantee of lower final-video energy",
+            "seconds": 472.120487524895
+          },
+          {
+            "kind": "update",
+            "step_index": 30,
+            "timestep": 399,
+            "estimate_timestep": 379,
+            "main_cfg_scale": 2.0025662437014535,
+            "estimate_cfg_scale": 5.947659475221798,
+            "status": "applied",
+            "energy_before": -336.7373382317609,
+            "energy_after": -338.4974649586313,
+            "nominal": {
+              "energy": -336.7373382317609,
+              "score": 336.7373382317609,
+              "clean_prediction_sha256": "c408440dd85b2b92600c095f7c05922945cfddb1404ebe7a66ec9a553ed275d0",
+              "energy_call": 3,
+              "energy_seconds": 134.51706529408693,
+              "evaluation_seconds": 150.8613684680313
+            },
+            "attempts": [
+              {
+                "sign": 1,
+                "energy": -338.4974649586313,
+                "score": 338.4974649586313,
+                "clean_prediction_sha256": "0c656e8fa947f8f7ba7681d08c242f01ef6f4816fcdf388687dc3d17ef54645d",
+                "energy_call": 4,
+                "energy_seconds": 136.02358665200882,
+                "evaluation_seconds": 153.60740485298447,
+                "relative_update_rms": 0.030001994222402573
+              },
+              {
+                "sign": -1,
+                "energy": -291.3619860229736,
+                "score": 291.3619860229736,
+                "clean_prediction_sha256": "0b2599110f7ceda0523e6036dcbd0fa5168389cb54c82ff25596815862517452",
+                "energy_call": 5,
+                "energy_seconds": 134.19759070221335,
+                "evaluation_seconds": 151.50951914396137,
+                "relative_update_rms": 0.030002066865563393
+              }
+            ],
+            "selected_sign": 1,
+            "relative_update_rms": 0.030001994222402573,
+            "proposal": "Same normalized main epsilon CFG residual and noisy-latent RMS as rollout pilot",
+            "auxiliary_denoiser_calls": 3,
+            "rollout_steps": 0,
+            "main_history_unchanged": true,
+            "energy_scope": "Current clean estimate only; no guarantee of lower final-video energy",
+            "seconds": 455.98714139312506
+          },
+          {
+            "kind": "update",
+            "step_index": 35,
+            "timestep": 299,
+            "estimate_timestep": 279,
+            "main_cfg_scale": 6.999941019011444,
+            "estimate_cfg_scale": 6.168399350509287,
+            "status": "rejected_all_candidates",
+            "energy_before": -211.1952977529652,
+            "energy_after": -211.1952977529652,
+            "nominal": {
+              "energy": -211.1952977529652,
+              "score": 211.1952977529652,
+              "clean_prediction_sha256": "4af3c88181795a0f8be062ba2a3fc8472a0c49031ccec86db9b73d6048f05126",
+              "energy_call": 6,
+              "energy_seconds": 136.26195585587993,
+              "evaluation_seconds": 151.23361829295754
+            },
+            "attempts": [
+              {
+                "sign": 1,
+                "energy": -206.7100224428182,
+                "score": 206.7100224428182,
+                "clean_prediction_sha256": "5fc9820ac26fc246fc699358be53f17aff3e3af51179a0e37c9b3baf4c26057d",
+                "energy_call": 7,
+                "energy_seconds": 135.6092321278993,
+                "evaluation_seconds": 152.84903016197495,
+                "relative_update_rms": 0.02997629903256893
+              },
+              {
+                "sign": -1,
+                "energy": -123.92995852783335,
+                "score": 123.92995852783335,
+                "clean_prediction_sha256": "4b5f58f246f459fd41ff32f6ecf8b08dd0a9b6a22eac51601d6a18706f59fb9a",
+                "energy_call": 8,
+                "energy_seconds": 134.53931303694844,
+                "evaluation_seconds": 151.39045885810629,
+                "relative_update_rms": 0.02997627481818199
+              }
+            ],
+            "selected_sign": null,
+            "relative_update_rms": 0.0,
+            "proposal": "Same normalized main epsilon CFG residual and noisy-latent RMS as rollout pilot",
+            "auxiliary_denoiser_calls": 3,
+            "rollout_steps": 0,
+            "main_history_unchanged": true,
+            "energy_scope": "Current clean estimate only; no guarantee of lower final-video energy",
+            "seconds": 455.48282312601805
+          },
+          {
+            "kind": "update",
+            "step_index": 40,
+            "timestep": 199,
+            "estimate_timestep": 179,
+            "main_cfg_scale": 6.999214907661871,
+            "estimate_cfg_scale": 2.343217678207914,
+            "status": "applied",
+            "energy_before": -75.7857157117321,
+            "energy_after": -81.47961811946607,
+            "nominal": {
+              "energy": -75.7857157117321,
+              "score": 75.7857157117321,
+              "clean_prediction_sha256": "5dfee39937c73468db373cba0447da2b32ddfac8c53e986daa63b05d84193ea3",
+              "energy_call": 9,
+              "energy_seconds": 136.29509713803418,
+              "evaluation_seconds": 151.09777565393597
+            },
+            "attempts": [
+              {
+                "sign": 1,
+                "energy": -81.47961811946607,
+                "score": 81.47961811946607,
+                "clean_prediction_sha256": "9c0b47aea981b1971a443e68d54fc35ecd1edd3240eadb3076ecd06dd91714f8",
+                "energy_call": 10,
+                "energy_seconds": 134.03570022201166,
+                "evaluation_seconds": 151.4686937869992,
+                "relative_update_rms": 0.029996473342180252
+              },
+              {
+                "sign": -1,
+                "energy": -24.49839906495643,
+                "score": 24.49839906495643,
+                "clean_prediction_sha256": "0b18e9d8742da05e0055ab9743db6cb1b47d77ea9e2c50b21309193e50fa8d20",
+                "energy_call": 11,
+                "energy_seconds": 136.05168908205815,
+                "evaluation_seconds": 153.514361273963,
+                "relative_update_rms": 0.029996538534760475
+              }
+            ],
+            "selected_sign": 1,
+            "relative_update_rms": 0.029996473342180252,
+            "proposal": "Same normalized main epsilon CFG residual and noisy-latent RMS as rollout pilot",
+            "auxiliary_denoiser_calls": 3,
+            "rollout_steps": 0,
+            "main_history_unchanged": true,
+            "energy_scope": "Current clean estimate only; no guarantee of lower final-video energy",
+            "seconds": 456.09064458310604
+          },
+          {
+            "kind": "update",
+            "step_index": 45,
+            "timestep": 99,
+            "estimate_timestep": 79,
+            "main_cfg_scale": 6.86437181216982,
+            "estimate_cfg_scale": 1.0635523468092134,
+            "status": "applied",
+            "energy_before": 147.46740244768625,
+            "energy_after": 145.1514586157325,
+            "nominal": {
+              "energy": 147.46740244768625,
+              "score": -147.46740244768625,
+              "clean_prediction_sha256": "7e137d9b0382c3ba11bcf540ec082d32a0e84feeaf1f2292d2bd5b4dcb85cbaf",
+              "energy_call": 12,
+              "energy_seconds": 135.78973106201738,
+              "evaluation_seconds": 150.68787381518632
+            },
+            "attempts": [
+              {
+                "sign": 1,
+                "energy": 159.26541316845254,
+                "score": -159.26541316845254,
+                "clean_prediction_sha256": "3be666cf0477fabbe484faff9e3c63c4a3843719b0b40a959a3183306a72b85c",
+                "energy_call": 13,
+                "energy_seconds": 138.29062328394502,
+                "evaluation_seconds": 157.88471882720478,
+                "relative_update_rms": 0.030019622296094894
+              },
+              {
+                "sign": -1,
+                "energy": 145.1514586157325,
+                "score": -145.1514586157325,
+                "clean_prediction_sha256": "42ac96c09b305fbf0a0884d6f1cd13d98d02e30b00e8f1541024057237dd4d88",
+                "energy_call": 14,
+                "energy_seconds": 136.30943942000158,
+                "evaluation_seconds": 154.9108064379543,
+                "relative_update_rms": 0.03001997619867325
+              }
+            ],
+            "selected_sign": -1,
+            "relative_update_rms": 0.03001997619867325,
+            "proposal": "Same normalized main epsilon CFG residual and noisy-latent RMS as rollout pilot",
+            "auxiliary_denoiser_calls": 3,
+            "rollout_steps": 0,
+            "main_history_unchanged": true,
+            "energy_scope": "Current clean estimate only; no guarantee of lower final-video energy",
+            "seconds": 463.4936927659437
+          }
+        ],
+        "accepted_updates": 4,
+        "exact_next_prediction_checks": 5,
+        "rollout_steps": 0,
+        "delta_pc": -0.05712890625,
+        "delta_sa": -0.015625
+      }
+    ],
+    "comparison": "/home/jm.lim/VideoREPA/runs/5b-dynamic-diving-20261126/scene_01_comparison.mp4",
+    "comparison_probe": {
+      "width": 1152,
+      "height": 424,
+      "avg_frame_rate": "8/1",
+      "nb_read_frames": "49"
+    }
+  },
+  "visual_review": {
+    "reviewer": "assistant",
+    "reviewed_before_pc": true,
+    "frames_reviewed": "All 49 frames of both variants in chronological contact sheets",
+    "baseline": {
+      "proceed": true,
+      "reviewer": "assistant",
+      "reviewed_before_guidance": true,
+      "frames_reviewed": "All 49 frames in chronological contact sheet",
+      "observation": "Coherent feet-first pool entry followed by splash and dissipating droplets. Human upper body is cropped initially; the poised launch/graceful dive in the prompt is not shown. No frozen output or gross visual collapse. No unambiguous physical violation established by this review.",
+      "role": "User-requested matched-setting intervention; retain as preservation/control case rather than label a proven physics failure",
+      "video_sha256": "6f323277a6d1fb37c36f3c4b79c6d124a29969aeab011460a7f9b7af338950b0"
+    },
+    "guided": {
+      "observation": "Feet-first entry, large splash and subsequent settling remain. Water patterns, shadow edges and leg/splash contours visibly differ; guided water has more pronounced structured/warped reflections in some frames. No frozen output or global collapse, but no unambiguous physical improvement established. Initial poised launch remains absent.",
+      "physics_improvement_established": false,
+      "quality": "Broad action retained; local appearance changes/artifacts require side-by-side inspection, not a claim of improved quality"
+    },
+    "selection": "Evaluate both completed outputs; no video or parameter selection by PC"
+  },
+  "integrity": {
+    "source_hashes_match": true,
+    "config_hashes_match": true,
+    "matched_generation_config": true,
+    "video_hashes_match": true,
+    "full_energy_evaluations": 15,
+    "total_energy_seconds": 2039.7592070130631,
+    "max_assembled_vjp_relative_error": 3.160404555756815e-06
+  },
+  "interpretation": "Requested matched-setting generation completed. Four of five local energy proposals accepted and all five next-prediction checks passed, but final PC and SA decreased. This is a failed PC-improvement intervention for this one development prompt/seed, not proof of universal failure. Physical improvement was not established by visual review. No historical bitwise reconstruction is claimed.",
+  "pc_fp32_audit": [
+    {
+      "scene": 1,
+      "metric": "pc",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-dynamic-diving-20261126/scene_01/baseline/prompt_000_seed_42.mp4",
+      "video_sha256": "6f323277a6d1fb37c36f3c4b79c6d124a29969aeab011460a7f9b7af338950b0",
+      "score": 0.1328125,
+      "score_fp32": 0.13296423852443695,
+      "answer_position": 122,
+      "yes_logit": 27.875,
+      "no_logit": 29.75,
+      "processed_video_sha256": "0d82325ed053a575bd1ebbc98604176a0009cc7bff259abfa1d12275658c7c9d",
+      "seconds": 0.8398678109515458
+    },
+    {
+      "scene": 1,
+      "metric": "sa",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-dynamic-diving-20261126/scene_01/baseline/prompt_000_seed_42.mp4",
+      "video_sha256": "6f323277a6d1fb37c36f3c4b79c6d124a29969aeab011460a7f9b7af338950b0",
+      "score": 0.95703125,
+      "score_fp32": 0.957912266254425,
+      "answer_position": 134,
+      "yes_logit": 32.75,
+      "no_logit": 29.625,
+      "processed_video_sha256": "0d82325ed053a575bd1ebbc98604176a0009cc7bff259abfa1d12275658c7c9d",
+      "seconds": 0.18498631101101637
+    },
+    {
+      "scene": 2,
+      "metric": "pc",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-dynamic-diving-20261126/scene_01/physical_guidance/prompt_000_seed_42.mp4",
+      "video_sha256": "d7dd620257e284901669d3ed1559675cfc6d849051d97d42e65553aaffd49675",
+      "score": 0.07568359375,
+      "score_fp32": 0.07585817575454712,
+      "answer_position": 122,
+      "yes_logit": 27.25,
+      "no_logit": 29.75,
+      "processed_video_sha256": "316fb2e94b6748e7899450c1aab382d8288bd41e62afba81c52b4d4ce46ae7ae",
+      "seconds": 0.17592017608694732
+    },
+    {
+      "scene": 2,
+      "metric": "sa",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-dynamic-diving-20261126/scene_01/physical_guidance/prompt_000_seed_42.mp4",
+      "video_sha256": "d7dd620257e284901669d3ed1559675cfc6d849051d97d42e65553aaffd49675",
+      "score": 0.94140625,
+      "score_fp32": 0.9399133324623108,
+      "answer_position": 134,
+      "yes_logit": 32.5,
+      "no_logit": 29.75,
+      "processed_video_sha256": "316fb2e94b6748e7899450c1aab382d8288bd41e62afba81c52b4d4ce46ae7ae",
+      "seconds": 0.17550009489059448
+    }
+  ],
+  "artifacts": {
+    "comparison": "/home/jm.lim/VideoREPA/runs/5b-dynamic-diving-20261126/scene_01_comparison.mp4",
+    "baseline": "/home/jm.lim/VideoREPA/runs/5b-dynamic-diving-20261126/scene_01/baseline/prompt_000_seed_42.mp4",
+    "guided": "/home/jm.lim/VideoREPA/runs/5b-dynamic-diving-20261126/scene_01/physical_guidance/prompt_000_seed_42.mp4"
+  }
+}

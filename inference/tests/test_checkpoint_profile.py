@@ -16,9 +16,15 @@ class CheckpointProfileTests(unittest.TestCase):
 
     def test_wrong_precision_and_unknown_family_fail(self):
         with self.assertRaises(ValueError):
-            checkpoint_profile({"model_id": "zai-org/CogVideoX-5b", "dtype": "float16"})
+            checkpoint_profile({"model_id": "zai-org/CogVideoX-5b", "dtype": "float32"})
+        with self.assertRaises(ValueError):
+            checkpoint_profile({"model_id": "zai-org/CogVideoX-2b", "dtype": "bfloat16"})
         with self.assertRaises(ValueError):
             checkpoint_profile({"model_id": "zai-org/CogVideoX1.5-5B"})
+
+    def test_explicit_fp16_5b_compatibility_path_retains_label(self):
+        self.assertEqual(checkpoint_profile({"model_id": "zai-org/CogVideoX-5b", "dtype": "float16"}),
+                         ("5b", "float16"))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,36 @@
+{
+  "title": "Preconditioned ST-JEPA Density Guidance — methodology candidate",
+  "date_kst": "2026-12-07",
+  "status": "Research candidate; visible motion and physical improvements not established",
+  "motivation": "Use frozen V-JEPA2 spatiotemporal manifold/implicit-density proxy without training data.",
+  "energy": "Normalized temporal concatenation; K8 central finite-difference input sketch; E=-logdet(Q.T Q+epsilon I)/(2K). Fixed probes and independent final probe.",
+  "gradient": "g=grad_clean E(preprocess(VAE(clean))); sequential recomputation, frozen parameters.",
+  "preconditioning_candidates": {
+    "raw": "Identity control",
+    "clip3": "clip(g,-3*RMS(g),3*RMS(g))",
+    "channelcap10": "a_c=clip(median positive channel RMS/(channel RMS+eta),0.1,1); d_c=a_c*g_c",
+    "interpretation": "Sign-preserving clean-space local descent direction only; no final-state energy guarantee."
+  },
+  "sampling": "y=native_DPM(z_t,v_t,history); z_next=y-rho*RMS(y)*d/(RMS(d)+eta). Retain native history. rho=.01, steps[25,30,35,40,45].",
+  "approximation": "Clean gradient transferred to next noisy state; not full chain-rule gradient through denoiser or exact cited-paper reproduction.",
+  "observed_evidence": {
+    "single_impulse": "At line10 seed42 step25, final latent divergence2.016% and pre-MP4 RGB MAE.38685; random equal-RMS control2.129% and.41546.",
+    "concentration": "Raw gradient squared norm92.8% channel0,92.2% top1% coordinates, one input only.",
+    "clipping_first_result": "First clip3 wine output has baseline RGB MAE1.16266 vs matched raw1.15934: no meaningful increase established.",
+    "causal_limit": "Channel concentration is a hypothesis to test, not established root cause."
+  },
+  "validation": [
+    "Matched seed/prompt/noise/scheduler/magnitude/schedule; only preconditioning differs.",
+    "Energy at primary and independent probes, semantic preservation, actual motion and contact review.",
+    "Raw latent changes and RGB differences are diagnostics, not success criteria.",
+    "Evaluate PC/SA and paired statistics after a justified comparison; do not tune on reserved prompts.",
+    "If latent intervention remains visibly ineffective, test output-space response calibration as a distinct follow-up rather than silently increasing strength."
+  ],
+  "candidate_contributions": [
+    "Video temporal representation for JEPA density-proxy guidance",
+    "Gradient concentration diagnosis and preconditioning with matched update budgets",
+    "Measured latent-to-output transmission; training-free implementation"
+  ],
+  "novelty_limit": "Do not claim generic JEPA-guided diffusion as novel; compare with Beyond Generative Priors. Video physics gains require evidence.",
+  "frozen_main_batch": "Unchanged; this document creates no new generation jobs or parameter changes."
+}

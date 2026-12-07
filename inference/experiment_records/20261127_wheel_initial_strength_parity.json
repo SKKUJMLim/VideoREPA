@@ -1,0 +1,33 @@
+{
+  "created_at_utc": "2026-11-26T19:00:55.482425+00:00",
+  "line_1based": 26,
+  "variants": [
+    "alpha_005",
+    "alpha_010"
+  ],
+  "scope": "Initial nominal step25 before either strength has applied a correction. This does not assert equal subsequent guided trajectories.",
+  "checks": {
+    "step_index": true,
+    "candidate": true,
+    "estimate_timestep": true,
+    "estimate_cfg_scale": true,
+    "noisy_latent_sha256": true,
+    "clean_prediction_sha256": true,
+    "input_sha256": true,
+    "energy_density": true,
+    "singular_values": true,
+    "effective_dimension": true,
+    "eps": true,
+    "clipped_nonnull_count": true
+  },
+  "initial_energy": -1530.5046515455292,
+  "noisy_latent_sha256": "cc0907f4568f0598a0f73cb3b533de45abe67fa8cd3f58a730a8ec270977ccf8",
+  "clean_prediction_sha256": "22443f7ccaa3c7c5c3d9abe61ce0ba85b6315f7b7ec26fb75a992e546b3ae52f",
+  "encoder_input_sha256": "089931d9bec505b55670eb20af184b8f3c8435631cb71b2f8c4374a0d87576d6",
+  "input_sha256": {
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0026/alpha_005/spectral_energy/energy_0000.json": "c416e459072043295bb38af10a51b446536d64101af4b4f5f34905491d13c394",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0026/alpha_010/spectral_energy/energy_0000.json": "36ab4ab3b57ef0347e7d46c8d0b25481193d0b69771a554b93dc22de998d969b"
+  },
+  "pc_used": false,
+  "conclusion": "These two strengths have exactly matched initial noisy latent, next-clean prediction, normalized encoder input and full1023-value spectrum."
+}

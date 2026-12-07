@@ -1,0 +1,37 @@
+{
+  "created_at_utc": "2026-11-26T17:43:01.740170+00:00",
+  "diagnostics": {
+    "created_at_utc": "2026-11-26T17:42:14.354191+00:00",
+    "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0005/cogvideox/prompt_000_seed_42.mp4",
+    "sha256": "6ce83929f90a881437dbb1e98607d661ceda56f8e0dd8aeec5abfe785ff07184",
+    "generation_seconds": 287.65946988901123,
+    "mean_frame_difference": 12.599245071411133,
+    "pc_read": false,
+    "guidance_generated": false
+  },
+  "visual_review": {
+    "created_at_utc": "2026-11-26T17:43:01.739197+00:00",
+    "line_1based": 5,
+    "video_sha256": "6ce83929f90a881437dbb1e98607d661ceda56f8e0dd8aeec5abfe785ff07184",
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0005/cogvideox/review_pre_guidance.jpg",
+    "contact_sheet_sha256": "ce623b2c19a7540e7c30f10edb197723fee54feada4c8c6b0d3575d5e5d1bfe1",
+    "scope": "All49-frame baseline contact sheet before physical-guidance generation and this scene PC/SA",
+    "pc_sa_read": false,
+    "observed": [
+      "Wooden spoon repeatedly moves through the soup, with evolving liquid/ingredient surfaces.",
+      "Bubbles and rising steam remain visible; pot geometry is broadly stable.",
+      "Spoon handle extends outside the frame, so absence of a visible hand is not evidence of unsupported motion."
+    ],
+    "physics_classification": "No clear physical violation identified; provisional natural-baseline preservation case",
+    "prospective_guidance_review": [
+      "Preserve the repeated stirring action, evolving soup/bubbles/steam and pot/spoon identity.",
+      "Do not interpret suppression of liquid motion or steam as improved physical consistency.",
+      "Retain every fixed-batch condition regardless of scores."
+    ],
+    "limitations": [
+      "Contact-sheet inspection does not quantify fluid motion, viscosity or heat transfer.",
+      "Spoon shape changes can reflect viewing angle/occlusion; no definitive geometry failure assigned.",
+      "Assistant visual inspection, not independent expert physical validation or continuous playback."
+    ]
+  }
+}

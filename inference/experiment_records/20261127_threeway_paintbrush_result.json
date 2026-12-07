@@ -1,0 +1,133 @@
+{
+  "recorded_at_utc": "2026-11-26T21:47:08.806350+00:00",
+  "state": "complete_development_scene",
+  "line_1based": 8,
+  "conditions": [
+    {
+      "line_1based": 8,
+      "variant": "cogvideox",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0008/cogvideox/prompt_000_seed_42.mp4",
+      "sha256": "5780f237ead58c9e0f5118daa3237366cd3c569580feeccd8932ace276e14ea5",
+      "generation_seconds": 287.6789180620108,
+      "mean_frame_difference": 12.734960556030273,
+      "final_energy": -1653.3606969981909,
+      "final_energy_seconds": 136.75966759305447,
+      "pc": 0.5,
+      "sa": 0.59375,
+      "delta_pc_vs_baseline": 0.0,
+      "delta_sa_vs_baseline": 0.0,
+      "pc_fp32": 0.5,
+      "sa_fp32": 0.5926666259765625
+    },
+    {
+      "line_1based": 8,
+      "variant": "videorepa",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0008/videorepa/prompt_000_seed_42.mp4",
+      "sha256": "00399e92c5254185f263c834ff29d298c04fce8a696177ae289f106906d00c76",
+      "generation_seconds": 287.49511616909876,
+      "mean_frame_difference": 5.842462062835693,
+      "final_energy": -1606.189165638825,
+      "final_energy_seconds": 134.36623359005898,
+      "pc": 0.294921875,
+      "sa": 0.22265625,
+      "delta_pc_vs_baseline": -0.205078125,
+      "delta_sa_vs_baseline": -0.37109375,
+      "pc_fp32": 0.29421496391296387,
+      "sa_fp32": 0.22270014882087708
+    },
+    {
+      "line_1based": 8,
+      "variant": "physical_guidance",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0008/physical_guidance/prompt_000_seed_42.mp4",
+      "sha256": "d70f293f0033d5210e6879c1e3fe836641126fa2cbc1b9311526e9c817c5ee16",
+      "generation_seconds": 2625.387510556029,
+      "mean_frame_difference": 12.702590942382812,
+      "final_energy": -1685.4747097608988,
+      "final_energy_seconds": 136.02957829181105,
+      "pc": 0.53125,
+      "sa": 0.62109375,
+      "accepted_updates": 2,
+      "delta_pc_vs_baseline": 0.03125,
+      "delta_sa_vs_baseline": 0.02734375,
+      "pc_fp32": 0.531209409236908,
+      "sa_fp32": 0.622459352016449
+    }
+  ],
+  "delta_energy": -32.114012762707944,
+  "delta_pc": 0.03125,
+  "delta_sa": 0.02734375,
+  "delta_pc_fp32": 0.03120940923690796,
+  "delta_sa_fp32": 0.029792726039886475,
+  "guidance": {
+    "scheduled_steps": [
+      25,
+      30,
+      35,
+      40,
+      45
+    ],
+    "accepted_steps": [
+      30,
+      45
+    ],
+    "selected_signs": [
+      null,
+      1,
+      null,
+      null,
+      -1
+    ],
+    "native_prediction_checks": 5,
+    "all_exact_match": true,
+    "energy_seconds": 2076.271630752133,
+    "energy_fraction": 0.7908438744390922,
+    "generation_cost_ratio": 9.126103255123173
+  },
+  "visual_review": {
+    "created_at_utc": "2026-11-26T21:43:04.297626+00:00",
+    "line_1based": 8,
+    "variant": "physical_guidance",
+    "video_sha256": "d70f293f0033d5210e6879c1e3fe836641126fa2cbc1b9311526e9c817c5ee16",
+    "baseline_sha256": "5780f237ead58c9e0f5118daa3237366cd3c569580feeccd8932ace276e14ea5",
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0008/physical_guidance/review_artifacts_pre_pc/all_frames.jpg",
+    "contact_sheet_sha256": "6444ab1d10615c034b2dba6d8160914407fe4a82c5c21c1a2c5db70cd64096b4",
+    "native_detail": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0008/physical_guidance/review_artifacts_pre_pc/native_contact_detail.jpg",
+    "native_detail_sha256": "558b73ab736d92c69553ed1b6dcdfd17d7ca116e346a7b4389df7aca5262bc50",
+    "scope": "All49 baseline/guided frames plus guided native5/13/23/25/36/48 inspected before reading this scene PC/SA; method labels and earlier-scene scores known.",
+    "pc_sa_read": false,
+    "observed": [
+      "Brush contact, sweeping, lifting and bending bristles remain present, with elongated colored paint lines retained.",
+      "Broad brush/ferrule geometry and painting action are preserved with small local changes; no clear gross collapse or established physical repair.",
+      "Paint is already present at the opening; the requested blank starting canvas is not restored."
+    ],
+    "physics_verdict": "Broad painting action preserved; no established physical correction.",
+    "limitations": [
+      "Contact-sheet/native-still inspection is not continuous playback or independent expert assessment.",
+      "Blur and shallow focus limit fine contact/paint-transfer timing judgment.",
+      "Initial paint and incomplete prompt detail do not alone establish a physical-law violation."
+    ]
+  },
+  "comparison": {
+    "path": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0008/comparison.mp4",
+    "sha256": "9db418198b59e2301d0f244c5fc6db9df83a224129c439e74d1748b41db26ecd",
+    "stream": {
+      "width": 1728,
+      "height": 424,
+      "avg_frame_rate": "8/1",
+      "nb_frames": "49"
+    }
+  },
+  "verdict": "PC and SA increase, broad painting action preserved. No established visible physical correction; baseline was already broadly natural. Promising evaluator change in one development prompt, not independently validated improvement.",
+  "limitations": [
+    "One seed, one development prompt; no independent validation.",
+    "FP32 probabilities use the same BF16 model logits, not a new FP32 model evaluation.",
+    "Baseline and guidance PC logits differ by a0.125 no-logit change; significance is not established by this single evaluator result.",
+    "Lower final energy and higher PC in this scene do not establish a general causal energy-PC relationship."
+  ],
+  "input_sha256": {
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0008/summary.json": "8b57c0d34c08c8fd2e274582fd7744c233323c42e5f8cc0d373731e120c40de6",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0008/evaluation/videocon/scores.json": "fc33f74f67d4f14f90d8120e9fddb0af00c4207bcaba21b2a3234827003bd9d5",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0008/terminal_energy/summary.json": "98e913eb0c61fc6c1ecf4fb3804f79cdae89e7525b96ae4cc4ab6b12d99612c5",
+    "/home/jm.lim/VideoREPA/inference/experiment_records/20261127_paintbrush_guidance_pre_pc.json": "58afaedcf9d442842f619648e5c28163844d34488663cc4974944dea001fa545"
+  }
+}

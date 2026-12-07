@@ -1,0 +1,20 @@
+{
+  "recorded_at_utc": "2026-11-26T20:46:18.224751+00:00",
+  "line_1based": 8,
+  "prompt": "In a well-lit art studio, a paintbrush with soft, delicate bristles is poised above a blank canvas. The camera captures a smooth, sweeping motion as the bristles of the brush touch the canvas, leaving a streak of vibrant color. With each movement, the brush glides effortlessly, creating broad, fluid strokes that build the composition. The bristles, slightly splayed with color, continue to move across the canvas, adding layers of texture and depth to the artwork as the camera follows the painter's every stroke.",
+  "prompt_sha256": "af8f03786b536b225887e5d3d390bef453571f5837d1b269c3f7f91a208b1f19",
+  "timing": "Baseline generation in progress; no completed scene video or PC/SA inspected",
+  "manifest_at_recording_sha256": "d367f3bf16ce4e53fed10e7efb085c535057ca24706cbe59c5b408b7e0088e22",
+  "criteria": [
+    "Track brush motion, bristle/canvas contact, and paint marks appearing or extending near the contacted path.",
+    "Check brush/handle continuity and retention of painting motion across conditions.",
+    "Distinguish already painted canvas or missing detailed strokes from a demonstrated physical-law violation.",
+    "Do not label pre-existing paint, camera-revealed marks or occluded contact as spontaneous creation without temporal evidence.",
+    "Do not count freezing/removing the brush or suppressing marks as a repair."
+  ],
+  "limits": [
+    "A silent 49-frame clip cannot establish quantitative paint rheology, force or bristle elasticity.",
+    "Manual development review, not blind expert labels or a new generation/evaluation condition."
+  ],
+  "unchanged_protocol": true
+}

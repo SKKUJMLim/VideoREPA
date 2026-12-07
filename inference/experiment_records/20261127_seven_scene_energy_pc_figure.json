@@ -1,0 +1,15 @@
+{
+  "created_at_utc": "2026-11-26T19:46:12.974405+00:00",
+  "artifact_directory": "/home/jm.lim/VideoREPA/runs/5b-energy-revision-audit-20261126/paired_energy_pc_7scenes",
+  "figure_data_sha256": "7538b75ae54bac7b7d12f056b9c0536f6b2fd91ce7c91d81312b489a3a863ea9",
+  "render_source_sha256": "47edd53a8ac23d8350591176a63e4e7a1d4d14a5e2fdb51994258277ef66dcc0",
+  "visual_inspection": "PNG rendered and inspected; annotation overlaps corrected before sharing",
+  "n_development_prompts": 7,
+  "interpretation": "Final energy decrease and paired PC improvement are inconsistent across these seven scenes; causal or regression inference not attempted.",
+  "limitations": [
+    "n=7 development prompts at one generation seed; descriptive only.",
+    "No fitted regression, significance or causal attribution to final energy.",
+    "PC is used for independent post-generation evaluation only.",
+    "SA and prior visual reviews remain separate evidence; no established physical repair."
+  ]
+}

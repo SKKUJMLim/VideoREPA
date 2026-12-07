@@ -1,0 +1,270 @@
+{
+  "created_at_utc": "2026-11-27T00:11:18.188369+00:00",
+  "line_1based": 111,
+  "scope": "First nominal step25 from matched initial state; no scene PC/SA accessed.",
+  "cases": [
+    {
+      "variant": "alpha_005",
+      "strength": 0.005,
+      "nominal_energy": -2329.4008743707973,
+      "candidates": [
+        {
+          "sign": 1,
+          "energy": -2342.5171589559286,
+          "energy_decrease": 13.116284585131325,
+          "actual_relative_rms": 0.005113224033266306
+        },
+        {
+          "sign": -1,
+          "energy": -2325.1458637295527,
+          "energy_decrease": -4.255010641244553,
+          "actual_relative_rms": 0.005112697370350361
+        }
+      ],
+      "selected": 1,
+      "selected_decrease": 13.116284585131325,
+      "update": {
+        "kind": "update",
+        "step_index": 25,
+        "timestep": 499,
+        "estimate_timestep": 479,
+        "main_cfg_scale": 1.5212656935026643,
+        "estimate_cfg_scale": 1.7616373041094846,
+        "status": "applied",
+        "energy_before": -2329.4008743707973,
+        "energy_after": -2342.5171589559286,
+        "nominal": {
+          "energy": -2329.4008743707973,
+          "score": 2329.4008743707973,
+          "clean_prediction_sha256": "b7a8b5ac4961f1ace0676e9226ba03c66bece581a8e71a0d88751236e12e402b",
+          "energy_call": 0,
+          "energy_seconds": 138.1841250360012,
+          "evaluation_seconds": 155.54353684186935
+        },
+        "attempts": [
+          {
+            "sign": 1,
+            "energy": -2342.5171589559286,
+            "score": 2342.5171589559286,
+            "clean_prediction_sha256": "54fdfe6da310b3859ab21d649add1874539cd5fcd28efe836b8eb472eefadc82",
+            "energy_call": 1,
+            "energy_seconds": 137.80026364303194,
+            "evaluation_seconds": 157.04759182501584,
+            "relative_update_rms": 0.005113224033266306
+          },
+          {
+            "sign": -1,
+            "energy": -2325.1458637295527,
+            "score": 2325.1458637295527,
+            "clean_prediction_sha256": "282598f9e9837e42aa06833ed18bd42a22e500c92772c2aabdbffcaa07ef761e",
+            "energy_call": 2,
+            "energy_seconds": 134.50838244520128,
+            "evaluation_seconds": 153.29983443696983,
+            "relative_update_rms": 0.005112697370350361
+          }
+        ],
+        "selected_sign": 1,
+        "relative_update_rms": 0.005113224033266306,
+        "proposal": "Same normalized main epsilon CFG residual and noisy-latent RMS as rollout pilot",
+        "auxiliary_denoiser_calls": 3,
+        "rollout_steps": 0,
+        "main_history_unchanged": true,
+        "energy_scope": "Current clean estimate only; no guarantee of lower final-video energy",
+        "seconds": 465.91053246404044
+      },
+      "next_prediction_check": {
+        "kind": "next_prediction_verification",
+        "step_index": 26,
+        "status": "verified",
+        "exact_clean_prediction_match": true,
+        "expected": "54fdfe6da310b3859ab21d649add1874539cd5fcd28efe836b8eb472eefadc82",
+        "actual": "54fdfe6da310b3859ab21d649add1874539cd5fcd28efe836b8eb472eefadc82"
+      },
+      "source_guidance_log": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0111/alpha_005/guidance_prompt_000_seed_42.jsonl",
+      "source_prefix_lines": 2,
+      "source_prefix_sha256": "253b09ffe26dc2d02276d20d663439b51c68e8b84549ae814f36eaf2c70de99f"
+    },
+    {
+      "variant": "alpha_010",
+      "strength": 0.01,
+      "nominal_energy": -2329.4008743707973,
+      "candidates": [
+        {
+          "sign": 1,
+          "energy": -2377.7532650525955,
+          "energy_decrease": 48.35239068179817,
+          "actual_relative_rms": 0.010205114260315895
+        },
+        {
+          "sign": -1,
+          "energy": -2347.0548742312467,
+          "energy_decrease": 17.653999860449403,
+          "actual_relative_rms": 0.010205683298408985
+        }
+      ],
+      "selected": 1,
+      "selected_decrease": 48.35239068179817,
+      "update": {
+        "kind": "update",
+        "step_index": 25,
+        "timestep": 499,
+        "estimate_timestep": 479,
+        "main_cfg_scale": 1.5212656935026643,
+        "estimate_cfg_scale": 1.7616373041094846,
+        "status": "applied",
+        "energy_before": -2329.4008743707973,
+        "energy_after": -2377.7532650525955,
+        "nominal": {
+          "energy": -2329.4008743707973,
+          "score": 2329.4008743707973,
+          "clean_prediction_sha256": "b7a8b5ac4961f1ace0676e9226ba03c66bece581a8e71a0d88751236e12e402b",
+          "energy_call": 0,
+          "energy_seconds": 141.2173475290183,
+          "evaluation_seconds": 158.63505696109496
+        },
+        "attempts": [
+          {
+            "sign": 1,
+            "energy": -2377.7532650525955,
+            "score": 2377.7532650525955,
+            "clean_prediction_sha256": "207326d72a5bd28dc027b86527a70f46165c26964643e6ce537c75713c35e920",
+            "energy_call": 1,
+            "energy_seconds": 139.73472894495353,
+            "evaluation_seconds": 160.18618539604358,
+            "relative_update_rms": 0.010205114260315895
+          },
+          {
+            "sign": -1,
+            "energy": -2347.0548742312467,
+            "score": 2347.0548742312467,
+            "clean_prediction_sha256": "0c3380b69f227045380252c4948f86d7c19c8daeedf553058f4f3b3083213e5b",
+            "energy_call": 2,
+            "energy_seconds": 137.55714939301834,
+            "evaluation_seconds": 156.5259924759157,
+            "relative_update_rms": 0.010205683298408985
+          }
+        ],
+        "selected_sign": 1,
+        "relative_update_rms": 0.010205114260315895,
+        "proposal": "Same normalized main epsilon CFG residual and noisy-latent RMS as rollout pilot",
+        "auxiliary_denoiser_calls": 3,
+        "rollout_steps": 0,
+        "main_history_unchanged": true,
+        "energy_scope": "Current clean estimate only; no guarantee of lower final-video energy",
+        "seconds": 475.3639019029215
+      },
+      "next_prediction_check": {
+        "kind": "next_prediction_verification",
+        "step_index": 26,
+        "status": "verified",
+        "exact_clean_prediction_match": true,
+        "expected": "207326d72a5bd28dc027b86527a70f46165c26964643e6ce537c75713c35e920",
+        "actual": "207326d72a5bd28dc027b86527a70f46165c26964643e6ce537c75713c35e920"
+      },
+      "source_guidance_log": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0111/alpha_010/guidance_prompt_000_seed_42.jsonl",
+      "source_prefix_lines": 2,
+      "source_prefix_sha256": "46e96d79cba461f57454cc04366fec61a0b86ed96fee6b60e6120995540e2d0b"
+    },
+    {
+      "variant": "alpha_020",
+      "strength": 0.02,
+      "nominal_energy": -2329.4008743707973,
+      "candidates": [
+        {
+          "sign": 1,
+          "energy": -2362.261799141308,
+          "energy_decrease": 32.86092477051079,
+          "actual_relative_rms": 0.02017146348953247
+        },
+        {
+          "sign": -1,
+          "energy": -2374.7265464898587,
+          "energy_decrease": 45.32567211906144,
+          "actual_relative_rms": 0.02017195150256157
+        }
+      ],
+      "selected": -1,
+      "selected_decrease": 45.32567211906144,
+      "update": {
+        "kind": "update",
+        "step_index": 25,
+        "timestep": 499,
+        "estimate_timestep": 479,
+        "main_cfg_scale": 1.5212656935026643,
+        "estimate_cfg_scale": 1.7616373041094846,
+        "status": "applied",
+        "energy_before": -2329.4008743707973,
+        "energy_after": -2374.7265464898587,
+        "nominal": {
+          "energy": -2329.4008743707973,
+          "score": 2329.4008743707973,
+          "clean_prediction_sha256": "b7a8b5ac4961f1ace0676e9226ba03c66bece581a8e71a0d88751236e12e402b",
+          "energy_call": 0,
+          "energy_seconds": 138.28438556799665,
+          "evaluation_seconds": 155.86917617497966
+        },
+        "attempts": [
+          {
+            "sign": 1,
+            "energy": -2362.261799141308,
+            "score": 2362.261799141308,
+            "clean_prediction_sha256": "f8f18acee05779243c1b6fb4d8d976f341b8d6acf9f098198b144e42ccd35c89",
+            "energy_call": 1,
+            "energy_seconds": 140.04985643085092,
+            "evaluation_seconds": 160.08000916498713,
+            "relative_update_rms": 0.02017146348953247
+          },
+          {
+            "sign": -1,
+            "energy": -2374.7265464898587,
+            "score": 2374.7265464898587,
+            "clean_prediction_sha256": "eb6acf80d2c88de4fe43b46f25b19e69bd093729ef0cebfd661b71f4ec26317a",
+            "energy_call": 2,
+            "energy_seconds": 137.68988355994225,
+            "evaluation_seconds": 155.1558554340154,
+            "relative_update_rms": 0.02017195150256157
+          }
+        ],
+        "selected_sign": -1,
+        "relative_update_rms": 0.02017195150256157,
+        "proposal": "Same normalized main epsilon CFG residual and noisy-latent RMS as rollout pilot",
+        "auxiliary_denoiser_calls": 3,
+        "rollout_steps": 0,
+        "main_history_unchanged": true,
+        "energy_scope": "Current clean estimate only; no guarantee of lower final-video energy",
+        "seconds": 471.1222730600275
+      },
+      "next_prediction_check": {
+        "kind": "next_prediction_verification",
+        "step_index": 26,
+        "status": "verified",
+        "exact_clean_prediction_match": true,
+        "expected": "eb6acf80d2c88de4fe43b46f25b19e69bd093729ef0cebfd661b71f4ec26317a",
+        "actual": "eb6acf80d2c88de4fe43b46f25b19e69bd093729ef0cebfd661b71f4ec26317a"
+      },
+      "source_guidance_log": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0111/alpha_020/guidance_prompt_000_seed_42.jsonl",
+      "source_prefix_lines": 2,
+      "source_prefix_sha256": "8a1c539683cea056402d55c9cf3ec8ac548df38b800f8d29f9cd4b241f3728b3"
+    }
+  ],
+  "input_files_sha256": {
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0111/alpha_005/spectral_energy/energy_0000.json": "aa525b5736c204ecadb64a7f577545753b062b058a3eda428c2edd4ba81d911c",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0111/alpha_005/spectral_energy/energy_0001.json": "f38f15afeb0f013faf5fde0c0c617762eabecfaadbf4583bede1dab7f3e00060",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0111/alpha_005/spectral_energy/energy_0002.json": "2c8eff6cc82df94059c5f73c87742dcb6d2a5a47ba6d9cd0df1eb97d8e5a505c",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0111/alpha_010/spectral_energy/energy_0000.json": "2f6593265f88f3b6a9e5a270c184abf60496f366b8bb442d63c06d6e84a38ee2",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0111/alpha_010/spectral_energy/energy_0001.json": "9289cc20781b683cbdcc8d65bb36f39373311b08aab647231557f0552ff56a59",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0111/alpha_010/spectral_energy/energy_0002.json": "f97332ae85ebc216a1b8140e028604929241c7a4674a901972a158d6c59e6538",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0111/alpha_020/spectral_energy/energy_0000.json": "345410c882f24725251ee083fc25902f9255d3955b5326904be920ff07b038e6",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0111/alpha_020/spectral_energy/energy_0001.json": "19d27e98138dd26159f8fc9a08469e2cdc32d11d5da493dba03bc9d101d98790",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0111/alpha_020/spectral_energy/energy_0002.json": "78dbc43a02a3682bb65f022b4569eebfd877142d2b5e7b19f373a31daa4ca06f",
+    "/home/jm.lim/VideoREPA/inference/experiment_records/20261127_hammer_initial_three_strength_parity.json": "fae4530e0b67d739b830f0a31bfe68a1eff34e50878b1fa5d631886fc7ca1ddb"
+  },
+  "interpretation": "0.5% and1% select positive;2% selects negative. Best tested decrease is48.3524 at1%, versus45.3257 at2%; larger nominal step does not monotonically improve this local objective. All three choices match the next actual clean prediction.",
+  "limitations": [
+    "Three finite endpoints per sign along one CFG-residual direction, not an exact derivative or complete line search.",
+    "Post-cast BF16 endpoints and nonlinear clean decoding/encoder energy complicate smooth curvature inference.",
+    "One initial timestep of one development prompt; no general strength recommendation or final PC/physics prediction.",
+    "The two completed lower-strength videos have not established insertion repair;2% final output remains pending.",
+    "Only immutable candidate files and recorded trace prefixes are hashed; active log may subsequently append."
+  ]
+}

@@ -1,0 +1,13 @@
+# Isolated runtime shared by CogVideo and the VideoREPA compatibility entrypoint.
+# Versions meet CogVideo's checked-in minimum requirements; historical runtime
+# was not recorded. Do not install into T2V_cogvideox / T2V_wan21 / T2V_videocon.
+torch==2.8.0+cu128
+torchvision==0.23.0+cu128
+diffusers==0.35.2
+transformers==4.57.1
+accelerate==1.11.0
+numpy==1.26.0
+sentencepiece==0.2.1
+imageio==2.37.0
+imageio-ffmpeg==0.6.0
+protobuf==5.29.5

@@ -1,0 +1,64 @@
+{
+  "state": "started_not_complete",
+  "request": "Generate full CogVideoX + five-step guidance dataset",
+  "batch": "/home/jm.lim/VideoREPA/runs/5b-perturbation-guide5-full-gpu3-20261130",
+  "tmux": "perturbation-guide5-full-gpu3-20261130",
+  "physical_gpu": 3,
+  "total_videos": 342,
+  "reused_videos": 8,
+  "new_videos": 334,
+  "excluded_lines": [
+    135,
+    322
+  ],
+  "guidance_steps_zero_based": [
+    25,
+    30,
+    35,
+    40,
+    45
+  ],
+  "strength": 0.01,
+  "epsilon": 0.01,
+  "probes": 4,
+  "probe_seed": 20261127,
+  "generation_seed": 42,
+  "minimum_relative_energy_decrease": 0.01,
+  "settings": "CogVideoX-5B BF16/DPM50/DynamicCFG6;49frames720x4808fps;model offload;TF32 disabled",
+  "checks": {
+    "existing_sampler_scorer_tests_passed": 9,
+    "reuse_validation_passed": 8,
+    "wrong_strength_rejected": true,
+    "wrong_dynamic_cfg_rejected": true,
+    "missing_output_admitted": true,
+    "source_protocol_hashes_verified": true,
+    "previous_native_preflight": "passed; frozen implementation unchanged"
+  },
+  "outputs": [
+    "guide5/prompt_000_seed_42.mp4",
+    "guide5/guidance_prompt_000_seed_42.jsonl",
+    "guide5/perturbation_energy/energy_*.json",
+    "terminal_energy/summary.json",
+    "comparison.mp4",
+    "videos.csv",
+    "status.json"
+  ],
+  "reserved_policy": "Generate reserved10 outputs as requested for full dataset; no PC/SA scoring, viewing or tuning.",
+  "automatic_research_continuation": false,
+  "resume_command": "T2V_cogvideox/bin/python inference/scripts/run_perturbation_full_gpu3.py run --output runs/5b-perturbation-guide5-full-gpu3-20261130",
+  "experiment_sha256": "8519e13a6b77ca0ac6433dd27fca7998ad275b0fd3fc561337d55fa87eb99bbb",
+  "startup_status": {
+    "state": "running",
+    "physical_gpu": 3,
+    "total_videos": 342,
+    "completed_videos": 8,
+    "reused_videos": 8,
+    "new_completed_videos": 0,
+    "completed_comparisons": 1,
+    "child_pid": 1859266,
+    "active_line": 1,
+    "phase": "generation",
+    "updated_at_utc": "2026-11-30T02:27:12.507806+00:00",
+    "active_log": "/home/jm.lim/VideoREPA/runs/5b-perturbation-guide5-full-gpu3-20261130/line_0001/guide5.log"
+  }
+}

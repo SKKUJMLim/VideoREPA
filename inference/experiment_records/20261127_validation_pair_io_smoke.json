@@ -1,0 +1,48 @@
+{
+  "created_at_utc": "2026-11-26T20:15:10.463437+00:00",
+  "state": "CPU retained-development pair I/O integration passed",
+  "source_scene": 26,
+  "source_conditions": [
+    "baseline",
+    "alpha_005"
+  ],
+  "scope": "Shared two-condition evaluation-input/summarization path used by validation; no GPU generation/scoring or heldout output access",
+  "result": {
+    "conditions": 2,
+    "score_records": 4,
+    "accepted_updates": 3,
+    "exact_equality_checked": [
+      "PC/SA/BF16-logit FP32 probabilities and paired deltas",
+      "generation seconds",
+      "frame change",
+      "pixel MAE",
+      "prompt/caption mapping",
+      "video hash and matched generation settings"
+    ],
+    "paired_video": {
+      "width": 1152,
+      "height": 424,
+      "avg_frame_rate": "8/1",
+      "nb_frames": "49"
+    },
+    "all_frame_sheets": 2,
+    "temporary_outputs_removed_on_exit": true
+  },
+  "input_sha256": {
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0026/summary.json": "b07819774e0236507b943d5901823015c81ab4e479477acd318cdb88a1c07450",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0026/evaluation/videocon/scores.json": "e8bc217bf7ff6dbf03f91385c42d8dbad2ac27592bee55359ad9d86f5e246b6c",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0026/terminal_energy/summary.json": "37c390408d9fa85a3e97b699d3cbd3ba54bade79ed005f6830e1d6968459c2c9",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/alpha_005.json": "f034727870ad69084c1e3b1fdc16bde02f8c55e105d91008cb632a90334d5e92",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0026/baseline/manifest.json": "991f4c44da32db80a8ee0886fc7f7ca7aeaa40d983f3eaea71b329d17b9c5ef2",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0026/alpha_005/manifest.json": "7e32820cfc60c2cf2cca5bab4fcb8c588402e87c50850b7e6bbc0ce447f91887"
+  },
+  "source_sha256": {
+    "inference/scripts/run_energy_validation_gpu3.py": "8229e98cad7db7f6f25534303a7141787fa5d573af5d399720c827763ccf1fb9",
+    "inference/scripts/run_energy_followup_gpu3.py": "792e8c7934dde78457c463a97d376aa4e4cc7bcd114bf16867784231cac22997"
+  },
+  "limitations": [
+    "Reused completed development measurements; not a new intervention or independent validation result.",
+    "Full GPU entrypoint, admission with real completed development and new projected/regularized videos remain untested.",
+    "No global method/strength selection or batch launch."
+  ]
+}

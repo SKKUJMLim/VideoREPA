@@ -1,0 +1,136 @@
+{
+  "recorded_at_utc": "2026-11-26T20:45:21.197380+00:00",
+  "state": "complete_development_scene",
+  "line_1based": 7,
+  "conditions": [
+    {
+      "line_1based": 7,
+      "variant": "cogvideox",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0007/cogvideox/prompt_000_seed_42.mp4",
+      "sha256": "35758d9674414db415384f95d0aef9195ca852bf936d009e78adf621c93e1bde",
+      "generation_seconds": 289.0301093168091,
+      "mean_frame_difference": 7.160092830657959,
+      "final_energy": -639.9420763067303,
+      "final_energy_seconds": 137.85872995085083,
+      "pc": 0.294921875,
+      "sa": 0.119140625,
+      "delta_pc_vs_baseline": 0.0,
+      "delta_sa_vs_baseline": 0.0,
+      "pc_fp32": 0.29421496391296387,
+      "sa_fp32": 0.11920291930437088
+    },
+    {
+      "line_1based": 7,
+      "variant": "videorepa",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0007/videorepa/prompt_000_seed_42.mp4",
+      "sha256": "502a0045c5c3ded9736fb194136835132f79740fe4c0a7fdd9234d9a45500676",
+      "generation_seconds": 287.6024421721231,
+      "mean_frame_difference": 7.350294589996338,
+      "final_energy": -702.3482012484856,
+      "final_energy_seconds": 134.35030340100639,
+      "pc": 0.2021484375,
+      "sa": 0.2451171875,
+      "delta_pc_vs_baseline": -0.0927734375,
+      "delta_sa_vs_baseline": 0.1259765625,
+      "pc_fp32": 0.2018132209777832,
+      "sa_fp32": 0.24508501589298248
+    },
+    {
+      "line_1based": 7,
+      "variant": "physical_guidance",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0007/physical_guidance/prompt_000_seed_42.mp4",
+      "sha256": "42004945299da99c26955c2e69df47af5cd2bae7969a174645a6b4d58a3cccb7",
+      "generation_seconds": 2616.494641616009,
+      "mean_frame_difference": 7.270981788635254,
+      "final_energy": -559.2945920917082,
+      "final_energy_seconds": 133.26973731303588,
+      "pc": 0.294921875,
+      "sa": 0.0849609375,
+      "accepted_updates": 4,
+      "delta_pc_vs_baseline": 0.0,
+      "delta_sa_vs_baseline": -0.0341796875,
+      "pc_fp32": 0.29421496391296387,
+      "sa_fp32": 0.08509904146194458
+    }
+  ],
+  "delta_energy": 80.64748421502213,
+  "delta_pc": 0.0,
+  "delta_sa": -0.0341796875,
+  "delta_pc_fp32": 0.0,
+  "delta_sa_fp32": -0.0341038778424263,
+  "guidance": {
+    "scheduled_steps": [
+      25,
+      30,
+      35,
+      40,
+      45
+    ],
+    "accepted_steps": [
+      25,
+      30,
+      40,
+      45
+    ],
+    "selected_signs": [
+      -1,
+      1,
+      null,
+      -1,
+      1
+    ],
+    "native_prediction_checks": 5,
+    "all_exact_match": true,
+    "energy_seconds": 2055.039848442888,
+    "energy_fraction": 0.785417182117234,
+    "generation_cost_ratio": 9.052671528930713
+  },
+  "visual_review": {
+    "created_at_utc": "2026-11-26T20:37:46.459911+00:00",
+    "line_1based": 7,
+    "variant": "physical_guidance",
+    "video_sha256": "42004945299da99c26955c2e69df47af5cd2bae7969a174645a6b4d58a3cccb7",
+    "baseline_sha256": "35758d9674414db415384f95d0aef9195ca852bf936d009e78adf621c93e1bde",
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0007/physical_guidance/review_artifacts_pre_pc/all_frames.jpg",
+    "contact_sheet_sha256": "b28193298c9da0d5b4e337450dbc562f327bd68cbfa3ec2d4f82b7b95a09778b",
+    "native_detail": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0007/physical_guidance/review_artifacts_pre_pc/native_rinse_detail.jpg",
+    "native_detail_sha256": "e0792f02900d32714e88c76e06a27335ade6bd534a556ce61a820a6ea16d21ed",
+    "scope": "All49 baseline/guided frames and guided native0/12/24/36/42/48 reviewed before reading this scene PC/SA; labels and other-scene scores known",
+    "pc_sa_read": false,
+    "observed": [
+      "Hand-held pink/blue sponge repositioning, running water and evolving foam remain present across baseline and guidance.",
+      "Broad hand/sponge/faucet geometry is retained, with small local water/foam/appearance differences and no clear gross collapse.",
+      "A separate strong squeeze releasing thick lather is not clearly established; the sponge remains substantially rectangular.",
+      "A fully foam-free endpoint or clear drain swirl is not established; visible foam persists."
+    ],
+    "physics_verdict": "Broad rinsing action preserved, no established physical repair or restored detailed event completion.",
+    "limitations": [
+      "Contact-sheet/native-still inspection is not continuous playback or independent expert assessment.",
+      "No quantitative hand pressure, deformation or water transport measurement.",
+      "Incomplete requested events do not alone establish physical-law violation."
+    ]
+  },
+  "comparison": {
+    "path": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0007/comparison.mp4",
+    "sha256": "e212c99e79db1be090f1799049bbcd84a4b10344d09ecb3847a2a99e8608b69b",
+    "stream": {
+      "width": 1728,
+      "height": 424,
+      "avg_frame_rate": "8/1",
+      "nb_frames": "49"
+    }
+  },
+  "verdict": "PC unchanged and SA declines; no established physical correction or detailed-action restoration. Failed improvement with broad rinsing motion preserved.",
+  "limitations": [
+    "One seed, one development prompt; no independent validation.",
+    "FP32 probabilities use the same BF16 model logits, not a new FP32 model evaluation.",
+    "Local clean-estimate energy reductions do not imply final-video energy reduction.",
+    "Final-versus-clean energy differences may include trajectory, dtype/preprocessing and compression effects; causes not isolated."
+  ],
+  "input_sha256": {
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0007/summary.json": "f636d23e73578104c4e128531057a390242754f6e7f9b65f7318ebeb69372d7c",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0007/evaluation/videocon/scores.json": "fc3815ef4b15196b6321ca858b8d10740a528ac01ce0a9b557ab150ecebcb5f8",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0007/terminal_energy/summary.json": "6e052a331073ee15a48246546d67cf4f1caa17d3e9b276db1488ba0060717bfe",
+    "/home/jm.lim/VideoREPA/inference/experiment_records/20261127_sponge_guidance_pre_pc.json": "abe7cf87b7090c7050402605eec46e3e623b5ef16f88720d1412992ad790e9b4"
+  }
+}

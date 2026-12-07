@@ -1,0 +1,117 @@
+{
+  "created_at_utc": "2026-11-26T19:35:15.493997+00:00",
+  "artifacts": {
+    "created_at_utc": "2026-11-26T19:34:07.505122+00:00",
+    "source": {
+      "manifest": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0006/physical_guidance/manifest.json",
+      "manifest_sha256": "6d9d5060ac39f9c9a882cf185e1c369b6c2c8cb0cbec805e75890e0b76be7e22",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0006/physical_guidance/prompt_000_seed_42.mp4",
+      "video_sha256": "14ad771b6119551cb645ae0dfb8451b0ecf5c5090c57bc301dcde7730393b6cf",
+      "method": "jepa-clean",
+      "seed": 42,
+      "prompt": "In a bustling kitchen, a golden-brown pancake sizzles on a hot griddle. The camera focuses on a shiny metal pancake turner as it slides effortlessly beneath the pancake, its smooth surface catching the light. With a swift, controlled motion, the pancake turner lifts the pancake into the air, flipping it gracefully. The pancake flips over, its other side now golden and perfectly cooked. The griddle hisses slightly as the pancake lands, continuing to cook as the turner retreats, leaving behind a flawless, perfectly cooked pancake.",
+      "generation_seconds": 2634.7646212917753,
+      "stream": {
+        "width": 720,
+        "height": 480,
+        "avg_frame_rate": "8/1",
+        "nb_frames": "49"
+      }
+    },
+    "baseline": {
+      "manifest": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0006/cogvideox/manifest.json",
+      "manifest_sha256": "311272bee2884300fbe864c22a3811e3a42b6baacc5734fdb40b1a8695e23434",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0006/cogvideox/prompt_000_seed_42.mp4",
+      "video_sha256": "1fa2a333c3651cd456913554b1e59916a979017c652973f5df33863084b6e9a8",
+      "method": "original_cogvideox_5b",
+      "seed": 42,
+      "prompt": "In a bustling kitchen, a golden-brown pancake sizzles on a hot griddle. The camera focuses on a shiny metal pancake turner as it slides effortlessly beneath the pancake, its smooth surface catching the light. With a swift, controlled motion, the pancake turner lifts the pancake into the air, flipping it gracefully. The pancake flips over, its other side now golden and perfectly cooked. The griddle hisses slightly as the pancake lands, continuing to cook as the turner retreats, leaving behind a flawless, perfectly cooked pancake.",
+      "generation_seconds": 286.89981671003625,
+      "stream": {
+        "width": 720,
+        "height": 480,
+        "avg_frame_rate": "8/1",
+        "nb_frames": "49"
+      }
+    },
+    "diagnostics": {
+      "mean_frame_difference": 5.679922103881836,
+      "pixel_mae_vs_baseline": 2.09521222114563,
+      "baseline_mean_frame_difference": 5.697780132293701
+    },
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0006/physical_guidance/review_artifacts_pre_pc/all_frames.jpg",
+    "contact_sheet_sha256": "7010106657cb3c0c27b585db1c9a7b2992f472ddbaf1ac9a0ee8a151e05c5847",
+    "script_sha256": "0a819d91d7c8094d84a58d55d8182d1fb05b21c0b5290ce87c95626b143fd9bd",
+    "pc_sa_read_by_this_tool": false,
+    "visual_review": "pending; artifact generation does not constitute visual inspection",
+    "limitations": [
+      "Pixel/motion statistics do not measure physical correctness.",
+      "These checks do not replace the frozen experiment protocol audit.",
+      "Model changes can change composition despite shared prompt/seed.",
+      "No claim that the reviewer is blinded or that scoring has not occurred."
+    ]
+  },
+  "visual_review": {
+    "created_at_utc": "2026-11-26T19:34:52.033694+00:00",
+    "line_1based": 6,
+    "variant": "physical_guidance",
+    "video_sha256": "14ad771b6119551cb645ae0dfb8451b0ecf5c5090c57bc301dcde7730393b6cf",
+    "baseline_sha256": "1fa2a333c3651cd456913554b1e59916a979017c652973f5df33863084b6e9a8",
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0006/physical_guidance/review_artifacts_pre_pc/all_frames.jpg",
+    "contact_sheet_sha256": "7010106657cb3c0c27b585db1c9a7b2992f472ddbaf1ac9a0ee8a151e05c5847",
+    "native_detail": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0006/physical_guidance/review_artifacts_pre_pc/native_action_detail.jpg",
+    "native_detail_sha256": "801a6cfad18aabadb02632f0240b7206c9c6a16fbed7aee42ff77a76bfa3281b",
+    "scope": "All49 baseline/guided frames and guided native frames0/6/12/18/30/39 reviewed before this scene PC/SA; method labels and other-scene results known",
+    "pc_sa_read": false,
+    "observed": [
+      "Two pancake-like layers are already present at frame0 in both baseline and guidance.",
+      "The upper browned pancake rises on the turner and exits the upper/right view; the lower pale layer remains on the griddle.",
+      "No visible completed flip and return landing of the lifted pancake is established.",
+      "Broad lifting/exit motion is retained, with small local appearance differences and no established action restoration or gross collapse."
+    ],
+    "physics_verdict": "Incomplete/ambiguous requested action persists; no established physical repair.",
+    "limitations": [
+      "Offscreen motion cannot be judged; missing visible landing is not proof of a physical-law violation.",
+      "Two initial layers are not evidence of spontaneous object duplication.",
+      "Contact sheets are not continuous playback or independent expert assessment.",
+      "Pixel differences and energy descent do not measure physical correctness."
+    ]
+  },
+  "guidance": {
+    "scheduled_steps": [
+      25,
+      30,
+      35,
+      40,
+      45
+    ],
+    "accepted_steps": [
+      25,
+      30,
+      35
+    ],
+    "selected_signs": [
+      -1,
+      -1,
+      1,
+      null,
+      null
+    ],
+    "native_prediction_checks": 5,
+    "all_exact_match": true,
+    "energy_seconds": 2076.845499188872,
+    "energy_fraction": 0.788247072397167,
+    "generation_cost_ratio": 9.183570249383177
+  },
+  "comparison": {
+    "path": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0006/baseline_vs_guidance_pre_pc.mp4",
+    "sha256": "a6e6f5afc562d2b0b7fe7529082c1fc7aae5f10de6b14b9cd9dc38a911be9877",
+    "stream": {
+      "width": 1152,
+      "height": 424,
+      "avg_frame_rate": "8/1",
+      "nb_frames": "49"
+    }
+  },
+  "pc_sa": "pending; do not infer PC from energy or pixel changes"
+}

@@ -1,0 +1,17 @@
+{
+  "recorded_at_utc": "2026-11-26T15:02:36.243179+00:00",
+  "state": "verified",
+  "checks": {
+    "input_sha256": true,
+    "video_sha256": true,
+    "energy_density": true,
+    "singular_values": true
+  },
+  "energy": 146.511378694841,
+  "effective_dimension": 1023,
+  "sources": {
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/terminal_energy/alpha_010.json": "344e50b3e9983f2d5ba3d8dff95331eeccf92c61906f820bba8a652b8c5889bf",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0032/terminal_energy/physical_guidance.json": "4e3e75dd0225a04ea985b40bc231395ddc96d6cefcd42b805c7ba2900265081c"
+  },
+  "scope": "Independent final MP4 full-spectrum evaluations on physical GPUs0 and3 match exactly; same prompt/seed/video, not independent physical-generalization evidence."
+}

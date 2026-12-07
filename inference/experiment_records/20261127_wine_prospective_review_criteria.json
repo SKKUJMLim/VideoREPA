@@ -1,0 +1,20 @@
+{
+  "recorded_at_utc": "2026-11-26T22:48:49.510119+00:00",
+  "line_1based": 10,
+  "prompt": "In a dimly lit dining room, a bottle of red wine is gently tilted over a delicate wine glass. The camera captures the smooth, steady stream of deep red wine flowing from the bottle into the glass, the liquid catching the light as it fills the glass. The wine swirls gently, filling the glass halfway, its rich color contrasting against the crystal-clear glass. As the wine settles, the camera lingers on the glass, showcasing the elegant movement of the liquid and the anticipation of the upcoming taste.",
+  "prompt_sha256": "5afa9ccb37a1e503737f9c21aea03451cc0304bae1f1684c7418ee1d10916dba",
+  "timing": "Current baseline generation running; no completed current line10 video or scores read. Prior research and method labels known; not blinded or independent validation.",
+  "manifest_at_recording_sha256": "1a183f67c6cbac0076baffa26827646e31ec97819a40c1f5aef067f2ace6c639",
+  "criteria": [
+    "Track bottle opening/stream continuity, arrival of liquid in glass and visible surface/fill-level response.",
+    "Check broad bottle/glass geometry and retention of pouring/swirl motion.",
+    "Distinguish refracted/reflected color, occluded liquid surfaces and camera movement from unsupported creation/disappearance or leakage.",
+    "Exact half-full endpoint or final settling is a prompt detail; absence alone is not a physical-law violation.",
+    "Do not count suppressing the stream, freezing the liquid or hiding the glass as physical repair."
+  ],
+  "limits": [
+    "No calibrated volume, pressure, flow-rate or quantitative mass-conservation claim from this view.",
+    "Manual development review, no new generation/evaluation condition or candidate selection by PC."
+  ],
+  "unchanged_protocol": true
+}

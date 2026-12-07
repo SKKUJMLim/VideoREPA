@@ -1,0 +1,119 @@
+{
+  "state": "gpu0_only_generation",
+  "started_at_utc": "2026-12-03T05:45:33.436923+00:00",
+  "batch": "/home/jm.lim/VideoREPA/runs/5b-st-jepa-score-full-20261203",
+  "tmux_session": "st-jepa-gpu0-only-20261204",
+  "method_version": "normalized-st-jepa-score-v1",
+  "protocol_sha256": "8f98af4ec0502e93db1e645584edb20807ea639a33e7489b5713eb20492e4886",
+  "physical_gpus": [
+    0
+  ],
+  "videos_to_generate": 342,
+  "prompts_to_evaluate": 332,
+  "reserved_lines": [
+    65,
+    69,
+    73,
+    100,
+    103,
+    126,
+    150,
+    173,
+    224,
+    341
+  ],
+  "excluded_lines": [
+    135,
+    322
+  ],
+  "generation_seed": 42,
+  "physics": {
+    "version": "normalized-st-jepa-score-v1",
+    "motivation": "Physically plausible videos may align with the pretrained spatiotemporal manifold; extract an implicit density proxy without training data. Neither exact density nor full spectrum recovery is claimed.",
+    "feature": "Spatial mean, temporal concatenation divided by sqrt(Tprime); whole-input derivatives",
+    "energy": "-logdet(Q.T Q + epsilon I)/(2K)",
+    "k": 8,
+    "probe_seed": 20261203,
+    "independent_evaluation_probe_seed": 20261204,
+    "perturbation_rms": 0.01,
+    "delta": ".01*sqrt(input_numel)",
+    "epsilon": 1e-06,
+    "probe_norm": "unit L2; fixed CPU Gaussian RNG, same across clips/steps/GPUs",
+    "steps": [
+      25,
+      30,
+      35,
+      40,
+      45
+    ],
+    "timing": "Before native DPM update at given zero-based step",
+    "strength": 0.01,
+    "gradient_eta": 1e-08,
+    "encoder_dtype": "float32",
+    "guidance_vae_dtype": "float32 restored to bfloat16 for baseline operations",
+    "gram_dtype": "float64",
+    "memory_strategy": "Exact custom VJP per causal decoder chunk with native per-resnet recomputation, CPU cache boundaries and unpinned CPU saved activations during branch backward; encoder weights offloaded during VAE backward; shared host-memory lock across GPUs",
+    "timing_note": "VAE backward timer includes shared-memory-lock waiting; peak memory is cumulative process peak",
+    "gradient": "Cholesky solve dE/dQ=-Q A^-1/K; sequential branch recomputation; accumulate input gradient then VAE backward",
+    "scheduler": "Native DPM sample-prediction branch on private config copy; exact corrected clean returned as multistep history",
+    "spectrum": "Eigenvalues, normalized distribution, trace, condition, epsilon ratio; logdet split Klog(s)+logdet(G/s+epsilon/s I); explicit s=0 handling",
+    "before_after": "Every update, even if energy increases; no rejection, line search or magnitude adaptation",
+    "predictor": false,
+    "rollout": false,
+    "frame_shuffle": false,
+    "reference_video": false,
+    "additional_energy": false
+  },
+  "validation_summary": {
+    "unit_tests": 5,
+    "native_50step_zero_guidance_mp4_exact": true,
+    "direct_vs_sequential_gradient_relative_error": 9.949924428150872e-07,
+    "fp64_directional_relative_errors": [
+      0.006505078022997344,
+      0.0010215157239907844
+    ],
+    "native_small_vae_output_exact": true,
+    "native_small_vae_gradient_relative_error": 0.0,
+    "actual_clean_latent_correction_seconds": 345.39686210401123,
+    "actual_vae_backward_seconds": 285.6263531809964,
+    "actual_peak_gpu_allocated_bytes": 17242704384,
+    "actual_relative_correction_rms": 0.009999988600611687
+  },
+  "automatic_stages": [
+    "342 generation",
+    "1328 final MP4s: primary/independent ST, global log-volume, original sensitivity",
+    "332 PC/SA plus historical evaluator controls",
+    "paired prompt bootstrap and correlations",
+    "332 four-way playable videos and seven-frame sheets"
+  ],
+  "pending": [
+    "Full generation and evaluation",
+    "Actual video motion review; rendered artifacts do not count as completed review"
+  ],
+  "limitations": [
+    "Implicit density proxy; not exact training density or full spectrum.",
+    "Fixed8-dimensional random sketch; independent probes used only in final scoring.",
+    "Single generation seed; no seed generalization.",
+    "Existing332 development prompts; reserved10 not scored/viewed/tuned.",
+    "All failed memory/numerical trials preserved. Native FP32 directional FD failures resolved using independent FP64 reference, not changed energy.",
+    "VAE backward is serialized across GPUs for host memory; measured generation duration will include waiting.",
+    "PC improvement and physical repair not yet established."
+  ],
+  "generation_command": "bash inference/scripts/resume_st_jepa_full.sh",
+  "runtime_amendments": [
+    "runs/5b-st-jepa-score-full-20261203/resume_allocator_20261203.json",
+    "runs/5b-st-jepa-score-full-20261203/gpu0_only_transition_20261204.json"
+  ],
+  "latest_progress": {
+    "state": "running",
+    "phase": "waiting_for_gpu0_memory",
+    "physical_gpus": [
+      0
+    ],
+    "total_videos": 342,
+    "updated_at_utc": "2026-12-04T05:14:14.829042+00:00",
+    "completed_videos": 47,
+    "active_line": 48,
+    "free_mib": 19874
+  }
+}

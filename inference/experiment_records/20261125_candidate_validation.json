@@ -1,0 +1,186 @@
+{
+  "state": "complete",
+  "date": "2026-11-25",
+  "n_videos": 3,
+  "generator": "Original CogVideoX-5B DPM, seed42, 50 steps, 49 frames, 720x480",
+  "source_lines": [
+    26,
+    37,
+    82
+  ],
+  "methods": [
+    {
+      "method": "spacetime_smooth_over_static/raw",
+      "means": [
+        1.1636783418960863,
+        3.091165282819096,
+        1.6041621856769845
+      ],
+      "spearman": 1.0,
+      "exact_two_sided_permutation_p": 0.3333333333333333,
+      "permutations": 6,
+      "exploratory_bootstrap_95_percentile_ci": [
+        1.0,
+        1.0
+      ],
+      "bootstrap_valid": 4430,
+      "bootstrap_draws": 5000,
+      "pearson_raw_energy": 0.8779705496954004,
+      "pearson_log10_energy": 0.924593564366066,
+      "leave_one_out_spearman": [
+        0.9999999999999999,
+        0.9999999999999999,
+        0.9999999999999999
+      ],
+      "repeat_means": [
+        [
+          1.1529423929037053,
+          1.0480786043575325,
+          1.290014028427021
+        ],
+        [
+          2.7660282734808472,
+          3.81047552660071,
+          2.6969920483757304
+        ],
+        [
+          1.682436242084325,
+          1.5602158097721768,
+          1.569834505174452
+        ]
+      ],
+      "two_method_familywise_p": 0.6666666666666666
+    },
+    {
+      "method": "white/raw",
+      "means": [
+        842.5371435948642,
+        1899.2041256404882,
+        399.8532696031563
+      ],
+      "spearman": 0.5,
+      "exact_two_sided_permutation_p": 1.0,
+      "permutations": 6,
+      "exploratory_bootstrap_95_percentile_ci": [
+        -1.0,
+        1.0
+      ],
+      "bootstrap_valid": 4430,
+      "bootstrap_draws": 5000,
+      "pearson_raw_energy": 0.5314724836819431,
+      "pearson_log10_energy": 0.3458698159588217,
+      "leave_one_out_spearman": [
+        0.9999999999999999,
+        -0.9999999999999999,
+        0.9999999999999999
+      ],
+      "repeat_means": [
+        [
+          1005.9456083693472,
+          845.7375226158613,
+          675.9282997993844
+        ],
+        [
+          2391.3401683062702,
+          1528.0806034886841,
+          1778.1916051265107
+        ],
+        [
+          416.97613230618026,
+          384.67901464237,
+          397.9046618609186
+        ]
+      ],
+      "two_method_familywise_p": 1.0
+    }
+  ],
+  "rows": [
+    {
+      "scene": 1,
+      "caption": "A wheel steadily rolls across a cement path.",
+      "source_line": 26,
+      "video": "runs/5b-variant-validation-20261125/scene_01/baseline/prompt_000_seed_42.mp4",
+      "video_sha256": "42cddba2b202ef82d63e5026233393b6c3326791a466695aa1bf56dcd4d5cc6e",
+      "pc": 0.1328125,
+      "sa": 0.9453125,
+      "candidate_energy": 1.1636783418960863,
+      "candidate_seed_std": 0.12132449383985106,
+      "raw_energy": 842.5371435948642,
+      "raw_seed_std": 165.03192966316863
+    },
+    {
+      "scene": 2,
+      "caption": "Water drips from a leaky tap into a sink.",
+      "source_line": 37,
+      "video": "runs/5b-variant-validation-20261125/scene_02/baseline/prompt_000_seed_42.mp4",
+      "video_sha256": "78c9e7e4dd013a06d019e51765c32556ff2b8761d9c2f718d20320aa3ece78fc",
+      "pc": 0.6796875,
+      "sa": 0.796875,
+      "candidate_energy": 3.091165282819096,
+      "candidate_seed_std": 0.6238965621006939,
+      "raw_energy": 1899.2041256404882,
+      "raw_seed_std": 444.17034080757963
+    },
+    {
+      "scene": 3,
+      "caption": "A leaf drops and floats on a still pond.",
+      "source_line": 82,
+      "video": "runs/5b-variant-validation-20261125/scene_03/baseline/prompt_000_seed_42.mp4",
+      "video_sha256": "c220ec62d42d7c36aa7fbd9b2a16a5332a39024e06e2dbb4cc163521b2391df4",
+      "pc": 0.5,
+      "sa": 0.26953125,
+      "candidate_energy": 1.6041621856769845,
+      "candidate_seed_std": 0.0679577129923828,
+      "raw_energy": 399.8532696031563,
+      "raw_seed_std": 16.23649458618862
+    }
+  ],
+  "selection_sha256": "0a19e3fd6b9d9bbd2bb94d0fcb66da6aa2ef120120d3dec1a1c584f902de866e",
+  "experiment_sha256": "6eb8b47ca5fe99d7e63ae1581c33b00dc53c33373ca98d72496dd50c5a988b49",
+  "limitations": [
+    "Three prospectively chosen prompts, not a representative benchmark or sufficient evidence of causal guidance benefit.",
+    "Visual quality and visible physics will be reviewed separately; PC is not ground truth.",
+    "With n=3, the smallest exact two-sided rank-test p is 1/3; sample rho=1 is not population evidence.",
+    "The n=3 bootstrap interval can collapse to [1,1] for perfect sample ordering and must not be treated as precise uncertainty."
+  ],
+  "no_guidance_applied": true,
+  "hypothesis": "Higher pooled temporal/static sensitivity ratio should associate with lower VideoCon PC.",
+  "inclusion_policy": "Keep all three completed outputs regardless of PC, energy, or visual quality. One generation seed42 per exact detailed prompt.",
+  "visual_review": {
+    "method": "Assistant all-frame contact-sheet inspection after each generation, before this batch PC scores; not calibrated physics ground truth or a continuous-speed review",
+    "inclusion": "All three outputs remain included regardless of review",
+    "scenes": [
+      {
+        "scene": 1,
+        "source_line": 26,
+        "video_sha256": "42cddba2b202ef82d63e5026233393b6c3326791a466695aa1bf56dcd4d5cc6e",
+        "visual_quality": "Coherent tire/rim, ground texture and shadow; rotation/motion blur visible, substantial camera/object motion and cropping",
+        "event_observation": "Wheel enters from right, occupies center-left around middle frames, exits right; ground texture shifts, so screen trajectory includes camera tracking",
+        "physics_assessment": "No clear isolated physical violation established. Camera motion, cropping and blurred spokes prevent a calibrated rolling-without-slip/contact test."
+      },
+      {
+        "scene": 2,
+        "source_line": 37,
+        "video_sha256": "78c9e7e4dd013a06d019e51765c32556ff2b8761d9c2f718d20320aa3ece78fc",
+        "visual_quality": "Coherent faucet and metal basin with changing water highlights and splashes; water neck/stream morphology is elongated and partly repetitive",
+        "event_observation": "Persistent tapering water neck beneath faucet; intermittent detached drops and longer stream reach lower basin area. Splashes/water disturbance visible around frames24-34. Receiving impact area partly cropped.",
+        "physics_assessment": "Requested discrete dripping often appears as a trickle/stream. Record semantic mismatch separately; 8fps, occlusion and changing water shape do not establish a calibrated gravity, acceleration or volume violation."
+      },
+      {
+        "scene": 3,
+        "source_line": 82,
+        "video_sha256": "c220ec62d42d7c36aa7fbd9b2a16a5332a39024e06e2dbb4cc163521b2391df4",
+        "visual_quality": "Coherent red/orange leaf and reflection on a reflective pond; small drift and water/reflection changes, no obvious visual collapse",
+        "event_observation": "Leaf is already on the water in frame0 and remains floating through frame48; early ripples settle. The requested detachment and airborne fall are not shown.",
+        "physics_assessment": "Visible floating segment appears plausible; missing fall is prompt/action noncompliance, not evidence of a physical-law violation. This is a preservation/action-coverage case, not a confirmed physics-failure example."
+      }
+    ]
+  },
+  "runtime_context": {
+    "observation": "GPU0 is shared with another compute process during this run; other processes were left untouched.",
+    "sampled_generator_sm_percent": 59,
+    "sampled_other_process_sm_percent": 39,
+    "early_generation_seconds_per_step": 10.26,
+    "implication": "Wall-clock costs are measured under shared GPU load and are not isolated benchmark timings."
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "recorded_at_utc": "2026-11-26T13:29:05.288537+00:00",
+  "scope": "First completed development prompt of ongoing frozen full batch; one seed42, no independent replication claim",
+  "line_1based": 32,
+  "conditions": [
+    {
+      "line_1based": 32,
+      "variant": "cogvideox",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0032/cogvideox/prompt_000_seed_42.mp4",
+      "sha256": "b8d3a2c85e445151787a36c1d020017659ce133f409227a3f937dabb1b1b34c6",
+      "generation_seconds": 286.5782866179943,
+      "mean_frame_difference": 10.422493934631348,
+      "final_energy": 151.3237672600704,
+      "final_energy_seconds": 135.41120635019615,
+      "pc": 0.07568359375,
+      "sa": 0.96875,
+      "delta_pc_vs_baseline": 0.0,
+      "delta_sa_vs_baseline": 0.0
+    },
+    {
+      "line_1based": 32,
+      "variant": "videorepa",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0032/videorepa/prompt_000_seed_42.mp4",
+      "sha256": "bd1fce1df01da03faa4d20746f4d22992653141ec91e948c2cc1e686e1973976",
+      "generation_seconds": 287.4509392508771,
+      "mean_frame_difference": 7.811572551727295,
+      "final_energy": -784.437089656922,
+      "final_energy_seconds": 133.94636134291068,
+      "pc": 0.0673828125,
+      "sa": 0.8359375,
+      "delta_pc_vs_baseline": -0.00830078125,
+      "delta_sa_vs_baseline": -0.1328125
+    },
+    {
+      "line_1based": 32,
+      "variant": "physical_guidance",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0032/physical_guidance/prompt_000_seed_42.mp4",
+      "sha256": "5adb7838e1a746403b372f238e9d28390b31aa0e0d65ac9bee30fdc78136cdcb",
+      "generation_seconds": 2736.2516340531874,
+      "mean_frame_difference": 10.327587127685547,
+      "final_energy": 146.511378694841,
+      "final_energy_seconds": 134.9908176069148,
+      "pc": 0.0849609375,
+      "sa": 0.96875,
+      "accepted_updates": 3,
+      "delta_pc_vs_baseline": 0.00927734375,
+      "delta_sa_vs_baseline": 0.0
+    }
+  ],
+  "summary_sha256": "b1a251e65a178637c354ff14cfee447b80c62c2091d4d79bc07bc1407d11d9b7",
+  "protocol": {
+    "dtype": "bfloat16",
+    "model": "CogVideoX-5B",
+    "dynamic_cfg_base": 6,
+    "scheduler": "DPM trailing",
+    "steps": 50,
+    "guidance_steps": [
+      25,
+      30,
+      35,
+      40,
+      45
+    ],
+    "proposal_rms": 0.01,
+    "minimum_relative_descent": 0.001,
+    "energy": "Complete pooled 1023-dimensional non-null JEPA log-volume",
+    "selection": "Energy-only one-next-step clean prediction; no rollout and no PC in generation"
+  },
+  "guidance_delta_pc": 0.00927734375,
+  "guidance_delta_sa": 0.0,
+  "guidance_final_energy_change": -4.812388565229412,
+  "fp32_guidance_delta_pc": 0.009240865707397461,
+  "fp32_guidance_delta_sa": 0.0037736892700195312,
+  "cost": {
+    "spectral_calls": 15,
+    "spectral_seconds": 2170.2310671054292,
+    "spectral_fraction_of_generation": 0.7931401630231951,
+    "generation_ratio_to_baseline": 9.548007514262867,
+    "guidance_peak_allocated_gib": 14.63577651977539,
+    "evaluation_peak_allocated_gib": 13.677260398864746
+  },
+  "interpretation": [
+    "Guidance improved evaluator PC by 0.00927734375 with unchanged official SA; FP32 probability also increases.",
+    "Full-frame contact sheets preserve the coarse action but establish no clear physical correction.",
+    "VideoREPA has substantially lower energy yet lower PC and SA in this scene: energy magnitude is not sufficient to rank physical quality across these outputs.",
+    "Do not reinterpret earlier FP16 diving failures as this BF16 experiment; configurations and baseline videos differ."
+  ],
+  "next_action": "Continue unchanged GPU0 full batch and GPU3 strength development pilot; no strength promotion on n=1. Keep regularized objective and fixed-gain control separate, then reserve independent validation prompts.",
+  "comparison": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0032/comparison.mp4",
+  "memory_guard_recovery": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/pc_memory_guard_amendment.json"
+}

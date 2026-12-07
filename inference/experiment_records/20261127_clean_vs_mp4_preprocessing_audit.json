@@ -1,0 +1,52 @@
+{
+  "created_at_utc": "2026-11-26T19:40:21.279351+00:00",
+  "scope": "Read-only preprocessing source audit and CPU range-mapping diagnostic; no new energy or PC evaluation",
+  "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0006/physical_guidance/prompt_000_seed_42.mp4",
+  "video_sha256": "14ad771b6119551cb645ae0dfb8451b0ecf5c5090c57bc301dcde7730393b6cf",
+  "same_preprocess_function_object": true,
+  "temporal_indices": [
+    0,
+    3,
+    6,
+    10,
+    13,
+    16,
+    19,
+    22,
+    26,
+    29,
+    32,
+    35,
+    38,
+    42,
+    45,
+    48
+  ],
+  "shared_transform": "Clamp [-1,1], map to[0,1], full-frame antialiased bilinear256x256, ImageNet normalization, final FP32 BCTHW",
+  "difference": "Guidance calls preprocessing directly on VAE output; final evaluation reconstructs FP32 [-1,1] RGB from decoded lossy8-bit MP4. Shared code casts FP32 after interpolation.",
+  "guidance_vae_dtype_from_manifest": "baseline bfloat16; forward only",
+  "decoder_source": "decode_latents returns vae.decode(...).sample without explicit float cast; BF16 VAE output dtype inferred from model configuration, not observed by a new GPU hook",
+  "range_mapping_cpu_diagnostic": {
+    "input": "Same BF16-rounded retained MP4 RGB tensor in both paths; not saved native VAE output",
+    "reference": "cast toFP32 before clamp/range mapping",
+    "legacy": "clamp/range mapping inBF16 then castFP32",
+    "rms": 0.0005271041882224381,
+    "mean_absolute": 0.00024229726113844663,
+    "maximum_absolute": 0.0019378662109375,
+    "nonzero_fraction": 0.243750661611557
+  },
+  "limitations": [
+    "Diagnostic excludes BF16 GPU interpolation differences, MP4 quantization/compression and denoising trajectory differences.",
+    "No energy/ranking/PC impact established; this does not explain previous failures or prove a bug.",
+    "Final-versus-clean energy differences cannot be attributed solely to denoising or compression.",
+    "Do not alter frozen batches. Any precision intervention requires a separate prospective matched protocol and native verification."
+  ],
+  "source_sha256": {
+    "inference/clean_jepa_guidance.py": "84ef7e984493b518883f362b5661bfecaaf9cb590d4c2e5b31f1e2d0a588be42",
+    "inference/cogvideo_rollout_guidance.py": "5eec0a5100e87d24077cabd9126b798ce55422f75a8aea2e82b0826f6d4472a0",
+    "inference/reference/cogvideo_guidance.py": "1802db5c594577d00d887df1bd730a10f73db8d6b0cff99d2059868c339789a7",
+    "inference/scripts/score_threeway_energy.py": "dc9f4977f410371b9b4b4cb2f797b005dbe895e306e7f306a33677c96772b03e",
+    "inference/scripts/score_strength_energy_gpu3.py": "ad30a92c34fdb1b9f44cec335cf98fbff3e071400092bbb3df66b124350f32b4",
+    "finetune/diffusers/src/diffusers/pipelines/cogvideo/pipeline_cogvideox.py": "561c52325c5bae68222d465d8b3dc68aabe224c12c48515e1ad7d3257702c3f1"
+  }
+}

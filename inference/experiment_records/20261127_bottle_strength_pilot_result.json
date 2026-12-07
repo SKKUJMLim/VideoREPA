@@ -1,0 +1,273 @@
+{
+  "recorded_at_utc": "2026-11-26T17:34:04.967118+00:00",
+  "state": "complete_all_strengths_PC_and_SA_decline",
+  "line_1based": 12,
+  "conditions": [
+    {
+      "line_1based": 12,
+      "variant": "baseline",
+      "strength": 0.0,
+      "video": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0012/baseline/prompt_000_seed_42.mp4",
+      "sha256": "608a81b1c9b3bc8fc67978494584096b07697b83d778d580b85a8b0835b009c9",
+      "generation_seconds": 288.2738699738402,
+      "final_energy": -2137.1944213598754,
+      "final_energy_seconds": 136.44965116400272,
+      "pixel_mae_vs_baseline": 0.0,
+      "mean_frame_difference": 1.1068166494369507,
+      "pc": 0.06005859375,
+      "pc_fp32": 0.06008664518594742,
+      "sa": 0.75390625,
+      "sa_fp32": 0.7549149990081787,
+      "delta_pc": 0.0,
+      "delta_pc_fp32": 0.0,
+      "delta_sa": 0.0,
+      "delta_sa_fp32": 0.0,
+      "delta_final_energy": 0.0
+    },
+    {
+      "line_1based": 12,
+      "variant": "alpha_005",
+      "strength": 0.005,
+      "video": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0012/alpha_005/prompt_000_seed_42.mp4",
+      "sha256": "ddcd827771bdf1fdf1c7430881a0c166da81be60d3ecfde21730cc7d34f15421",
+      "generation_seconds": 2601.3852781229652,
+      "final_energy": -2186.8605117460856,
+      "final_energy_seconds": 134.89221730292775,
+      "pixel_mae_vs_baseline": 1.206712007522583,
+      "mean_frame_difference": 1.1029846668243408,
+      "pc": 0.033203125,
+      "pc_fp32": 0.03308597952127457,
+      "sa": 0.6796875,
+      "sa_fp32": 0.6791787147521973,
+      "accepted_updates": 2,
+      "energy_evaluation_seconds": 2042.3401744018774,
+      "mean_actual_update_rms": 0.002030681073665619,
+      "delta_pc": -0.02685546875,
+      "delta_pc_fp32": -0.02700066566467285,
+      "delta_sa": -0.07421875,
+      "delta_sa_fp32": -0.07573628425598145,
+      "delta_final_energy": -49.66609038621027
+    },
+    {
+      "line_1based": 12,
+      "variant": "alpha_010",
+      "strength": 0.01,
+      "video": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0012/alpha_010/prompt_000_seed_42.mp4",
+      "sha256": "930c0e05429e9156098955f963381b3f533dd7563206292065dd628d49a3d533",
+      "generation_seconds": 2626.7392713699955,
+      "final_energy": -2119.221564237749,
+      "final_energy_seconds": 136.1948764969129,
+      "pixel_mae_vs_baseline": 1.6491934061050415,
+      "mean_frame_difference": 1.1010431051254272,
+      "pc": 0.04736328125,
+      "pc_fp32": 0.04742587357759476,
+      "sa": 0.70703125,
+      "sa_fp32": 0.7057850360870361,
+      "accepted_updates": 4,
+      "energy_evaluation_seconds": 2065.1577762388624,
+      "mean_actual_update_rms": 0.008111310563981533,
+      "delta_pc": -0.0126953125,
+      "delta_pc_fp32": -0.012660771608352661,
+      "delta_sa": -0.046875,
+      "delta_sa_fp32": -0.04912996292114258,
+      "delta_final_energy": 17.972857122126243
+    },
+    {
+      "line_1based": 12,
+      "variant": "alpha_020",
+      "strength": 0.02,
+      "video": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0012/alpha_020/prompt_000_seed_42.mp4",
+      "sha256": "623f80aed6d076d4a751217966ca01bc1661fe00fd5d162057fe862690bd0040",
+      "generation_seconds": 2676.8406308179256,
+      "final_energy": -2229.580116543556,
+      "final_energy_seconds": 135.79809967195615,
+      "pixel_mae_vs_baseline": 2.485147714614868,
+      "mean_frame_difference": 1.203193187713623,
+      "pc": 0.010986328125,
+      "pc_fp32": 0.01098694372922182,
+      "sa": 0.4375,
+      "sa_fp32": 0.43782350420951843,
+      "accepted_updates": 4,
+      "energy_evaluation_seconds": 2093.8917186988983,
+      "mean_actual_update_rms": 0.016164568439126014,
+      "delta_pc": -0.049072265625,
+      "delta_pc_fp32": -0.0490997014567256,
+      "delta_sa": -0.31640625,
+      "delta_sa_fp32": -0.3170914947986603,
+      "delta_final_energy": -92.38569518368058
+    }
+  ],
+  "guidance": {
+    "alpha_005": {
+      "accepted_steps": [
+        25,
+        45
+      ],
+      "selected_signs": [
+        1,
+        null,
+        null,
+        null,
+        1
+      ],
+      "verified_next_predictions": 5,
+      "energy_fraction": 0.7850971524969697,
+      "generation_ratio_vs_baseline": 9.024006505893272
+    },
+    "alpha_010": {
+      "accepted_steps": [
+        25,
+        35,
+        40,
+        45
+      ],
+      "selected_signs": [
+        1,
+        null,
+        1,
+        1,
+        -1
+      ],
+      "verified_next_predictions": 5,
+      "energy_fraction": 0.7862058479682165,
+      "generation_ratio_vs_baseline": 9.111957568711873
+    },
+    "alpha_020": {
+      "accepted_steps": [
+        25,
+        30,
+        35,
+        40
+      ],
+      "selected_signs": [
+        -1,
+        -1,
+        -1,
+        -1,
+        null
+      ],
+      "verified_next_predictions": 5,
+      "energy_fraction": 0.7822250210163227,
+      "generation_ratio_vs_baseline": 9.2857553515372
+    }
+  },
+  "visual_review": {
+    "created_at_utc": "2026-11-26T17:24:05.929631+00:00",
+    "line_1based": 12,
+    "scope": "Four-condition qualitative synthesis before this scene PC/SA evaluation; condition-specific frame reviews retained",
+    "pc_sa_read": false,
+    "conditions": [
+      {
+        "variant": "baseline",
+        "video_sha256": "608a81b1c9b3bc8fc67978494584096b07697b83d778d580b85a8b0835b009c9",
+        "source_review": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0012/baseline/pre_guidance_visual_review.json",
+        "source_review_sha256": "25d5277d5d32b234709a1d3c7ba7e0f2142fef7338e335ce66b690c61aa4fc82",
+        "requested_fall_observed": false,
+        "physical_correction_established": false,
+        "visual_quality_note": "Broad tabletop scene remains; missing fall/impact not restored."
+      },
+      {
+        "variant": "alpha_005",
+        "video_sha256": "ddcd827771bdf1fdf1c7430881a0c166da81be60d3ecfde21730cc7d34f15421",
+        "source_review": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0012/alpha_005/pre_pc_visual_review.json",
+        "source_review_sha256": "7ff21c2becf5104daf30ae9ff48130134192aa2b2d588416c83a21c91fc6b229",
+        "requested_fall_observed": false,
+        "physical_correction_established": false,
+        "visual_quality_note": "Broad tabletop scene remains; missing fall/impact not restored."
+      },
+      {
+        "variant": "alpha_010",
+        "video_sha256": "930c0e05429e9156098955f963381b3f533dd7563206292065dd628d49a3d533",
+        "source_review": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0012/alpha_010/pre_pc_visual_review.json",
+        "source_review_sha256": "fedd807e2accd2983407a6ee83eaf9d47c6b713765dc3c2adc584466104d75e1",
+        "requested_fall_observed": false,
+        "physical_correction_established": false,
+        "visual_quality_note": "Broad tabletop scene remains; missing fall/impact not restored."
+      },
+      {
+        "variant": "alpha_020",
+        "video_sha256": "623f80aed6d076d4a751217966ca01bc1661fe00fd5d162057fe862690bd0040",
+        "source_review": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0012/alpha_020/pre_pc_visual_review.json",
+        "source_review_sha256": "2102fe27042784caf4bf205642b0aa54b670b7adf462c595b3520fc9f8b0eb50",
+        "requested_fall_observed": false,
+        "physical_correction_established": false,
+        "visual_quality_note": "New unrequested brown flecks in late frames; larger local changes than smaller strengths."
+      }
+    ],
+    "score_blinding": true,
+    "blinding_limit": "No PC/SA from this scene read before this review; method/strength labels and earlier other-scene scores are known. This is not an independently blinded human study.",
+    "conclusion": "No strength restores the off-table fall.2% adds visible fleck artifacts. Preserve all outcomes; final PC/SA and global development selection still pending.",
+    "selected_strength": null
+  },
+  "comparison": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0012/comparison.mp4",
+  "comparison_sha256": "121a8f554081ef24f5a13505fbc0e8fc4dceb32c511b2a6356e413878f9a0fa3",
+  "comparison_validation": {
+    "width": 1152,
+    "height": 848,
+    "r_frame_rate": "8/1",
+    "nb_frames": "49"
+  },
+  "pilot_so_far": {
+    "completed_scenes": 2,
+    "planned_scenes": 8,
+    "strengths": [
+      {
+        "variant": "alpha_005",
+        "strength": 0.005,
+        "n": 2,
+        "mean_delta_pc": 0.001953125,
+        "median_delta_pc": 0.001953125,
+        "mean_delta_pc_fp32": 0.0019158795475959778,
+        "pc_improved": 1,
+        "pc_declined": 1,
+        "mean_delta_sa": -0.037109375,
+        "mean_accepted_updates": 3,
+        "mean_generation_seconds": 2665.0256437559146
+      },
+      {
+        "variant": "alpha_010",
+        "strength": 0.01,
+        "n": 2,
+        "mean_delta_pc": -0.001708984375,
+        "median_delta_pc": -0.001708984375,
+        "mean_delta_pc_fp32": -0.0017099529504776,
+        "pc_improved": 1,
+        "pc_declined": 1,
+        "mean_delta_sa": -0.0234375,
+        "mean_accepted_updates": 3.5,
+        "mean_generation_seconds": 2639.83286092896
+      },
+      {
+        "variant": "alpha_020",
+        "strength": 0.02,
+        "n": 2,
+        "mean_delta_pc": -0.0091552734375,
+        "median_delta_pc": -0.0091552734375,
+        "mean_delta_pc_fp32": -0.009133638348430395,
+        "pc_improved": 1,
+        "pc_declined": 1,
+        "mean_delta_sa": -0.154296875,
+        "mean_accepted_updates": 4,
+        "mean_generation_seconds": 2655.2717151464894
+      }
+    ],
+    "chosen_strength": null,
+    "decision": "Review PC/SA tradeoffs and video/action quality before selecting; GPU0 settings unchanged"
+  },
+  "interpretation": [
+    "All three tested strengths reduce PC and SA; FP32 softmax from the same BF16 evaluator logits confirms every direction.",
+    "All four outputs omit the requested off-table fall.2% adds brown fleck-like visual artifacts identified before this scene PC scoring.",
+    "2% has the lowest final exact energy but the worst PC/SA and the largest added-artifact concern; lower density energy alone is not an improvement criterion.",
+    "0.5% final energy also decreases despite lower PC/SA;1% final energy rises despite four accepted local descent updates.",
+    "All15 next-prediction checks pass; initial nominal latent/input/full spectrum match across all strengths. These cover tested numerical matching, not physical objective validity.",
+    "Two development prompts are insufficient for strength promotion. Do not choose per-scene strengths or count the same diving1% video twice across GPUs."
+  ],
+  "next": "Continue unchanged remaining six pilot scenes; select one global development strength only after full PC/SA/action review, then test already-declared separate objectives and signed controls.",
+  "input_sha256": {
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0012/summary.json": "afd0f102e9ee316309a010214cc21bd593c52a70d6ddacdc212c197a98f259d7",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0012/evaluation/videocon/scores.json": "b93f673e44bff98a19d4c38a43f6fe5bec7e93510c058bc90731b6f87e34e6e2",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0012/terminal_energy/summary.json": "dea7ebb677817b88638a79d9fb43b8a4753790f6170c69f9822418c3e055ab0f",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0012/strength_visual_review.json": "27e2b13cd02d3c954d889bf5f4a7b86d172ef80e3568343d2bdea8ba39326a09",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/pilot_summary.json": "2b4c334227b26b33e34d995b3df8cfceffd2776de959d6b03f514319ff578e97"
+  }
+}

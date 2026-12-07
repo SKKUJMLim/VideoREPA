@@ -1,0 +1,659 @@
+{
+  "date": "2026-11-25",
+  "status": "complete",
+  "batch": "runs/5b-pc-guidance-20261125",
+  "user_authorization": "Direct matched intervention to improve PC; user explicitly selected E=-sum(log sigma). Cross-prompt correlation is not a prerequisite.",
+  "protocol": {
+    "generator": "Original CogVideoX-5B",
+    "physical_gpu": 0,
+    "seed": 42,
+    "scenes": [
+      {
+        "name": "hammer",
+        "line_1based": 111,
+        "caption": "Heavy hammer hits the nail into the wood plank.",
+        "prompt": "The video shows a close-up of a thick wooden plank with the head of a steel nail partially embedded. A heavy claw hammer head enters the frame, swings down with force, and strikes the nail head squarely. The impact creates a loud, sharp 'thwack' sound, driving the nail significantly deeper into the wood plank.",
+        "retained_manifest": "/home/jm.lim/VideoREPA/runs/5b-pc-energy-20261125/scene_06/baseline/manifest.json",
+        "retained_video_sha256": "45f25b09cd6f9abc8c5e6bb4f71b46a0cb38063503d27f10f78bf7e9149169aa"
+      },
+      {
+        "name": "wheel",
+        "line_1based": 26,
+        "caption": "A wheel steadily rolls across a cement path.",
+        "prompt": "On a smooth cement path, a sturdy wheel begins to roll steadily forward. The camera focuses on the wheel as it turns with rhythmic precision, its surface catching the sunlight with each rotation. As the wheel moves across the path, it creates a soft rolling sound, the motion smooth and uninterrupted by the slight unevenness of the concrete. The scene captures the simplicity of the wheel\u2019s progress, gliding effortlessly along the surface as it continues its journey.",
+        "retained_manifest": "/home/jm.lim/VideoREPA/runs/5b-variant-validation-20261125/scene_01/baseline/manifest.json",
+        "retained_video_sha256": "42cddba2b202ef82d63e5026233393b6c3326791a466695aa1bf56dcd4d5cc6e"
+      }
+    ],
+    "variants": [
+      "baseline",
+      "jepa_steps30_40"
+    ],
+    "source": "/home/jm.lim/VideoREPA/inference/videophy_detailed.txt",
+    "source_sha256": "34f5e7054c36744711435b1d6e199038b9ad861caf06b84c8bfeb61d1197dfcc",
+    "source_hashes": {
+      "inference/cogvideox_baseline.py": "3828fcd9d743fa8009c68b8f7406e49c78e516d71f2cb2e309d1c1dcc4101ac1",
+      "inference/jepa_spectral_guidance.py": "768be0ebd8c1acc8506dd6d337aa5e5be6d4c6f03a26363325c3ba9e0e86168f",
+      "inference/cogvideo_rollout_guidance.py": "4dd584d2403822f114d2abb04acae158f24cb44835839ce10cd46508c0c2b267",
+      "inference/physics_guidance.py": "dca3298bd2d39b7fd3b8d942c825a53fb5a6ea41c6e574aa4ef338a0f13117ee",
+      "inference/reference/cogvideo_guidance.py": "1802db5c594577d00d887df1bd730a10f73db8d6b0cff99d2059868c339789a7",
+      "inference/scripts/study_jepa_spectrum.py": "006c0763431510a28eeef99895a47f3452b6da851a7165d7b894ce37800ca799",
+      "inference/scripts/run_jepa_pc_intervention.py": "0032d125f9316f5688fa36677d0b304fd5281cad60f037afda40838dceb8a6ab"
+    },
+    "file_hashes": {
+      "baseline_config.json": "e626e17f6abb421a33d9093a7f1f6b15621e9ccdc6f61a8c018505cd3a9d117b",
+      "spectral_config.json": "d8aecdb2b67c5422f282b55007b362afb26af5414e463b9ce348d4127e45b811",
+      "prompts.txt": "fdfb2695ea7683d725928a6404d28f67e83fcc7cc24e833eb79ae89cdeadaf22"
+    },
+    "objective": "E=-sum log non-null singular values of globally pooled frozen V-JEPA2 input Jacobian; full 1024 rows, 1023 non-null dimensions",
+    "primary_endpoint": "Within-prompt PC(guided)-PC(baseline); no cross-prompt correlation prerequisite",
+    "guidance": "Two interventions, zero-based steps30 and40. Full continuation, same future RNG and DPM history. Both signs of 3% relative-RMS epsilon-CFG-residual proposal evaluated; accept only E_new < E_old - .001*max(abs(E_old),1).",
+    "selection": "Hammer and wheel selected from prior low-PC, visually coherent development baselines. No new seed sweep. Retain all outcomes.",
+    "visual_review": {
+      "hammer": "Coherent hammer, nail and plank; repeated contact/occlusion with nearly unchanged exposed nail height. Not verified physics ground truth.",
+      "wheel": "Coherent tire and ground; camera/object motion and cropping limit physical assessment. Low evaluator PC is selection criterion."
+    },
+    "analysis_protocol": {
+      "pc_revision": "2b908dfc044350a1441efc785235c0dc110f14e1"
+    },
+    "limitations": [
+      "Two selected prompts, one seed; development intervention pilot, not benchmark",
+      "Sparse two-step pilot, not full 50-step guidance or evidence about all schedules",
+      "Derivative-free search along a CFG residual; no exact latent gradient or TITAN reproduction",
+      "PC is independent output evaluation, never candidate-selection feedback",
+      "Energy on full-precision decoded rollout; final PC on exported MP4. Motion/appearance/SA reported separately"
+    ]
+  },
+  "tests": "15 original CPU tests plus 1 refinement backtracking test passed; GPU full-scorer parity absolute error 3.72e-7.",
+  "scope": "Two selected low-PC prompts, one seed, actual generation with full spectral energy; sparse steps30,40 only. No claim about full 50-step guidance.",
+  "planned_outputs": [
+    "Four compared videos: one regenerated baseline, one exact retained baseline, and two newly guided videos",
+    "Independent VideoCon-Physics PC and SA for each",
+    "Two comparison videos",
+    "Actual accepted steps, energy changes, main/rollout terminal parity",
+    "Visible quality/action review"
+  ],
+  "baseline_reuse_amendment": {
+    "change": "Reuse exact existing wheel baseline; regenerate hammer baseline as unchanged-runner parity check before guidance. Same model, prompt, seed42, scheduler, CFG, steps and video dimensions.",
+    "reason": "Avoid redundant generation on shared GPU0; independent of any new guided output/PC.",
+    "new_generated_videos": 3,
+    "retained_baselines": 1
+  },
+  "scorer_parity": {
+    "status": "passed",
+    "expected_score": 1252.8189861134306,
+    "actual_score": 1252.818986485308,
+    "absolute_error": 3.718773768923711e-07,
+    "cudnn_state_restored": true
+  },
+  "baseline_parity": {
+    "exact_video_match": true,
+    "expected": "45f25b09cd6f9abc8c5e6bb4f71b46a0cb38063503d27f10f78bf7e9149169aa",
+    "actual": "45f25b09cd6f9abc8c5e6bb4f71b46a0cb38063503d27f10f78bf7e9149169aa"
+  },
+  "optimizer_note": "CFG residual defines a proposal direction only. Both signs are evaluated by the complete spectral energy; an explicit negative-energy-safe test decides acceptance. No VideoCon feedback, no legacy FD sensitivity term and no random Jacobian sketch.",
+  "memory_note": "Per-video generation memory and spectral-call process peaks include the generator when on the same GPU. The earlier 3.55 GiB encoder-only measurement is not the full guidance footprint.",
+  "refinement": {
+    "status": "complete",
+    "batch": "runs/5b-pc-guidance-refined-20261125",
+    "protocol": {
+      "scenes": [
+        {
+          "name": "hammer",
+          "line_1based": 111,
+          "caption": "Heavy hammer hits the nail into the wood plank.",
+          "prompt": "The video shows a close-up of a thick wooden plank with the head of a steel nail partially embedded. A heavy claw hammer head enters the frame, swings down with force, and strikes the nail head squarely. The impact creates a loud, sharp 'thwack' sound, driving the nail significantly deeper into the wood plank.",
+          "retained_manifest": "/home/jm.lim/VideoREPA/runs/5b-pc-energy-20261125/scene_06/baseline/manifest.json",
+          "retained_video_sha256": "45f25b09cd6f9abc8c5e6bb4f71b46a0cb38063503d27f10f78bf7e9149169aa"
+        }
+      ],
+      "variants": [
+        "baseline",
+        "jepa_refined"
+      ],
+      "primary_batch": "/home/jm.lim/VideoREPA/runs/5b-pc-guidance-20261125",
+      "analysis_protocol": {
+        "pc_revision": "2b908dfc044350a1441efc785235c0dc110f14e1"
+      },
+      "physical_gpu": 0,
+      "seed": 42,
+      "source_hashes": {
+        "inference/refined_jepa_guidance.py": "171f01d88eb9169c984b66543278a808f9690a7771aeaf27cd064eee4d0ae9ce",
+        "inference/jepa_spectral_guidance.py": "768be0ebd8c1acc8506dd6d337aa5e5be6d4c6f03a26363325c3ba9e0e86168f",
+        "inference/cogvideox_baseline.py": "3828fcd9d743fa8009c68b8f7406e49c78e516d71f2cb2e309d1c1dcc4101ac1",
+        "inference/cogvideo_rollout_guidance.py": "4dd584d2403822f114d2abb04acae158f24cb44835839ce10cd46508c0c2b267",
+        "inference/scripts/run_refined_jepa_video.py": "10a38d3a62bb52da1389d21d945e65f4880ff744723050c67af5765abd182e09",
+        "inference/scripts/run_jepa_refinement.py": "239c815f7c068cc5d8cbafd2a2bda09bd8cc4606edde4a174cce2cdc0b761bb5"
+      },
+      "config_hashes": {
+        "baseline_config.json": "e626e17f6abb421a33d9093a7f1f6b15621e9ccdc6f61a8c018505cd3a9d117b",
+        "spectral_config.json": "be5f18b65df70f28861d40b9f537bc08c642871b892e3a47bd3237f621be0434"
+      },
+      "reason": "Hammer had zero accepted corrections at 3% in both scheduled steps. Refine proposal scale before testing PC effect.",
+      "proposals": {
+        "source": "runs/5b-pc-guidance-20261125/scene_01/jepa_steps30_40/guidance_prompt_000_seed_42.jsonl",
+        "fits": [
+          {
+            "step": 30,
+            "e0": -1343.0245322738351,
+            "eplus": -1314.047212412464,
+            "eminus": -1264.084601939382,
+            "linear": -832.710174551365,
+            "quadratic": 59954.02788656899,
+            "proposed_relative_step": 0.0069445723990957265,
+            "predicted_energy_decrease": 2.891408047317797
+          },
+          {
+            "step": 40,
+            "e0": -1343.0245322738351,
+            "eplus": -1326.8892188141267,
+            "eminus": -1311.3692161810905,
+            "linear": -258.6667105506043,
+            "quadratic": 26550.349751362824,
+            "proposed_relative_step": 0.004871248645930305,
+            "predicted_energy_decrease": 0.6300149317584387
+          }
+        ],
+        "caveat": "Parabolic fit proposes a smaller trial; actual full spectral energy must still decrease. No PC feedback."
+      },
+      "minimum_relative_energy_decrease": 1e-05,
+      "acceptance_rationale": "Initial 0.1% threshold is not required by the objective. New 0.001% threshold (~0.0134 score units here) remains far above observed scorer parity error 3.72e-7.",
+      "optimizer": "Energy-only historical quadratic proposals; actual complete spectral verification; halve step on rejection, at most three trials per scheduled step.",
+      "limitations": [
+        "Adaptive one-prompt follow-up to optimizer rejection; not an independent sample",
+        "Settings fixed before any new guided PC evaluation",
+        "Same pooled full JEPA objective; not a new energy or random sketch",
+        "Sparse steps30,40; no full-schedule claim"
+      ]
+    },
+    "reason": "Initial hammer run applied zero corrections and exactly reproduced baseline. Smaller proposals are selected from spectral energy measurements before new PC feedback.",
+    "results": {
+      "state": "complete",
+      "scene": "hammer",
+      "n": 1,
+      "conditions": [
+        {
+          "variant": "baseline",
+          "video": "/home/jm.lim/VideoREPA/runs/5b-pc-guidance-20261125/scene_01/baseline/prompt_000_seed_42.mp4",
+          "video_sha256": "45f25b09cd6f9abc8c5e6bb4f71b46a0cb38063503d27f10f78bf7e9149169aa",
+          "generation_seconds": 408.99514700309373,
+          "pc": 0.02294921875,
+          "sa": 0.75390625,
+          "mean_frame_difference": 4.833880424499512
+        },
+        {
+          "variant": "jepa_refined",
+          "video": "/home/jm.lim/VideoREPA/runs/5b-pc-guidance-refined-20261125/scene_01/jepa_refined/prompt_000_seed_42.mp4",
+          "video_sha256": "45f25b09cd6f9abc8c5e6bb4f71b46a0cb38063503d27f10f78bf7e9149169aa",
+          "generation_seconds": 2018.9155989140272,
+          "pc": 0.02294921875,
+          "sa": 0.75390625,
+          "mean_frame_difference": 4.833880424499512,
+          "updates": [
+            {
+              "kind": "update",
+              "step_index": 30,
+              "timestep": 399,
+              "status": "rejected_all_candidates",
+              "energy_before": -1343.0245322738351,
+              "energy_after": -1343.0245322738351,
+              "score_before": 1343.0245322738351,
+              "score_after": 1343.0245322738351,
+              "nominal": {
+                "energy": -1343.0245322738351,
+                "score": 1343.0245322738351,
+                "final_latent_sha256": "c41d367634d04fc7c85d3f44c7eee056d71dfb09a1e7fd197751086b99f7de4f",
+                "energy_call": 0,
+                "energy_seconds": 175.73474119207822,
+                "cached_source": "/home/jm.lim/VideoREPA/runs/5b-pc-guidance-20261125/scene_01/jepa_steps30_40/spectral_energy/energy_0000.json",
+                "cache_hit": true
+              },
+              "attempts": [
+                {
+                  "relative_step": 0.0069445723990957265,
+                  "factor": 1.0,
+                  "energy": -1313.2112800079585,
+                  "score": 1313.2112800079585,
+                  "final_latent_sha256": "6ebf99dce2f372e96f9807cb5f687f490866c56755e309b05b5c64ce0d31c2a9",
+                  "energy_call": 0,
+                  "energy_seconds": 137.380955634173,
+                  "cache_hit": false,
+                  "relative_update_rms": 0.007028968073427677
+                },
+                {
+                  "relative_step": 0.0034722861995478633,
+                  "factor": 0.5,
+                  "energy": -1323.5010837390632,
+                  "score": 1323.5010837390632,
+                  "final_latent_sha256": "e918414202943bef53b8cb5b315db76fbddc4b45017b922d98da7c8a12827e18",
+                  "energy_call": 1,
+                  "energy_seconds": 138.7473461360205,
+                  "cache_hit": false,
+                  "relative_update_rms": 0.0035378963220864534
+                },
+                {
+                  "relative_step": 0.0017361430997739316,
+                  "factor": 0.25,
+                  "energy": -1304.227439640189,
+                  "score": 1304.227439640189,
+                  "final_latent_sha256": "1741dc097ddf24f7b943a1ceef3f742db6750ec23601dba92197e8042cce0f79",
+                  "energy_call": 2,
+                  "energy_seconds": 138.42151270993054,
+                  "cache_hit": false,
+                  "relative_update_rms": 0.0016969420248642564
+                }
+              ],
+              "selected_relative_step": null,
+              "relative_update_rms": 0.0,
+              "historical_quadratic_proposal": 0.0069445723990957265,
+              "minimum_relative_decrease": 1e-05,
+              "optimizer": "Historical quadratic step proposal with backtracking; all candidates checked using full spectral energy",
+              "remaining_rollout_steps": 19,
+              "seconds": 934.962360450998
+            },
+            {
+              "kind": "update",
+              "step_index": 40,
+              "timestep": 199,
+              "status": "rejected_all_candidates",
+              "energy_before": -1343.0245322738351,
+              "energy_after": -1343.0245322738351,
+              "score_before": 1343.0245322738351,
+              "score_after": 1343.0245322738351,
+              "nominal": {
+                "energy": -1343.0245322738351,
+                "score": 1343.0245322738351,
+                "final_latent_sha256": "c41d367634d04fc7c85d3f44c7eee056d71dfb09a1e7fd197751086b99f7de4f",
+                "energy_call": 0,
+                "energy_seconds": 175.73474119207822,
+                "cached_source": "/home/jm.lim/VideoREPA/runs/5b-pc-guidance-20261125/scene_01/jepa_steps30_40/spectral_energy/energy_0000.json",
+                "cache_hit": true
+              },
+              "attempts": [
+                {
+                  "relative_step": 0.004871248645930305,
+                  "factor": 1.0,
+                  "energy": -1297.0256656907197,
+                  "score": 1297.0256656907197,
+                  "final_latent_sha256": "6d7b29441a0ca0fd7ca7ee1f5de4ad6222e1a179a88fecadb3342e2a9c85cda7",
+                  "energy_call": 3,
+                  "energy_seconds": 137.43576211412437,
+                  "cache_hit": false,
+                  "relative_update_rms": 0.004943935666233301
+                },
+                {
+                  "relative_step": 0.0024356243229651524,
+                  "factor": 0.5,
+                  "energy": -1340.8876738704698,
+                  "score": 1340.8876738704698,
+                  "final_latent_sha256": "fc0c6fa6e243cfe844888148b9a2c258cefe4d900cf904b8c04d42aea8e78418",
+                  "energy_call": 4,
+                  "energy_seconds": 137.11273476015776,
+                  "cache_hit": false,
+                  "relative_update_rms": 0.0024345656856894493
+                },
+                {
+                  "relative_step": 0.0012178121614825762,
+                  "factor": 0.25,
+                  "energy": -1319.2874087423027,
+                  "score": 1319.2874087423027,
+                  "final_latent_sha256": "654c72bbf3cdaccd1f8d5758c4d95deef6b305f63902652def298f9f64b8b80e",
+                  "energy_call": 5,
+                  "energy_seconds": 136.44035165081732,
+                  "cache_hit": false,
+                  "relative_update_rms": 0.001152252429164946
+                }
+              ],
+              "selected_relative_step": null,
+              "relative_update_rms": 0.0,
+              "historical_quadratic_proposal": 0.004871248645930305,
+              "minimum_relative_decrease": 1e-05,
+              "optimizer": "Historical quadratic step proposal with backtracking; all candidates checked using full spectral energy",
+              "remaining_rollout_steps": 9,
+              "seconds": 638.3037799568847
+            }
+          ],
+          "accepted_steps": 0,
+          "pixel_mae_from_baseline": 0.0,
+          "raw_energy_before": -1343.0245322738351,
+          "raw_energy_after": -1343.0245322738351,
+          "exact_terminal_rollout_match": true
+        }
+      ],
+      "delta_pc": 0.0,
+      "delta_sa": 0.0,
+      "comparison": "/home/jm.lim/VideoREPA/runs/5b-pc-guidance-refined-20261125/scene_01_comparison.mp4",
+      "scope": "Adaptive smaller-step follow-up after zero accepted corrections; one prompt, one seed, same full spectral objective; no PC-guided parameter choice."
+    },
+    "visual_review": {
+      "recorded_utc": "2026-11-25T09:57:40.405636+00:00",
+      "before_reading_new_pc_scores": true,
+      "reviewer": "Assistant contact-sheet inspection; not blinded human ground truth or continuous-speed playback",
+      "exact_baseline_video_match": true,
+      "video_sha256": "45f25b09cd6f9abc8c5e6bb4f71b46a0cb38063503d27f10f78bf7e9149169aa",
+      "observation": "Refined video is byte-identical to baseline. Hammer approaches and repeatedly occludes/contacts the nail; exposed nail height remains nearly unchanged before/after. No intervention or new visual improvement because all six smaller-step candidates were rejected."
+    }
+  },
+  "primary_results": {
+    "state": "complete",
+    "results": [
+      {
+        "scene": "hammer",
+        "line_1based": 111,
+        "conditions": [
+          {
+            "variant": "baseline",
+            "pc": 0.02294921875,
+            "sa": 0.75390625,
+            "video": "/home/jm.lim/VideoREPA/runs/5b-pc-guidance-20261125/scene_01/baseline/prompt_000_seed_42.mp4",
+            "video_sha256": "45f25b09cd6f9abc8c5e6bb4f71b46a0cb38063503d27f10f78bf7e9149169aa",
+            "generation_seconds": 408.99514700309373,
+            "mean_frame_difference": 4.833880424499512
+          },
+          {
+            "variant": "jepa_steps30_40",
+            "pc": 0.02294921875,
+            "sa": 0.75390625,
+            "video": "/home/jm.lim/VideoREPA/runs/5b-pc-guidance-20261125/scene_01/jepa_steps30_40/prompt_000_seed_42.mp4",
+            "video_sha256": "45f25b09cd6f9abc8c5e6bb4f71b46a0cb38063503d27f10f78bf7e9149169aa",
+            "generation_seconds": 1787.0406894921325,
+            "mean_frame_difference": 4.833880424499512,
+            "pixel_mae_from_baseline": 0.0,
+            "accepted_steps": 0,
+            "updates": [
+              {
+                "kind": "update",
+                "step_index": 30,
+                "timestep": 399,
+                "status": "rejected_all_candidates",
+                "energy_before": -1343.0245322738351,
+                "energy_after": -1343.0245322738351,
+                "score_before": 1343.0245322738351,
+                "score_after": 1343.0245322738351,
+                "nominal": {
+                  "energy": -1343.0245322738351,
+                  "score": 1343.0245322738351,
+                  "final_latent_sha256": "c41d367634d04fc7c85d3f44c7eee056d71dfb09a1e7fd197751086b99f7de4f",
+                  "energy_call": 0,
+                  "energy_seconds": 175.73474119207822,
+                  "cache_hit": false
+                },
+                "attempts": [
+                  {
+                    "sign": 1,
+                    "energy": -1314.047212412464,
+                    "score": 1314.047212412464,
+                    "final_latent_sha256": "17b8d26bd19c9c313c8f50a8b8a1baeabb2632302e24ad5d587665f1b619dec1",
+                    "energy_call": 1,
+                    "energy_seconds": 141.75558540713973,
+                    "cache_hit": false,
+                    "relative_update_rms": 0.030042463913559914
+                  },
+                  {
+                    "sign": -1,
+                    "energy": -1264.084601939382,
+                    "score": 1264.084601939382,
+                    "final_latent_sha256": "838be493b8549021a0e05213113047f2723702b73fa2b3d70cdc482ce54be135",
+                    "energy_call": 2,
+                    "energy_seconds": 137.63090439490043,
+                    "cache_hit": false,
+                    "relative_update_rms": 0.030043186619877815
+                  }
+                ],
+                "selected_sign": null,
+                "relative_update_rms": 0.0,
+                "proposal": "Normalized epsilon CFG residual; both signs tested with full spectral energy",
+                "optimizer": "Bounded derivative-free bidirectional search; not exact gradient or TITAN reproduction",
+                "energy_direction": "Minimize negative non-null log singular-value sum",
+                "remaining_rollout_steps": 19,
+                "seconds": 904.0466816569678
+              },
+              {
+                "kind": "update",
+                "step_index": 40,
+                "timestep": 199,
+                "status": "rejected_all_candidates",
+                "energy_before": -1343.0245322738351,
+                "energy_after": -1343.0245322738351,
+                "score_before": 1343.0245322738351,
+                "score_after": 1343.0245322738351,
+                "nominal": {
+                  "energy": -1343.0245322738351,
+                  "score": 1343.0245322738351,
+                  "final_latent_sha256": "c41d367634d04fc7c85d3f44c7eee056d71dfb09a1e7fd197751086b99f7de4f",
+                  "energy_call": 0,
+                  "energy_seconds": 175.73474119207822,
+                  "cache_hit": true
+                },
+                "attempts": [
+                  {
+                    "sign": 1,
+                    "energy": -1326.8892188141267,
+                    "score": 1326.8892188141267,
+                    "final_latent_sha256": "be3ca78d944b37cc1a8cb19d275de1c030f05d48476cff888779eb1e30b217de",
+                    "energy_call": 3,
+                    "energy_seconds": 137.08121706405655,
+                    "cache_hit": false,
+                    "relative_update_rms": 0.029710642993450165
+                  },
+                  {
+                    "sign": -1,
+                    "energy": -1311.3692161810905,
+                    "score": 1311.3692161810905,
+                    "final_latent_sha256": "1ad67fe4e5f2bf3ab4aafa3235ba9e0d709dd2c912af1ed4ef4760331d141998",
+                    "energy_call": 4,
+                    "energy_seconds": 139.673782692058,
+                    "cache_hit": false,
+                    "relative_update_rms": 0.02970949374139309
+                  }
+                ],
+                "selected_sign": null,
+                "relative_update_rms": 0.0,
+                "proposal": "Normalized epsilon CFG residual; both signs tested with full spectral energy",
+                "optimizer": "Bounded derivative-free bidirectional search; not exact gradient or TITAN reproduction",
+                "energy_direction": "Minimize negative non-null log singular-value sum",
+                "remaining_rollout_steps": 9,
+                "seconds": 443.5926821799949
+              }
+            ],
+            "exact_terminal_rollout_match": true,
+            "raw_energy_before": -1343.0245322738351,
+            "raw_energy_after": -1343.0245322738351
+          }
+        ],
+        "delta_pc": 0.0,
+        "delta_sa": 0.0,
+        "comparison": "/home/jm.lim/VideoREPA/runs/5b-pc-guidance-20261125/scene_01_comparison.mp4"
+      },
+      {
+        "scene": "wheel",
+        "line_1based": 26,
+        "conditions": [
+          {
+            "variant": "baseline",
+            "pc": 0.1328125,
+            "sa": 0.9453125,
+            "video": "/home/jm.lim/VideoREPA/runs/5b-variant-validation-20261125/scene_01/baseline/prompt_000_seed_42.mp4",
+            "video_sha256": "42cddba2b202ef82d63e5026233393b6c3326791a466695aa1bf56dcd4d5cc6e",
+            "generation_seconds": 364.9596528769471,
+            "mean_frame_difference": 7.977463245391846
+          },
+          {
+            "variant": "jepa_steps30_40",
+            "pc": 0.1640625,
+            "sa": 0.94140625,
+            "video": "/home/jm.lim/VideoREPA/runs/5b-pc-guidance-20261125/scene_02/jepa_steps30_40/prompt_000_seed_42.mp4",
+            "video_sha256": "71bb7d388f7eda17ec26cf0343149fd95280d23877eab6fc2896a476e64c7147",
+            "generation_seconds": 1715.0928562178742,
+            "mean_frame_difference": 7.771399974822998,
+            "pixel_mae_from_baseline": 3.0447640419006348,
+            "accepted_steps": 2,
+            "updates": [
+              {
+                "kind": "update",
+                "step_index": 30,
+                "timestep": 399,
+                "status": "applied",
+                "energy_before": -1018.7343905264803,
+                "energy_after": -1058.5716673821819,
+                "score_before": 1018.7343905264803,
+                "score_after": 1058.5716673821819,
+                "nominal": {
+                  "energy": -1018.7343905264803,
+                  "score": 1018.7343905264803,
+                  "final_latent_sha256": "eb4e3e06cf4258e83bfd6585c7afeee673db6395b6d54e9738caae9eda2033dc",
+                  "energy_call": 0,
+                  "energy_seconds": 171.41602762788534,
+                  "cache_hit": false
+                },
+                "attempts": [
+                  {
+                    "sign": 1,
+                    "energy": -1058.5716673821819,
+                    "score": 1058.5716673821819,
+                    "final_latent_sha256": "799394ebb4c3db693db3a319cf9e972f986fff81a547782c72f513526a11602e",
+                    "energy_call": 1,
+                    "energy_seconds": 139.15894911903888,
+                    "cache_hit": false,
+                    "relative_update_rms": 0.030154967680573463
+                  },
+                  {
+                    "sign": -1,
+                    "energy": -1020.1508488969678,
+                    "score": 1020.1508488969678,
+                    "final_latent_sha256": "7009f7a3734ac513f9bc50d698dc2115b15951a42a0085c7a745215d903bec7d",
+                    "energy_call": 2,
+                    "energy_seconds": 139.69468034897,
+                    "cache_hit": false,
+                    "relative_update_rms": 0.030156901106238365
+                  }
+                ],
+                "selected_sign": 1,
+                "relative_update_rms": 0.030154967680573463,
+                "proposal": "Normalized epsilon CFG residual; both signs tested with full spectral energy",
+                "optimizer": "Bounded derivative-free bidirectional search; not exact gradient or TITAN reproduction",
+                "energy_direction": "Minimize negative non-null log singular-value sum",
+                "remaining_rollout_steps": 19,
+                "seconds": 870.8716242150404
+              },
+              {
+                "kind": "update",
+                "step_index": 40,
+                "timestep": 199,
+                "status": "applied",
+                "energy_before": -1058.5716673821819,
+                "energy_after": -1086.1271794477695,
+                "score_before": 1058.5716673821819,
+                "score_after": 1086.1271794477695,
+                "nominal": {
+                  "energy": -1058.5716673821819,
+                  "score": 1058.5716673821819,
+                  "final_latent_sha256": "799394ebb4c3db693db3a319cf9e972f986fff81a547782c72f513526a11602e",
+                  "energy_call": 1,
+                  "energy_seconds": 139.15894911903888,
+                  "cache_hit": true
+                },
+                "attempts": [
+                  {
+                    "sign": 1,
+                    "energy": -1086.1271794477695,
+                    "score": 1086.1271794477695,
+                    "final_latent_sha256": "3d6a5a2feb40fdbc79319da2ba2d9ceff40073318b67d69a6321e213b8b1279d",
+                    "energy_call": 3,
+                    "energy_seconds": 136.6451306680683,
+                    "cache_hit": false,
+                    "relative_update_rms": 0.03004673309624195
+                  },
+                  {
+                    "sign": -1,
+                    "energy": -1064.4901435664183,
+                    "score": 1064.4901435664183,
+                    "final_latent_sha256": "2dee5789e2d5f60a5b0f647f9bef0ad77cbb25e982bedce74e8e50527a92d2b5",
+                    "energy_call": 4,
+                    "energy_seconds": 137.39133203681558,
+                    "cache_hit": false,
+                    "relative_update_rms": 0.030048388987779617
+                  }
+                ],
+                "selected_sign": 1,
+                "relative_update_rms": 0.03004673309624195,
+                "proposal": "Normalized epsilon CFG residual; both signs tested with full spectral energy",
+                "optimizer": "Bounded derivative-free bidirectional search; not exact gradient or TITAN reproduction",
+                "energy_direction": "Minimize negative non-null log singular-value sum",
+                "remaining_rollout_steps": 9,
+                "seconds": 440.6441033061128
+              }
+            ],
+            "exact_terminal_rollout_match": true,
+            "raw_energy_before": -1018.7343905264803,
+            "raw_energy_after": -1086.1271794477695
+          }
+        ],
+        "delta_pc": 0.03125,
+        "delta_sa": -0.00390625,
+        "comparison": "/home/jm.lim/VideoREPA/runs/5b-pc-guidance-20261125/scene_02_comparison.mp4"
+      }
+    ],
+    "mean_delta_pc": 0.015625,
+    "pc_improved": 1,
+    "n": 2,
+    "scope": "Matched two-prompt one-seed development intervention; actual energy-tested corrections at steps30,40; not full-schedule or a benchmark."
+  },
+  "primary_visual_review": {
+    "recorded_utc": "2026-11-25T09:22:53.660395+00:00",
+    "reviewer": "Assistant inspection of all-frame contact sheets; labels visible, not blinded human physics ground truth or continuous-speed playback",
+    "before_reading_new_pc_scores": true,
+    "scenes": [
+      {
+        "scene": "hammer",
+        "observation": "Guided output is byte-identical to baseline; zero accepted corrections. No new visual outcome."
+      },
+      {
+        "scene": "wheel",
+        "observation": "Tire, ground and shadow remain coherent. Wheel position sequence and camera framing broadly match baseline; road crack/texture and local shading differ. No obvious freeze or gross object collapse in the 49-frame sheet.",
+        "physics_assessment": "Cropped tire and camera/object motion prevent a confident rolling/contact/slip judgment. No independently established physical improvement from this review."
+      }
+    ]
+  },
+  "interpretation": "Wheel shows a matched PC increase of 0.03125 after two accepted full-energy-decreasing corrections, with SA change -0.00390625. Initial and refined hammer runs applied zero corrections and exactly reproduced baseline, so they do not test the PC effect of an actual correction. Two development prompts, one seed, no direction-only or compute-matched control: neither general physical correctness nor unique benefit of energy selection is established.",
+  "completed_utc": "2026-11-25T09:59:04.540171+00:00",
+  "completed_outputs": {
+    "primary_summary": "runs/5b-pc-guidance-20261125/summary.json",
+    "refined_summary": "runs/5b-pc-guidance-refined-20261125/summary.json",
+    "wheel_comparison": "runs/5b-pc-guidance-20261125/scene_02_comparison.mp4",
+    "hammer_initial_comparison": "runs/5b-pc-guidance-20261125/scene_01_comparison.mp4",
+    "hammer_refined_comparison": "runs/5b-pc-guidance-refined-20261125/scene_01_comparison.mp4",
+    "pc_sa_plot": "runs/5b-pc-guidance-20261125/paired_pc_sa.png"
+  },
+  "compute": {
+    "hammer_initial": {
+      "generation_seconds": 1787.0406894921325,
+      "full_energy_evaluations": 5,
+      "energy_seconds_total": 731.8762307502329,
+      "peak_process_allocated_gpu_gib": 14.65274429321289,
+      "temporary_cpu_jacobian_gib": 12
+    },
+    "wheel_initial": {
+      "generation_seconds": 1715.0928562178742,
+      "full_energy_evaluations": 5,
+      "energy_seconds_total": 724.3061198007781,
+      "peak_process_allocated_gpu_gib": 14.65274429321289,
+      "temporary_cpu_jacobian_gib": 12
+    },
+    "hammer_refined": {
+      "generation_seconds": 2018.9155989140272,
+      "full_energy_evaluations": 6,
+      "energy_seconds_total": 825.5386630052235,
+      "peak_process_allocated_gpu_gib": 14.650685787200928,
+      "temporary_cpu_jacobian_gib": 12
+    }
+  },
+  "final_verification": {
+    "both_batches_complete": true,
+    "source_hashes_match_frozen_protocols": true,
+    "all_terminal_latent_checks_passed": true,
+    "comparison_videos_verified": "1152x424, 49 frames, 8 fps",
+    "refined_exact_baseline_video_match": true,
+    "tests": "16 relevant CPU tests passed before execution; GPU scorer parity absolute error 3.72e-7; unchanged baseline SHA reproduced."
+  }
+}

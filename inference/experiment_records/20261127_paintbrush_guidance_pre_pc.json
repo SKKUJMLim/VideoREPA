@@ -1,0 +1,114 @@
+{
+  "created_at_utc": "2026-11-26T21:43:04.297626+00:00",
+  "artifacts": {
+    "created_at_utc": "2026-11-26T21:38:08.275148+00:00",
+    "source": {
+      "manifest": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0008/physical_guidance/manifest.json",
+      "manifest_sha256": "df13caaa2ab8d9e697256b4f5a56a23e18a49aa38ab62a54cb3e3f58640c9345",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0008/physical_guidance/prompt_000_seed_42.mp4",
+      "video_sha256": "d70f293f0033d5210e6879c1e3fe836641126fa2cbc1b9311526e9c817c5ee16",
+      "method": "jepa-clean",
+      "seed": 42,
+      "prompt": "In a well-lit art studio, a paintbrush with soft, delicate bristles is poised above a blank canvas. The camera captures a smooth, sweeping motion as the bristles of the brush touch the canvas, leaving a streak of vibrant color. With each movement, the brush glides effortlessly, creating broad, fluid strokes that build the composition. The bristles, slightly splayed with color, continue to move across the canvas, adding layers of texture and depth to the artwork as the camera follows the painter's every stroke.",
+      "generation_seconds": 2625.387510556029,
+      "stream": {
+        "width": 720,
+        "height": 480,
+        "avg_frame_rate": "8/1",
+        "nb_frames": "49"
+      }
+    },
+    "baseline": {
+      "manifest": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0008/cogvideox/manifest.json",
+      "manifest_sha256": "507d2c7539e3357fa1a6a56039f9f588f54f546a41c64084c490c459f2e55b2e",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0008/cogvideox/prompt_000_seed_42.mp4",
+      "video_sha256": "5780f237ead58c9e0f5118daa3237366cd3c569580feeccd8932ace276e14ea5",
+      "method": "original_cogvideox_5b",
+      "seed": 42,
+      "prompt": "In a well-lit art studio, a paintbrush with soft, delicate bristles is poised above a blank canvas. The camera captures a smooth, sweeping motion as the bristles of the brush touch the canvas, leaving a streak of vibrant color. With each movement, the brush glides effortlessly, creating broad, fluid strokes that build the composition. The bristles, slightly splayed with color, continue to move across the canvas, adding layers of texture and depth to the artwork as the camera follows the painter's every stroke.",
+      "generation_seconds": 287.6789180620108,
+      "stream": {
+        "width": 720,
+        "height": 480,
+        "avg_frame_rate": "8/1",
+        "nb_frames": "49"
+      }
+    },
+    "diagnostics": {
+      "mean_frame_difference": 12.702590942382812,
+      "pixel_mae_vs_baseline": 1.2311517000198364,
+      "baseline_mean_frame_difference": 12.734960556030273
+    },
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0008/physical_guidance/review_artifacts_pre_pc/all_frames.jpg",
+    "contact_sheet_sha256": "6444ab1d10615c034b2dba6d8160914407fe4a82c5c21c1a2c5db70cd64096b4",
+    "script_sha256": "0a819d91d7c8094d84a58d55d8182d1fb05b21c0b5290ce87c95626b143fd9bd",
+    "pc_sa_read_by_this_tool": false,
+    "visual_review": "pending; artifact generation does not constitute visual inspection",
+    "limitations": [
+      "Pixel/motion statistics do not measure physical correctness.",
+      "These checks do not replace the frozen experiment protocol audit.",
+      "Model changes can change composition despite shared prompt/seed.",
+      "No claim that the reviewer is blinded or that scoring has not occurred."
+    ]
+  },
+  "visual_review": {
+    "created_at_utc": "2026-11-26T21:43:04.297626+00:00",
+    "line_1based": 8,
+    "variant": "physical_guidance",
+    "video_sha256": "d70f293f0033d5210e6879c1e3fe836641126fa2cbc1b9311526e9c817c5ee16",
+    "baseline_sha256": "5780f237ead58c9e0f5118daa3237366cd3c569580feeccd8932ace276e14ea5",
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0008/physical_guidance/review_artifacts_pre_pc/all_frames.jpg",
+    "contact_sheet_sha256": "6444ab1d10615c034b2dba6d8160914407fe4a82c5c21c1a2c5db70cd64096b4",
+    "native_detail": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0008/physical_guidance/review_artifacts_pre_pc/native_contact_detail.jpg",
+    "native_detail_sha256": "558b73ab736d92c69553ed1b6dcdfd17d7ca116e346a7b4389df7aca5262bc50",
+    "scope": "All49 baseline/guided frames plus guided native5/13/23/25/36/48 inspected before reading this scene PC/SA; method labels and earlier-scene scores known.",
+    "pc_sa_read": false,
+    "observed": [
+      "Brush contact, sweeping, lifting and bending bristles remain present, with elongated colored paint lines retained.",
+      "Broad brush/ferrule geometry and painting action are preserved with small local changes; no clear gross collapse or established physical repair.",
+      "Paint is already present at the opening; the requested blank starting canvas is not restored."
+    ],
+    "physics_verdict": "Broad painting action preserved; no established physical correction.",
+    "limitations": [
+      "Contact-sheet/native-still inspection is not continuous playback or independent expert assessment.",
+      "Blur and shallow focus limit fine contact/paint-transfer timing judgment.",
+      "Initial paint and incomplete prompt detail do not alone establish a physical-law violation."
+    ]
+  },
+  "guidance": {
+    "scheduled_steps": [
+      25,
+      30,
+      35,
+      40,
+      45
+    ],
+    "accepted_steps": [
+      30,
+      45
+    ],
+    "selected_signs": [
+      null,
+      1,
+      null,
+      null,
+      -1
+    ],
+    "native_prediction_checks": 5,
+    "all_exact_match": true,
+    "energy_seconds": 2076.271630752133,
+    "energy_fraction": 0.7908438744390922,
+    "generation_cost_ratio": 9.126103255123173
+  },
+  "comparison": {
+    "path": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0008/baseline_vs_guidance_pre_pc.mp4",
+    "sha256": "c09fb9980fc7a665ef5a6d71c00e4c4aafd7397422cb212d30dfb67bcc606ee5",
+    "stream": {
+      "width": 1152,
+      "height": 424,
+      "avg_frame_rate": "8/1",
+      "nb_frames": "49"
+    }
+  },
+  "pc_sa": "not read during review; terminal scoring in progress"
+}

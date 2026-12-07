@@ -1,0 +1,397 @@
+{
+  "state": "complete",
+  "date_kst": "2026-12-03",
+  "batch": "/home/jm.lim/VideoREPA/runs/5b-guide5-full-evaluation-20261203",
+  "request": "Evaluate completed full5-step guidance videos",
+  "n": 332,
+  "reserved_excluded": [
+    65,
+    69,
+    73,
+    100,
+    103,
+    126,
+    150,
+    173,
+    224,
+    341
+  ],
+  "analysis": {
+    "state": "complete",
+    "created_at_utc": "2026-12-02T22:19:48.157873+00:00",
+    "n": 332,
+    "means": {
+      "cogvideox": {
+        "pc": 0.3923711661832878,
+        "sa": 0.6328867286084646,
+        "generation_seconds": 289.56100814644714
+      },
+      "videorepa": {
+        "pc": 0.3940081309123212,
+        "sa": 0.6629415481205446,
+        "generation_seconds": 292.23783084311725
+      },
+      "guide5": {
+        "pc": 0.3903752522296216,
+        "sa": 0.6431605740483984,
+        "generation_seconds": 531.7724971622955
+      }
+    },
+    "guide5_vs_cogvideox": {
+      "pc": {
+        "n": 332,
+        "baseline_mean": 0.3923711661832878,
+        "method_mean": 0.3903752522296216,
+        "delta_mean": -0.0019959139536662274,
+        "descriptive_bootstrap95": [
+          -0.005660419004509248,
+          0.001649492332734259
+        ],
+        "up": 115,
+        "down": 119,
+        "tie": 98
+      },
+      "sa": {
+        "n": 332,
+        "baseline_mean": 0.6328867286084646,
+        "method_mean": 0.6431605740483984,
+        "delta_mean": 0.010273845439933869,
+        "descriptive_bootstrap95": [
+          0.0002889827611934709,
+          0.02097884813346059
+        ],
+        "up": 142,
+        "down": 118,
+        "tie": 72
+      },
+      "pc_fp32": {
+        "n": 332,
+        "baseline_mean": 0.3924921007591288,
+        "method_mean": 0.3904204674034256,
+        "delta_mean": -0.0020716333557032496,
+        "descriptive_bootstrap95": [
+          -0.0057352652474508495,
+          0.0015778285914440136
+        ],
+        "up": 115,
+        "down": 119,
+        "tie": 98
+      },
+      "sa_fp32": {
+        "n": 332,
+        "baseline_mean": 0.632916314552124,
+        "method_mean": 0.6431491305904482,
+        "delta_mean": 0.010232816038324127,
+        "descriptive_bootstrap95": [
+          0.0002558295741544016,
+          0.020923617160415048
+        ],
+        "up": 143,
+        "down": 123,
+        "tie": 66
+      },
+      "both_up": 61,
+      "pc_up_sa_down": 32
+    },
+    "guide5_vs_videorepa": {
+      "pc": {
+        "n": 332,
+        "baseline_mean": 0.3940081309123212,
+        "method_mean": 0.3903752522296216,
+        "delta_mean": -0.0036328786826995483,
+        "descriptive_bootstrap95": [
+          -0.019055350430040474,
+          0.011657206983451386
+        ],
+        "up": 156,
+        "down": 151,
+        "tie": 25
+      },
+      "sa": {
+        "n": 332,
+        "baseline_mean": 0.6629415481205446,
+        "method_mean": 0.6431605740483984,
+        "delta_mean": -0.01978097407214613,
+        "descriptive_bootstrap95": [
+          -0.05230700172573687,
+          0.012029813203107887
+        ],
+        "up": 154,
+        "down": 161,
+        "tie": 17
+      },
+      "pc_fp32": {
+        "n": 332,
+        "baseline_mean": 0.3940931390129389,
+        "method_mean": 0.3904204674034256,
+        "delta_mean": -0.003672671609513282,
+        "descriptive_bootstrap95": [
+          -0.019061094106256355,
+          0.011621642935598909
+        ],
+        "up": 156,
+        "down": 151,
+        "tie": 25
+      },
+      "sa_fp32": {
+        "n": 332,
+        "baseline_mean": 0.6629209747636404,
+        "method_mean": 0.6431491305904482,
+        "delta_mean": -0.01977184417319222,
+        "descriptive_bootstrap95": [
+          -0.05229763685054831,
+          0.012036872912361949
+        ],
+        "up": 157,
+        "down": 163,
+        "tie": 12
+      },
+      "both_up": 86,
+      "pc_up_sa_down": 57
+    },
+    "videorepa_vs_cogvideox": {
+      "pc": {
+        "n": 332,
+        "baseline_mean": 0.3923711661832878,
+        "method_mean": 0.3940081309123212,
+        "delta_mean": 0.0016369647290333208,
+        "descriptive_bootstrap95": [
+          -0.014000961579472185,
+          0.01718993933804064
+        ],
+        "up": 151,
+        "down": 150,
+        "tie": 31
+      },
+      "sa": {
+        "n": 332,
+        "baseline_mean": 0.6328867286084646,
+        "method_mean": 0.6629415481205446,
+        "delta_mean": 0.030054819512079996,
+        "descriptive_bootstrap95": [
+          -0.0002517594540693665,
+          0.06087161025189493
+        ],
+        "up": 164,
+        "down": 149,
+        "tie": 19
+      },
+      "pc_fp32": {
+        "n": 332,
+        "baseline_mean": 0.3924921007591288,
+        "method_mean": 0.3940931390129389,
+        "delta_mean": 0.0016010382538100324,
+        "descriptive_bootstrap95": [
+          -0.01403265045405259,
+          0.017164167738098833
+        ],
+        "up": 151,
+        "down": 150,
+        "tie": 31
+      },
+      "sa_fp32": {
+        "n": 332,
+        "baseline_mean": 0.632916314552124,
+        "method_mean": 0.6629209747636404,
+        "delta_mean": 0.03000466021151635,
+        "descriptive_bootstrap95": [
+          -0.00028932899409792615,
+          0.060816943180901244
+        ],
+        "up": 165,
+        "down": 150,
+        "tie": 17
+      },
+      "both_up": 87,
+      "pc_up_sa_down": 58
+    },
+    "new324_only": {
+      "pc": {
+        "n": 324,
+        "baseline_mean": 0.398358804208261,
+        "method_mean": 0.39659994619864003,
+        "delta_mean": -0.001758858009620949,
+        "descriptive_bootstrap95": [
+          -0.005516596193666811,
+          0.0019339019869580704
+        ],
+        "up": 113,
+        "down": 114,
+        "tie": 97
+      },
+      "sa": {
+        "n": 324,
+        "baseline_mean": 0.6316000414483341,
+        "method_mean": 0.642525420880612,
+        "delta_mean": 0.010925379432277916,
+        "descriptive_bootstrap95": [
+          0.0008100096458270233,
+          0.02175485170733782
+        ],
+        "up": 140,
+        "down": 114,
+        "tie": 70
+      },
+      "pc_fp32": {
+        "n": 324,
+        "baseline_mean": 0.3984784330586316,
+        "method_mean": 0.396645940450756,
+        "delta_mean": -0.0018324926078756465,
+        "descriptive_bootstrap95": [
+          -0.005600985415735466,
+          0.001863668878694975
+        ],
+        "up": 113,
+        "down": 114,
+        "tie": 97
+      },
+      "sa_fp32": {
+        "n": 324,
+        "baseline_mean": 0.6316341425626102,
+        "method_mean": 0.6425250989820575,
+        "delta_mean": 0.010890956419447276,
+        "descriptive_bootstrap95": [
+          0.0007834734155956282,
+          0.021717102729772474
+        ],
+        "up": 141,
+        "down": 119,
+        "tie": 64
+      },
+      "both_up": 60,
+      "pc_up_sa_down": 31
+    },
+    "energy": {
+      "lower_final_energy": 175,
+      "higher_final_energy": 157,
+      "baseline_mean": 0.2803726631498748,
+      "guided_mean": 0.2731917304098292,
+      "correlations_with_pc_gain": {
+        "energy_reduction": {
+          "pearson": 0.016979764472499857,
+          "spearman": 0.0014171206186520452
+        },
+        "relative_energy_reduction": {
+          "pearson": -0.010842010787032227,
+          "spearman": -0.021999268815913103
+        }
+      },
+      "pc_up_when_energy_lower": 59,
+      "mean_delta_pc_when_energy_lower": -0.0025556291852678573
+    },
+    "acceptance": {
+      "mean": 3.319277108433735,
+      "histogram": {
+        "0": 0,
+        "1": 13,
+        "2": 60,
+        "3": 112,
+        "4": 102,
+        "5": 45
+      }
+    },
+    "cost": {
+      "mean_energy_seconds": 4.942592984793404,
+      "mean_callback_seconds": 240.85147175268335
+    },
+    "checks": {
+      "baseline_repeated": [
+        {
+          "line": 32,
+          "baseline_repeated_exact": true
+        },
+        {
+          "line": 111,
+          "baseline_repeated_exact": true
+        }
+      ],
+      "reused8_guided_scores_exact": true,
+      "baseline_energy_cross_gpu": [
+        {
+          "line": 32,
+          "input_exact": true,
+          "relative_error": 0.0
+        },
+        {
+          "line": 12,
+          "input_exact": true,
+          "relative_error": 0.0
+        },
+        {
+          "line": 26,
+          "input_exact": true,
+          "relative_error": 0.0
+        },
+        {
+          "line": 59,
+          "input_exact": true,
+          "relative_error": 0.0
+        },
+        {
+          "line": 111,
+          "input_exact": true,
+          "relative_error": 0.0
+        },
+        {
+          "line": 133,
+          "input_exact": true,
+          "relative_error": 0.0
+        },
+        {
+          "line": 171,
+          "input_exact": true,
+          "relative_error": 0.0
+        },
+        {
+          "line": 257,
+          "input_exact": true,
+          "relative_error": 0.0
+        }
+      ],
+      "guided_energy_control_relative_error": 0.0
+    },
+    "limitations": [
+      "Single seed42, descriptive development evaluation; reserved10 excluded.",
+      "PC and SA are model scores, not human physical ground truth.",
+      "PC is caption-free; joint SA/action preservation required.",
+      "Energy is finite pooled encoder sensitivity, not JEPA-SCORE or verified physical likelihood.",
+      "32-frame evaluator can miss short events.",
+      "VideoREPA and CogVideoX scores reused with matching hashes/provenance and repeated controls.",
+      "Guidance energy descent at intermediate estimates need not lower final MP4 energy."
+    ]
+  },
+  "visual_review": {
+    "lines": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "scope": "7 fixed frames per3 conditions, nonblind contact sheets only. Guidance retains near-baseline scenes/actions in these8; no clear physical repair established. Does not establish quality over all332."
+  },
+  "evaluation_recovery": "Initial evaluator exited143 after529 records. Preserved prefix; detached tmux evaluated original scenes264..334, with3 exact overlapping score/input/logit matches. Verified merged668 scores include332 guide clips plus2 baseline controls.",
+  "verification": "Same pinned evaluator/weights/software/preprocessing. Two baseline PC/SA controls and8 reused guided evaluations exactly match previous scores/logits. Eight baseline energy cross-GPU controls and1 guided control exactly match. All video hashes and5 native next-prediction checks verified.",
+  "interpretation": [
+    "No measured mean PC improvement at current fixed five-step guidance.",
+    "Small average SA increase is descriptive single-seed evidence, not confirmed physical repair.",
+    "Final-energy reduction and PC gain have near-zero linear and rank correlations; lowering this sensitivity energy is not supported as a PC-improving objective.",
+    "At mean8.86min versus baseline4.83min, added compute has no demonstrated PC benefit."
+  ],
+  "automatic_followup": false,
+  "artifact_sha256": {
+    "runs/5b-guide5-full-evaluation-20261203/analysis.json": "d0c19cc3b1c877c7273c967b4e41ff65f282a5792a5cd9b626c5481c3ad1046f",
+    "runs/5b-guide5-full-evaluation-20261203/scores_332_threeway.csv": "70953a2263949668ae5e67d480762f4209e9463baaa00e2c75dca5fa1bcf577e",
+    "runs/5b-guide5-full-evaluation-20261203/protocol.json": "882dbeab33874281c83e17c33009583db7561240713eb34a92545566b21fcded",
+    "runs/5b-guide5-full-evaluation-20261203/evaluation/videocon/provenance.json": "7b77265c8df114ec8b6fa4782147614bf95ba759e05c872adf65caa7731b66bd",
+    "runs/5b-guide5-full-evaluation-20261203/summary.png": "c41f88adbf9b318020c9640bb710ba0e20b8a80fd284b6f7a836d16e487079b0"
+  },
+  "source_sha256": {
+    "inference/scripts/analyze_full_guide5.py": "8d611b541f5371e9ffbe8ca6e665d3ab5907a6dd480e85050da3e8b0b89ed19b",
+    "inference/scripts/score_full_baseline_sensitivity.py": "be44f7ae6c4cc1babf083958d9aa65a672dbb6bbdb0cfa46de34cd49e8008c9c",
+    "inference/scripts/merge_full_guide5_evaluation.py": "c60619c5fb3b2185c7865e9016a12c42d244b84066f8f1fd70cff24f3e8aa24d"
+  }
+}

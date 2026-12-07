@@ -1,0 +1,25 @@
+{
+  "recorded_at_utc": "2026-11-26T16:00:10.254602+00:00",
+  "state": "verified",
+  "line_1based": 12,
+  "conditions": [
+    "alpha_005",
+    "alpha_010"
+  ],
+  "step_index": 25,
+  "checks": {
+    "input_sha256": true,
+    "clean_prediction_sha256": true,
+    "noisy_latent_sha256": true,
+    "energy_density": true,
+    "singular_values": true,
+    "estimate_timestep": true,
+    "estimate_cfg_scale": true
+  },
+  "nominal_energy": -2347.939489768929,
+  "source_sha256": {
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0012/alpha_005/spectral_energy/energy_0000.json": "0ac155539484c9a292e66821f9db2cd2eaa18dd628af02d70468c8ed0075735a",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0012/alpha_010/spectral_energy/energy_0000.json": "db98f17258047dc37d6335391f1a3739cff973e1fee5c42c8253874f15a81fe7"
+  },
+  "scope": "Before first correction, both strengths have identical noisy latent, next clean prediction, normalized encoder input and complete spectrum. Later trajectories are expected to differ after applying different correction strengths; this is numerical matching, not PC evidence."
+}

@@ -1,0 +1,82 @@
+{
+  "recorded_at_utc": "2026-11-26T22:51:53.436767+00:00",
+  "line_1based": 111,
+  "state": "exploratory_baseline_image_diagnostic",
+  "video_sha256": "3c3ebd010c139f6b2a126dc58ee5a65db27e37320a9c1e502322fe8864fbbfa4",
+  "accepted_frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    16,
+    17,
+    21,
+    22,
+    26,
+    27,
+    28,
+    31,
+    32,
+    35,
+    36,
+    37,
+    38,
+    39,
+    42,
+    43,
+    44,
+    46,
+    47
+  ],
+  "head_y_range_pixels": [
+    268.0,
+    271.0
+  ],
+  "front_edge_relative_range_pixels": [
+    119.5,
+    121.5
+  ],
+  "overlay_review": {
+    "frames": [
+      0,
+      14,
+      16,
+      21,
+      24,
+      31,
+      38,
+      48
+    ],
+    "observations": [
+      "Accepted displayed boxes locate the visible nail head.",
+      "Occluded displayed frames14/24 are rejected with low match confidence.",
+      "Visible final frame48 matches0.899 and is excluded under the unchanged0.9 threshold; threshold was not lowered to include it."
+    ],
+    "scope": "Eight displayed overlays checked, not independent full tracker accuracy validation."
+  },
+  "interpretation": "In the33 accepted frames, head center spans3 image pixels and relative plank-edge proxy spans2. Consistent with visually persistent nail height; not a3D insertion measurement or physical-law proof.",
+  "limitations": [
+    "ROI and threshold are exploratory and manually chosen on this baseline, not independent ground truth.",
+    "Template similarity can confuse occlusion, repeated texture or object deformation; overlay needs visual inspection.",
+    "Plank edge is not nail entry point; perspective/camera effects are not fully removed.",
+    "No3D insertion depth, force, material compliance or physical-law verdict.",
+    "No PC/SA or current guided output is read; existing generation protocols unchanged."
+  ],
+  "pc_sa_read": false,
+  "guidance_output_read": false,
+  "input_sha256": {
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0111/baseline/nail_position_v1/analyze.py": "ea1f3c9c80ac4dd991cb90cea7e3ec7e31891ab3f3e5af8c2112defcda8f4989",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0111/baseline/nail_position_v1/diagnostic.json": "0b967035d98ef675f3852061d69fd21ce84ecb5277780bef8760f15334acd885",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0111/baseline/nail_position_v1/localization_check.jpg": "db8c1ecd5a73c1e77a2b08d4295d552b2917d61814aecad299adf230f584d277"
+  }
+}

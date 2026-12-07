@@ -1,0 +1,196 @@
+{
+  "recorded_at_utc": "2026-11-26T22:40:28.014754+00:00",
+  "artifacts": {
+    "created_at_utc": "2026-11-26T22:39:32.618268+00:00",
+    "source": {
+      "manifest": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0009/physical_guidance/manifest.json",
+      "manifest_sha256": "9624547830f75705b788321fddce7035414b2372a0a89f91fdefb103f8e81465",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0009/physical_guidance/prompt_000_seed_42.mp4",
+      "video_sha256": "b090decaa72fcf0a90e38951909809963ada260ef13d4b195d4ba750f3b5f644",
+      "method": "jepa-clean",
+      "seed": 42,
+      "prompt": "In a cozy kitchen, a hand grips a metal whisk, which is poised above a small bowl filled with a single egg. The camera zooms in as the whisk is vigorously moved in circular motions, breaking the egg yolk and blending the egg whites into a smooth mixture. The whisk stirs rapidly, creating a frothy texture as the egg is thoroughly mixed. The camera follows the rhythmic motion of the whisk, capturing the slight splashes of egg that rise from the bowl as the egg becomes a unified, silky mixture ready for cooking.",
+      "generation_seconds": 2591.8884378110524,
+      "stream": {
+        "width": 720,
+        "height": 480,
+        "avg_frame_rate": "8/1",
+        "nb_frames": "49"
+      }
+    },
+    "baseline": {
+      "manifest": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0009/cogvideox/manifest.json",
+      "manifest_sha256": "038f3fc2f12d2571cfe410579efa2ebc7d71d7f63a8863cc582c0291a8cf2a4e",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0009/cogvideox/prompt_000_seed_42.mp4",
+      "video_sha256": "a6a02300c00f5be460ca30084b6e39c2762ae6cc992f87667490bec984d2c8db",
+      "method": "original_cogvideox_5b",
+      "seed": 42,
+      "prompt": "In a cozy kitchen, a hand grips a metal whisk, which is poised above a small bowl filled with a single egg. The camera zooms in as the whisk is vigorously moved in circular motions, breaking the egg yolk and blending the egg whites into a smooth mixture. The whisk stirs rapidly, creating a frothy texture as the egg is thoroughly mixed. The camera follows the rhythmic motion of the whisk, capturing the slight splashes of egg that rise from the bowl as the egg becomes a unified, silky mixture ready for cooking.",
+      "generation_seconds": 286.25739677087404,
+      "stream": {
+        "width": 720,
+        "height": 480,
+        "avg_frame_rate": "8/1",
+        "nb_frames": "49"
+      }
+    },
+    "diagnostics": {
+      "mean_frame_difference": 17.551061630249023,
+      "pixel_mae_vs_baseline": 1.4701536893844604,
+      "baseline_mean_frame_difference": 17.55156707763672
+    },
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0009/physical_guidance/review_artifacts_pre_pc/all_frames.jpg",
+    "contact_sheet_sha256": "95aec6eb681516c9cfb96bffb7bc62be357da4cd97a6fc52b12450e5bb3fb8ce",
+    "script_sha256": "0a819d91d7c8094d84a58d55d8182d1fb05b21c0b5290ce87c95626b143fd9bd",
+    "pc_sa_read_by_this_tool": false,
+    "visual_review": "pending; artifact generation does not constitute visual inspection",
+    "limitations": [
+      "Pixel/motion statistics do not measure physical correctness.",
+      "These checks do not replace the frozen experiment protocol audit.",
+      "Model changes can change composition despite shared prompt/seed.",
+      "No claim that the reviewer is blinded or that scoring has not occurred."
+    ]
+  },
+  "visual_review": {
+    "created_at_utc": "2026-11-26T22:40:28.014754+00:00",
+    "line_1based": 9,
+    "variant": "physical_guidance",
+    "video_sha256": "b090decaa72fcf0a90e38951909809963ada260ef13d4b195d4ba750f3b5f644",
+    "baseline_sha256": "a6a02300c00f5be460ca30084b6e39c2762ae6cc992f87667490bec984d2c8db",
+    "scope": "All49 guided frames plus native0/7/18/29/41/48 inspected against previously reviewed baseline before this scene PC/SA; method labels and earlier scene scores known.",
+    "pc_sa_read": false,
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0009/physical_guidance/review_artifacts_pre_pc/all_frames.jpg",
+    "contact_sheet_sha256": "95aec6eb681516c9cfb96bffb7bc62be357da4cd97a6fc52b12450e5bb3fb8ce",
+    "native_detail": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0009/physical_guidance/review_artifacts_pre_pc/native_mixing_detail.jpg",
+    "native_detail_sha256": "b0326a49230972e52d1f6400b5c0aded76cd09ed085d278b0d4e8ce2ade7929c",
+    "observed": [
+      "Repeated whisk sweeps/oscillations and surrounding liquid disturbance remain, with broad bowl/whisk geometry retained.",
+      "A distinct rounded orange yolk-like body persists to the final frame; clear completed rupture or uniform blending is still not established.",
+      "Small local liquid/edge/appearance changes do not establish restoration of the requested mixing outcome or a physical repair."
+    ],
+    "physics_verdict": "Broad whisking action preserved, but no established restoration of yolk rupture/unified mixing or physical correction.",
+    "limitations": [
+      "Blur and depth ambiguity obscure fine wire/yolk contact.",
+      "No measured immersion depth, force, viscosity or minimum mixing time; missing completion is not alone physical-law violation.",
+      "Contact sheets/native stills are not continuous playback or independent expert assessment."
+    ]
+  },
+  "guidance": {
+    "scheduled_steps": [
+      25,
+      30,
+      35,
+      40,
+      45
+    ],
+    "accepted_steps": [
+      45
+    ],
+    "selected_signs": [
+      null,
+      null,
+      null,
+      null,
+      -1
+    ],
+    "native_prediction_checks": 5,
+    "all_exact_match": true,
+    "energy_seconds": 2040.9190563310403,
+    "energy_fraction": 0.7874255027946625,
+    "generation_cost_ratio": 9.054398129267032
+  },
+  "decisions": [
+    {
+      "step": 25,
+      "nominal_energy": -1055.4692486886797,
+      "legacy_threshold": 1.0554692486886796,
+      "candidate_gains": [
+        {
+          "sign": 1,
+          "nominal_minus_candidate": -7.063985198799401
+        },
+        {
+          "sign": -1,
+          "nominal_minus_candidate": -35.209682409830975
+        }
+      ],
+      "selected": null
+    },
+    {
+      "step": 30,
+      "nominal_energy": -900.8320237726373,
+      "legacy_threshold": 0.9008320237726373,
+      "candidate_gains": [
+        {
+          "sign": 1,
+          "nominal_minus_candidate": -7.7926583585885965
+        },
+        {
+          "sign": -1,
+          "nominal_minus_candidate": -30.089978031606393
+        }
+      ],
+      "selected": null
+    },
+    {
+      "step": 35,
+      "nominal_energy": -872.2477771342087,
+      "legacy_threshold": 0.8722477771342088,
+      "candidate_gains": [
+        {
+          "sign": 1,
+          "nominal_minus_candidate": -26.35151467136393
+        },
+        {
+          "sign": -1,
+          "nominal_minus_candidate": -39.19234104130669
+        }
+      ],
+      "selected": null
+    },
+    {
+      "step": 40,
+      "nominal_energy": -918.2997463596096,
+      "legacy_threshold": 0.9182997463596095,
+      "candidate_gains": [
+        {
+          "sign": 1,
+          "nominal_minus_candidate": -5.793488506157473
+        },
+        {
+          "sign": -1,
+          "nominal_minus_candidate": -43.064713434778696
+        }
+      ],
+      "selected": null
+    },
+    {
+      "step": 45,
+      "nominal_energy": -838.1204598246202,
+      "legacy_threshold": 0.8381204598246202,
+      "candidate_gains": [
+        {
+          "sign": 1,
+          "nominal_minus_candidate": -8.583928682530086
+        },
+        {
+          "sign": -1,
+          "nominal_minus_candidate": 16.30444030367721
+        }
+      ],
+      "selected": -1
+    }
+  ],
+  "selection_diagnostic": "At25/30/35/40 both tested endpoints have higher energy than nominal; lowering any nonnegative descent threshold alone cannot accept them. This does not exclude a useful smaller step or another direction.45 accepts negative proposal with16.30444 energy decrease; denoising-step index is not a video-frame index.",
+  "comparison": {
+    "path": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0009/baseline_vs_guidance_pre_pc.mp4",
+    "sha256": "4354c94106a3d05e644b127f8c4bce55c61be7d2bc8be0a54cf219856dd41c63",
+    "stream": {
+      "width": 1152,
+      "height": 424,
+      "avg_frame_rate": "8/1",
+      "nb_frames": "49"
+    }
+  },
+  "pc_sa": "not read; terminal energy/scoring pending"
+}

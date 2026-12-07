@@ -1,0 +1,21 @@
+{
+  "created_at_utc": "2026-11-26T18:12:55.024309+00:00",
+  "diagnostic": "runs/5b-energy-revision-audit-20261126/regularized_bottle_failure_check.json",
+  "diagnostic_sha256": "fe3ac6fd35c03fc4d41bb0486c0cc2f0a089f15ee83e8d171533650bb28ccedf",
+  "fixed_lambda": 8.20617960568988,
+  "findings": [
+    "The PC/SA-worst2% bottle clip is also lowest under the predeclared regularized terminal-video energy.",
+    "Its regularized energy decreases69.37926844 versus baseline while PC decreases0.049072265625 and SA0.31640625.",
+    "The lowest20% ordered singular values contribute16.6936% of absolute paired log-singular change; this diagnostic does not indicate concentration solely in the smallest values."
+  ],
+  "implication": "Do not claim that small-singular suppression alone solves density/physics misalignment. Keep the fixed regularized intervention as an unvalidated hypothesis and retain signed-direction controls.",
+  "limitations": [
+    "Known development PC/SA, not independent validation.",
+    "Fixed predeclared lambda; no parameter search or PC-driven retuning.",
+    "Final-video ordering does not determine the outcome of a different guidance trajectory.",
+    "Rank bands compare ordered values, not aligned singular-vector modes.",
+    "No new GPU computation or change to running batches."
+  ],
+  "protocol_changed": false,
+  "regularized_intervention_completed": false
+}

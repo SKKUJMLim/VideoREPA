@@ -1,0 +1,42 @@
+{
+  "created_at_utc": "2026-12-07T06:00:13.452771+00:00",
+  "output": "/home/jm.lim/VideoREPA/runs/5b-st-jepa-direction-guidance-gpu3-20261207",
+  "source": "inference/scripts/run_st_jepa_balanced_study.py",
+  "tmux": "st-jepa-direction-gpu3-20261207",
+  "motivation": "Prior one-clip gradient concentrates92.8% squared norm in channel0; investigate, not established cause.",
+  "conditions": [
+    {
+      "name": "poststate01_clip3_steps5",
+      "strength": 0.01,
+      "steps": [
+        25,
+        30,
+        35,
+        40,
+        45
+      ],
+      "lowpass": false,
+      "direction_mode": "clip3"
+    },
+    {
+      "name": "poststate01_channelcap10_steps5",
+      "strength": 0.01,
+      "steps": [
+        25,
+        30,
+        35,
+        40,
+        45
+      ],
+      "lowpass": false,
+      "direction_mode": "channelcap10"
+    }
+  ],
+  "matched_control": "/home/jm.lim/VideoREPA/runs/5b-st-jepa-state-guidance-gpu3-20261205",
+  "test_results": {
+    "unit_tests_passed": 2,
+    "saved_gradient_transform_verified": true,
+    "existing_frozen_sources_unchanged": true
+  },
+  "no_physical_improvement_claim": true
+}

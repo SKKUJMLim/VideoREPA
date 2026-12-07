@@ -1,0 +1,77 @@
+{
+  "created_at_utc": "2026-11-26T16:15:55.817342+00:00",
+  "state": "prepared_and_CPU_tested; no follow-up GPU videos or selected strength",
+  "objective": "Execute existing prospective exact-fixed, regularized, projected64, positive/negative controls on the same eight development prompts after the frozen pilot.",
+  "sources": {
+    "inference/scripts/run_energy_followup_gpu3.py": "792e8c7934dde78457c463a97d376aa4e4cc7bcd114bf16867784231cac22997",
+    "inference/scripts/score_energy_followup_gpu3.py": "adf6ff6dd5c1efdd94c45e7d06e31a7b69af4ae446aa6c4dd325f5f111eb38a0",
+    "inference/tests/test_energy_followup_gpu3.py": "1ff9a5b8bf7ec7679aa1628834b4a2717c0b5b67c79dee1a43294a050196f303"
+  },
+  "tests": {
+    "count": 4,
+    "passed": 4,
+    "actual_live_pilot_admission": "rejected before reading selection or allocating GPU"
+  },
+  "preserved_batches": "Both original source/config/prompt hash verifiers passed after preparation.",
+  "scope": {
+    "lines": [
+      32,
+      12,
+      26,
+      59,
+      111,
+      133,
+      171,
+      257
+    ],
+    "new_variants": [
+      "exact_fixed",
+      "regularized",
+      "projected64",
+      "positive_control",
+      "negative_control"
+    ],
+    "new_videos": 40,
+    "reused_matched_videos": 16,
+    "seed": 42,
+    "physical_gpu": 3
+  },
+  "selection_record_required": {
+    "strength": "One of0.005/0.01/0.02, chosen globally after completed pilot review",
+    "reviewed_lines": [
+      32,
+      12,
+      26,
+      59,
+      111,
+      133,
+      171,
+      257
+    ],
+    "selection_scope": "development_only",
+    "rationale": "Document all paired PC/SA and action/quality tradeoffs, including failures",
+    "pilot_summary_sha256": "Hash of complete pilot_summary.json",
+    "visual_review_sha256": "Map string line numbers to hashes of each line_XXXX/strength_visual_review.json"
+  },
+  "preparation": "T2V_cogvideox/bin/python inference/scripts/run_energy_followup_gpu3.py prepare --output <new-versioned-output> --selection <completed-review-selection.json>",
+  "execution": "T2V_cogvideox/bin/python inference/scripts/run_energy_followup_gpu3.py run --output <new-versioned-output>",
+  "gates": [
+    "Original pilot has released its batch lock and completed32 videos/eight scored scenes.",
+    "Selected strength record hashes all eight visual reviews and the complete pilot summary.",
+    "Native projected scorer preflight passed with fixed rank64/basis and unchanged native source hashes.",
+    "Prepare freezes all reused manifests/logs, sources, configs, selection/review evidence and dependency hashes."
+  ],
+  "outputs": [
+    "All guidance decisions and exact native next-prediction parity checks",
+    "Final original full-JEPA MP4 energy for every condition, explicitly not final projected objective",
+    "Independent pinned VideoCon PC/SA for every condition",
+    "All49-frame contact sheets and six baseline-versus-method MP4s per scene"
+  ],
+  "limits": [
+    "Four CPU guard/protocol tests are not a native end-to-end pipeline test.",
+    "No automatic strength choice or promotion from development scores.",
+    "Independent reserved validation still requires subsequent frozen method selection and matched execution; this driver handles development only.",
+    "Platform-diving line3 diagnostic addendum remains separate from the eight-prompt pilot.",
+    "No native callback/video/speedup/PC result for the new methods yet."
+  ]
+}

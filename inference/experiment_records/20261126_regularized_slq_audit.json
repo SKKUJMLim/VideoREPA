@@ -1,0 +1,78 @@
+{
+  "recorded_at_utc": "2026-11-26T12:52:52.881955+00:00",
+  "state": "offline_accuracy_audit_complete",
+  "summary": "/home/jm.lim/VideoREPA/runs/5b-energy-revision-audit-20261126/regularized_slq/summary.json",
+  "regularizer": 8.20617960568988,
+  "observations": [
+    {
+      "depth": 8,
+      "probes": 16,
+      "operator_calls": 128,
+      "median_abs_score_error": 486.9830041170919,
+      "maximum_abs_score_error": 874.8149262969405,
+      "median_abs_lanczos_error": 491.4749232310339,
+      "median_abs_trace_error": 7.001710929288947,
+      "correct_control_directions": 9,
+      "control_pairs": 12,
+      "median_abs_paired_gain_error": 187.60544571961282,
+      "maximum_abs_paired_gain_error": 276.74323529876756
+    },
+    {
+      "depth": 16,
+      "probes": 16,
+      "operator_calls": 256,
+      "median_abs_score_error": 164.46346838870932,
+      "maximum_abs_score_error": 440.07464678110455,
+      "median_abs_lanczos_error": 169.6314106342187,
+      "median_abs_trace_error": 7.001710929288947,
+      "correct_control_directions": 12,
+      "control_pairs": 12,
+      "median_abs_paired_gain_error": 113.31874018951373,
+      "maximum_abs_paired_gain_error": 196.82690783701446
+    },
+    {
+      "depth": 32,
+      "probes": 16,
+      "operator_calls": 512,
+      "median_abs_score_error": 14.629434107370344,
+      "maximum_abs_score_error": 113.52133084139678,
+      "median_abs_lanczos_error": 15.092329745422944,
+      "median_abs_trace_error": 7.001710929288947,
+      "correct_control_directions": 12,
+      "control_pairs": 12,
+      "median_abs_paired_gain_error": 27.214497743636116,
+      "maximum_abs_paired_gain_error": 93.90507383547947
+    },
+    {
+      "depth": 64,
+      "probes": 16,
+      "operator_calls": 1024,
+      "median_abs_score_error": 7.096627884400505,
+      "maximum_abs_score_error": 23.088978551201762,
+      "median_abs_lanczos_error": 0.014904422126164718,
+      "median_abs_trace_error": 7.001710929288947,
+      "correct_control_directions": 12,
+      "control_pairs": 12,
+      "median_abs_paired_gain_error": 3.8568404429247494,
+      "maximum_abs_paired_gain_error": 32.05077337881585
+    },
+    {
+      "depth": 128,
+      "probes": 16,
+      "operator_calls": 2048,
+      "median_abs_score_error": 7.001710930773697,
+      "maximum_abs_score_error": 23.52875021872387,
+      "median_abs_lanczos_error": 3.183231456205249e-11,
+      "median_abs_trace_error": 7.001710929288947,
+      "correct_control_directions": 12,
+      "control_pairs": 12,
+      "median_abs_paired_gain_error": 3.8571181639297265,
+      "maximum_abs_paired_gain_error": 29.712707056418367
+    }
+  ],
+  "decision": "Do not replace exact spectral guidance with this plain low-probe SLQ estimator yet.",
+  "reason": "At depth64/probes16 the median paired-gain error is about3.86 and maximum32.05, versus the proposed total acceptance margin1.023. At depth16 all12 large control directions match but median gain error is113.32. Large-control sign accuracy is insufficient for small guided-candidate decisions.",
+  "cost": "128 to2048 abstract Gram operator actions per score in tested grids; no actual matrix-free encoder runtime measured, so no generation speedup established.",
+  "validation": "Two existing Lanczos tests passed; ten exact regularized Gram scores matched independent stored singular-value sums within1e-7.",
+  "recommendation": "Keep exact spectrum for initial regularized-energy interventions; revisit estimator bias/variance only after meaningful PC improvements are reproduced."
+}

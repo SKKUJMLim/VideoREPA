@@ -1,0 +1,79 @@
+{
+  "created_at_utc": "2026-11-26T19:53:13.668183+00:00",
+  "artifacts": {
+    "created_at_utc": "2026-11-26T19:52:45.611959+00:00",
+    "source": {
+      "manifest": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0007/videorepa/manifest.json",
+      "manifest_sha256": "179e88705116f51f9dc1aee5f5fd2871ba61ef52b51acd6e5f4bd162fc89c450",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0007/videorepa/prompt_000_seed_42.mp4",
+      "video_sha256": "502a0045c5c3ded9736fb194136835132f79740fe4c0a7fdd9234d9a45500676",
+      "method": "videorepa_5b",
+      "seed": 42,
+      "prompt": "In a bright kitchen sink, a soft, colorful sponge is held under a steady stream of running water. The camera zooms in as the sponge is pressed gently, releasing a thick lather of dish soap. The water flows over the sponge, rinsing the soap away, leaving the sponge clean and free of suds. The camera captures the soap bubbles dissolving into the water, which swirls down the drain, leaving the sponge ready for its next use in washing dishes.",
+      "generation_seconds": 287.6024421721231,
+      "stream": {
+        "width": 720,
+        "height": 480,
+        "avg_frame_rate": "8/1",
+        "nb_frames": "49"
+      }
+    },
+    "baseline": {
+      "manifest": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0007/cogvideox/manifest.json",
+      "manifest_sha256": "2215b7229c6ac5654015a74a46f4278435f4762d62c2fae2a27a28c23fd9c2db",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0007/cogvideox/prompt_000_seed_42.mp4",
+      "video_sha256": "35758d9674414db415384f95d0aef9195ca852bf936d009e78adf621c93e1bde",
+      "method": "original_cogvideox_5b",
+      "seed": 42,
+      "prompt": "In a bright kitchen sink, a soft, colorful sponge is held under a steady stream of running water. The camera zooms in as the sponge is pressed gently, releasing a thick lather of dish soap. The water flows over the sponge, rinsing the soap away, leaving the sponge clean and free of suds. The camera captures the soap bubbles dissolving into the water, which swirls down the drain, leaving the sponge ready for its next use in washing dishes.",
+      "generation_seconds": 289.0301093168091,
+      "stream": {
+        "width": 720,
+        "height": 480,
+        "avg_frame_rate": "8/1",
+        "nb_frames": "49"
+      }
+    },
+    "diagnostics": {
+      "mean_frame_difference": 7.350294589996338,
+      "pixel_mae_vs_baseline": 52.79884719848633,
+      "baseline_mean_frame_difference": 7.160092830657959
+    },
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0007/videorepa/review_artifacts_pre_pc/all_frames.jpg",
+    "contact_sheet_sha256": "e8f30a8e97f4b99635058307291e10ff91dac8ca63dca6480f116f4309a1476b",
+    "script_sha256": "0a819d91d7c8094d84a58d55d8182d1fb05b21c0b5290ce87c95626b143fd9bd",
+    "pc_sa_read_by_this_tool": false,
+    "visual_review": "pending; artifact generation does not constitute visual inspection",
+    "limitations": [
+      "Pixel/motion statistics do not measure physical correctness.",
+      "These checks do not replace the frozen experiment protocol audit.",
+      "Model changes can change composition despite shared prompt/seed.",
+      "No claim that the reviewer is blinded or that scoring has not occurred."
+    ]
+  },
+  "visual_review": {
+    "created_at_utc": "2026-11-26T19:53:13.668183+00:00",
+    "line_1based": 7,
+    "variant": "videorepa",
+    "video_sha256": "502a0045c5c3ded9736fb194136835132f79740fe4c0a7fdd9234d9a45500676",
+    "baseline_sha256": "35758d9674414db415384f95d0aef9195ca852bf936d009e78adf621c93e1bde",
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0007/videorepa/review_artifacts_pre_pc/all_frames.jpg",
+    "contact_sheet_sha256": "e8f30a8e97f4b99635058307291e10ff91dac8ca63dca6480f116f4309a1476b",
+    "scope": "All49-frame VideoREPA and baseline sheets reviewed before this scene PC/SA; method labels known",
+    "pc_sa_read": false,
+    "observed": [
+      "A hand holds a yellow/green sponge under a continuous bright faucet stream, with a visible sink drain.",
+      "The hand closes around the sponge; visible compression and a thick white foam patch develop around the fingers/spongelike object.",
+      "The hand/sponge moves farther toward the drain, becoming smaller in the view while water continues flowing.",
+      "The squeeze/foam sequence is more explicit than baseline, but a fully foam-free released sponge endpoint is not clearly verified."
+    ],
+    "physics_verdict": "More explicit requested squeeze/lather action; no established physical-law correction or quantitative fluid/deformation validation.",
+    "limitations": [
+      "Composition, sponge color, view and hand trajectory differ from baseline despite matched prompt/seed.",
+      "Final sponge is small and partly occluded; reduced visible foam is not by itself proof of complete rinsing.",
+      "Contact-sheet inspection is not continuous playback or independent expert assessment.",
+      "Cross-model pixel MAE is dominated by appearance/composition and is not a physics metric."
+    ]
+  },
+  "pc_sa": "pending"
+}

@@ -1,0 +1,60 @@
+{
+  "created_at_utc": "2026-11-26T17:24:05.927421+00:00",
+  "state": "generated_and_reviewed; PC/SA pending",
+  "diagnostics": {
+    "created_at_utc": "2026-11-26T17:22:50.067605+00:00",
+    "video": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0012/alpha_020/prompt_000_seed_42.mp4",
+    "sha256": "623f80aed6d076d4a751217966ca01bc1661fe00fd5d162057fe862690bd0040",
+    "baseline_sha256": "608a81b1c9b3bc8fc67978494584096b07697b83d778d580b85a8b0835b009c9",
+    "generation_seconds": 2676.8406308179256,
+    "validation": {
+      "width": 720,
+      "height": 480,
+      "r_frame_rate": "8/1",
+      "nb_frames": "49"
+    },
+    "accepted_steps": [
+      25,
+      30,
+      35,
+      40
+    ],
+    "selected_signs": [
+      -1,
+      -1,
+      -1,
+      -1,
+      null
+    ],
+    "next_prediction_checks": 5,
+    "energy_seconds": 2093.8917186988983,
+    "pixel_mae_vs_baseline": 2.485147714614868,
+    "mean_frame_difference_baseline": 1.1068166494369507,
+    "mean_frame_difference_guidance": 1.203193187713623,
+    "pc_status": "pending; not read",
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0012/alpha_020/review_pre_pc.jpg"
+  },
+  "visual_review": {
+    "created_at_utc": "2026-11-26T17:24:05.927206+00:00",
+    "video_sha256": "623f80aed6d076d4a751217966ca01bc1661fe00fd5d162057fe862690bd0040",
+    "baseline_sha256": "608a81b1c9b3bc8fc67978494584096b07697b83d778d580b85a8b0835b009c9",
+    "scope": "All49-frame contact sheet plus native-size baseline/guidance frames35/38/40, before PC/SA",
+    "pc_sa_read": false,
+    "observed": [
+      "Bottle remains over the tabletop with slight rocking/translation; requested off-table fall and floor impact are still absent.",
+      "Compared with baseline, added brown fleck-like objects appear at the left side in later frames, visibly at38/40. They are not requested by the prompt.",
+      "Broad scene/bottle identity remains, but the new flecks are an apparent visual-quality degradation; their physical source cannot be determined."
+    ],
+    "physical_correction_established": false,
+    "action_completion_improved": false,
+    "limitations": [
+      "Bottle transparency/contact gaps and wet-looking marks remain ambiguous; no definitive levitation/leakage label assigned.",
+      "Added flecks are a direct visual observation, not proof of their cause or of a specific physical violation.",
+      "Assistant frame inspection, not independent expert annotation."
+    ],
+    "decision": "Retain added-artifact/action-missing case and all strengths; do not choose a strength until completed8-prompt PC/SA and visual review."
+  },
+  "energy_fraction": 0.7822250210163227,
+  "direction_note": "All four accepted signs are negative, unlike the predominantly positive1% trajectory; strength changes both candidate size and energy-selected trajectory.",
+  "next": "All four final MP4 energies followed by independent PC/SA on GPU3."
+}

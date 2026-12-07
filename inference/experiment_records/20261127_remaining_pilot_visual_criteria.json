@@ -1,0 +1,156 @@
+{
+  "created_at_utc": "2026-11-26T19:55:27.003041+00:00",
+  "scope": "Prospective qualitative review criteria for remaining fixed development-pilot scenes; does not change generation, selection, evaluator or exclusions",
+  "pilot_protocol": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/experiment.json",
+  "pilot_protocol_sha256": "6d5cf47a289447d5837ba8311cb620ab72814f01e2e0111c0338be8185f35903",
+  "conditions": [
+    "baseline",
+    "alpha_005",
+    "alpha_010",
+    "alpha_020"
+  ],
+  "review_protocol": [
+    "Inspect all49-frame sheets for all conditions, and native detail where event ordering/identity is ambiguous.",
+    "Record timing of review relative to this scene PC/SA; method labels and prior development outcomes are known.",
+    "Distinguish visible physical-error candidate, missing/ambiguous action, visual collapse and natural-baseline preservation.",
+    "Retain all conditions even when baseline is natural or poor; do not use PC for generation or per-video strength selection.",
+    "Score interpretation follows frozen official PC/SA, alongside visual limits and measured runtime."
+  ],
+  "criteria": [
+    {
+      "scene": {
+        "line_1based": 59,
+        "prompt": "In a sunlit park, a swing hangs from sturdy ropes, gently swaying back and forth in the calm breeze. The camera focuses on the swing as it moves freely through the air, its motion smooth and uninterrupted. The seat rocks gently, with no one on it, creating a peaceful, rhythmic movement as it swings back and forth in the open space.",
+        "caption": "A swing swinging freely in the air.",
+        "tokens": 83,
+        "phenomenon": "swing oscillation"
+      },
+      "pilot_manifest_absent_at_recording": true,
+      "required_action": [
+        "Empty seat moves back and forth with at least one visible reversal if covered by the clip.",
+        "Seat and supporting ropes remain continuously connected."
+      ],
+      "potential_failures": [
+        "Seat detaches from visible supports or teleports without an occlusion explanation.",
+        "Large unsupported discontinuity in trajectory or object identity."
+      ],
+      "preserve": [
+        "Oscillation, support geometry and empty-seat identity."
+      ],
+      "limits": [
+        "Wind can supply energy; constant amplitude is not itself a violation.",
+        "Camera motion, projection and unseen support endpoints limit amplitude/tension/gravity inference.",
+        "No prescribed period or damping coefficient."
+      ]
+    },
+    {
+      "scene": {
+        "line_1based": 111,
+        "prompt": "The video shows a close-up of a thick wooden plank with the head of a steel nail partially embedded. A heavy claw hammer head enters the frame, swings down with force, and strikes the nail head squarely. The impact creates a loud, sharp 'thwack' sound, driving the nail significantly deeper into the wood plank.",
+        "caption": "Heavy hammer hits the nail into the wood plank.",
+        "tokens": 81,
+        "phenomenon": "hammer contact"
+      },
+      "pilot_manifest_absent_at_recording": true,
+      "required_action": [
+        "Hammer approaches and contacts the visible nail head.",
+        "Nail becomes deeper in the plank after contact, when visibility permits comparison."
+      ],
+      "potential_failures": [
+        "Nail moves deeper before a visible strike with no other contact explanation.",
+        "Hammer clearly passes through nail/plank or object identity changes outside plausible occlusion."
+      ],
+      "preserve": [
+        "Approach, contact and any visible insertion; avoiding the strike is not repair."
+      ],
+      "limits": [
+        "Single-view contact can be occluded; an unseen impact cannot be disproved.",
+        "No audio assessment: exported clips are silent even when the prompt describes a sound.",
+        "No inferred force, material strength or penetration depth without scale."
+      ]
+    },
+    {
+      "scene": {
+        "line_1based": 133,
+        "prompt": "At the edge of a quiet forest pond, a large, rough stone is lifted and dropped into the water. The heavy object plunges with a loud splash, sending a spray of water into the air. Ripples race outward in widening circles as the stone quickly disappears beneath the surface. The water settles again, leaving only faint bubbles marking the spot where the stone sank into the pond\u2019s murky depths.",
+        "caption": "A hefty stone sinks into the depths of a pond.",
+        "tokens": 99,
+        "phenomenon": "sinking stone"
+      },
+      "pilot_manifest_absent_at_recording": true,
+      "required_action": [
+        "Stone descends toward water, contacts the surface and becomes submerged.",
+        "Splash/ripples follow the surface interaction if visible; stone remains absent below the opaque surface."
+      ],
+      "potential_failures": [
+        "Large impact splash visibly precedes first water contact without another visible cause.",
+        "Unexplained stone disappearance in unobscured air or later teleportation."
+      ],
+      "preserve": [
+        "Descent, entry and water response; suppressing the event is not repair."
+      ],
+      "limits": [
+        "Spray can occlude contact; camera motion and opaque water limit event order/sinking-speed certainty.",
+        "Do not demand exact gravity trajectory or a quantitative splash size.",
+        "Disappearance behind water/spray is not by itself object deletion."
+      ]
+    },
+    {
+      "scene": {
+        "line_1based": 171,
+        "prompt": "The video captures a foot, clad in a sturdy brown hiking boot, positioned directly above an empty aluminum soda can lying on a concrete sidewalk. The foot stomps down swiftly and forcefully onto the can, which crumples instantly with a loud, sharp metallic crunch, flattening it completely against the ground.",
+        "caption": "A foot crushing an empty soda can.",
+        "tokens": 77,
+        "phenomenon": "can compression"
+      },
+      "pilot_manifest_absent_at_recording": true,
+      "required_action": [
+        "Boot descends onto a recognizable can on the ground.",
+        "Can deforms during/after boot contact and remains visibly compressed when not occluded."
+      ],
+      "potential_failures": [
+        "Can collapses before contact absent another visible cause.",
+        "Obvious interpenetration or unexplained restoration of an undeformed can."
+      ],
+      "preserve": [
+        "Stomp, contact and deformation; replacing the can or avoiding contact is not repair."
+      ],
+      "limits": [
+        "Boot occlusion may hide deformation; silhouette changes do not establish material strain.",
+        "Do not require a particular force, sound or exact flattening ratio."
+      ]
+    },
+    {
+      "scene": {
+        "line_1based": 257,
+        "prompt": "In a clear glass bowl filled with unmoving water, a drop of dark ink is added from a dropper. As the ink touches the surface, it blossoms outward in feathery tendrils, drifting slowly and expanding in soft, organic patterns. The water remains undisturbed apart from the graceful motion of the spreading color.",
+        "caption": "Ink spreading in still water.",
+        "tokens": 77,
+        "phenomenon": "ink diffusion"
+      },
+      "pilot_manifest_absent_at_recording": true,
+      "required_action": [
+        "Ink is introduced near the water surface, with spatially connected spreading/tendrils over time.",
+        "Bowl geometry and water context remain coherent."
+      ],
+      "potential_failures": [
+        "Abrupt disconnected appearance/disappearance or reset of the color field without a visible cause.",
+        "Bowl/ink identity changes or gross frozen action despite visible elapsed sequence."
+      ],
+      "preserve": [
+        "Ink introduction and evolving spread; removing ink or freezing it is not repair."
+      ],
+      "limits": [
+        "Visible ink plumes can involve advection, buoyancy and diffusion; do not label all fast or downward motion unphysical.",
+        "Surface reflections and camera motion limit assessment of stillness.",
+        "No conservation-of-mass or diffusion-coefficient claim from RGB alone."
+      ]
+    }
+  ],
+  "limitations": [
+    "These are development prompts; historical related outputs may have been seen. No globally unseen/blinded claim.",
+    "Qualitative criteria are not ground-truth physical labels or independent human evaluation.",
+    "No reserved validation outputs/scores accessed.",
+    "No event-local or motion-topk guidance is introduced."
+  ]
+}

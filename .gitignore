@@ -11,6 +11,8 @@ output*/
 venv
 T2V_cogvideox/
 T2V_wan21/
+T2V_videocon/
+T2V_cogvideo_reference/
 **/.swp
 **/*.log
 log*.txt
@@ -24,6 +26,8 @@ log*.txt
 
 
 # data
+/evaluation/data/intphys2/
+/evaluation/intphys2_official/
 **/checkpoint-*/
 **/openvid/videos/
 ckpt/*

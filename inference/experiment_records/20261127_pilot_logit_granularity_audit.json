@@ -1,0 +1,745 @@
+{
+  "created_at_utc": "2026-11-26T20:24:35.875544+00:00",
+  "scope": "CPU arithmetic audit of stored BF16-grid logits for all three completed development-pilot prompts; no new evaluator call",
+  "finding": "Wheel0.5% PC margin changes-2.25 to-2.125 via one0.125 yes-logit step; SA margin changes2.625 to2.75 via one0.125 no-logit step.1%/2% PC ties persist because yes-no margins are identical, not merely because final probabilities are rounded.",
+  "rows": [
+    {
+      "line_1based": 32,
+      "condition": "baseline",
+      "metric": "pc",
+      "video_sha256": "b8d3a2c85e445151787a36c1d020017659ce133f409227a3f937dabb1b1b34c6",
+      "official_score": 0.07568359375,
+      "same_logit_fp32_probability": 0.07585817575454712,
+      "yes_cell": {
+        "value": 27.125,
+        "previous": 27.0,
+        "next": 27.25,
+        "lower_midpoint": 27.0625,
+        "upper_midpoint": 27.1875
+      },
+      "no_cell": {
+        "value": 29.625,
+        "previous": 29.5,
+        "next": 29.75,
+        "lower_midpoint": 29.5625,
+        "upper_midpoint": 29.6875
+      },
+      "observed_margin": -2.5,
+      "observed_delta_margin": 0.0
+    },
+    {
+      "line_1based": 32,
+      "condition": "alpha_005",
+      "metric": "pc",
+      "video_sha256": "156d70c1f98ad3084126de183b6bbef8fe8e214f6a1e1b44d849a4c3b3d2456e",
+      "official_score": 0.1064453125,
+      "same_logit_fp32_probability": 0.10669060051441193,
+      "yes_cell": {
+        "value": 27.375,
+        "previous": 27.25,
+        "next": 27.5,
+        "lower_midpoint": 27.3125,
+        "upper_midpoint": 27.4375
+      },
+      "no_cell": {
+        "value": 29.5,
+        "previous": 29.375,
+        "next": 29.625,
+        "lower_midpoint": 29.4375,
+        "upper_midpoint": 29.5625
+      },
+      "observed_margin": -2.125,
+      "observed_delta_margin": 0.375,
+      "illustrative_final_rounding_only_delta_margin_range": [
+        0.125,
+        0.625
+      ],
+      "illustrative_final_rounding_only_delta_probability_range": [
+        0.010250419892089246,
+        0.05165623088248844
+      ]
+    },
+    {
+      "line_1based": 32,
+      "condition": "alpha_010",
+      "metric": "pc",
+      "video_sha256": "5adb7838e1a746403b372f238e9d28390b31aa0e0d65ac9bee30fdc78136cdcb",
+      "official_score": 0.0849609375,
+      "same_logit_fp32_probability": 0.08509904146194458,
+      "yes_cell": {
+        "value": 27.25,
+        "previous": 27.125,
+        "next": 27.375,
+        "lower_midpoint": 27.1875,
+        "upper_midpoint": 27.3125
+      },
+      "no_cell": {
+        "value": 29.625,
+        "previous": 29.5,
+        "next": 29.75,
+        "lower_midpoint": 29.5625,
+        "upper_midpoint": 29.6875
+      },
+      "observed_margin": -2.375,
+      "observed_delta_margin": 0.125,
+      "illustrative_final_rounding_only_delta_margin_range": [
+        -0.125,
+        0.375
+      ],
+      "illustrative_final_rounding_only_delta_probability_range": [
+        -0.009240864985776698,
+        0.027802773759480384
+      ]
+    },
+    {
+      "line_1based": 32,
+      "condition": "alpha_020",
+      "metric": "pc",
+      "video_sha256": "8d9957e0ba57894c979361303a194950bb957bd307ca9c9b34e069d5c8595806",
+      "official_score": 0.1064453125,
+      "same_logit_fp32_probability": 0.10669060051441193,
+      "yes_cell": {
+        "value": 27.5,
+        "previous": 27.375,
+        "next": 27.625,
+        "lower_midpoint": 27.4375,
+        "upper_midpoint": 27.5625
+      },
+      "no_cell": {
+        "value": 29.625,
+        "previous": 29.5,
+        "next": 29.75,
+        "lower_midpoint": 29.5625,
+        "upper_midpoint": 29.6875
+      },
+      "observed_margin": -2.125,
+      "observed_delta_margin": 0.375,
+      "illustrative_final_rounding_only_delta_margin_range": [
+        0.125,
+        0.625
+      ],
+      "illustrative_final_rounding_only_delta_probability_range": [
+        0.010250419892089246,
+        0.05165623088248844
+      ]
+    },
+    {
+      "line_1based": 32,
+      "condition": "baseline",
+      "metric": "sa",
+      "video_sha256": "b8d3a2c85e445151787a36c1d020017659ce133f409227a3f937dabb1b1b34c6",
+      "official_score": 0.96875,
+      "same_logit_fp32_probability": 0.9669140577316284,
+      "yes_cell": {
+        "value": 33.25,
+        "previous": 33.0,
+        "next": 33.5,
+        "lower_midpoint": 33.125,
+        "upper_midpoint": 33.375
+      },
+      "no_cell": {
+        "value": 29.875,
+        "previous": 29.75,
+        "next": 30.0,
+        "lower_midpoint": 29.8125,
+        "upper_midpoint": 29.9375
+      },
+      "observed_margin": 3.375,
+      "observed_delta_margin": 0.0
+    },
+    {
+      "line_1based": 32,
+      "condition": "alpha_005",
+      "metric": "sa",
+      "video_sha256": "156d70c1f98ad3084126de183b6bbef8fe8e214f6a1e1b44d849a4c3b3d2456e",
+      "official_score": 0.96875,
+      "same_logit_fp32_probability": 0.970687747001648,
+      "yes_cell": {
+        "value": 33.25,
+        "previous": 33.0,
+        "next": 33.5,
+        "lower_midpoint": 33.125,
+        "upper_midpoint": 33.375
+      },
+      "no_cell": {
+        "value": 29.75,
+        "previous": 29.625,
+        "next": 29.875,
+        "lower_midpoint": 29.6875,
+        "upper_midpoint": 29.8125
+      },
+      "observed_margin": 3.5,
+      "observed_delta_margin": 0.125,
+      "illustrative_final_rounding_only_delta_margin_range": [
+        -0.25,
+        0.5
+      ],
+      "illustrative_final_rounding_only_delta_probability_range": [
+        -0.007559564174003164,
+        0.015215749046862848
+      ]
+    },
+    {
+      "line_1based": 32,
+      "condition": "alpha_010",
+      "metric": "sa",
+      "video_sha256": "5adb7838e1a746403b372f238e9d28390b31aa0e0d65ac9bee30fdc78136cdcb",
+      "official_score": 0.96875,
+      "same_logit_fp32_probability": 0.970687747001648,
+      "yes_cell": {
+        "value": 33.25,
+        "previous": 33.0,
+        "next": 33.5,
+        "lower_midpoint": 33.125,
+        "upper_midpoint": 33.375
+      },
+      "no_cell": {
+        "value": 29.75,
+        "previous": 29.625,
+        "next": 29.875,
+        "lower_midpoint": 29.6875,
+        "upper_midpoint": 29.8125
+      },
+      "observed_margin": 3.5,
+      "observed_delta_margin": 0.125,
+      "illustrative_final_rounding_only_delta_margin_range": [
+        -0.25,
+        0.5
+      ],
+      "illustrative_final_rounding_only_delta_probability_range": [
+        -0.007559564174003164,
+        0.015215749046862848
+      ]
+    },
+    {
+      "line_1based": 32,
+      "condition": "alpha_020",
+      "metric": "sa",
+      "video_sha256": "8d9957e0ba57894c979361303a194950bb957bd307ca9c9b34e069d5c8595806",
+      "official_score": 0.9765625,
+      "same_logit_fp32_probability": 0.977022647857666,
+      "yes_cell": {
+        "value": 33.0,
+        "previous": 32.75,
+        "next": 33.25,
+        "lower_midpoint": 32.875,
+        "upper_midpoint": 33.125
+      },
+      "no_cell": {
+        "value": 29.25,
+        "previous": 29.125,
+        "next": 29.375,
+        "lower_midpoint": 29.1875,
+        "upper_midpoint": 29.3125
+      },
+      "observed_margin": 3.75,
+      "observed_delta_margin": 0.375,
+      "illustrative_final_rounding_only_delta_margin_range": [
+        0.0,
+        0.75
+      ],
+      "illustrative_final_rounding_only_delta_probability_range": [
+        0.0,
+        0.020514802350081185
+      ]
+    },
+    {
+      "line_1based": 12,
+      "condition": "baseline",
+      "metric": "pc",
+      "video_sha256": "608a81b1c9b3bc8fc67978494584096b07697b83d778d580b85a8b0835b009c9",
+      "official_score": 0.06005859375,
+      "same_logit_fp32_probability": 0.06008664518594742,
+      "yes_cell": {
+        "value": 27.25,
+        "previous": 27.125,
+        "next": 27.375,
+        "lower_midpoint": 27.1875,
+        "upper_midpoint": 27.3125
+      },
+      "no_cell": {
+        "value": 30.0,
+        "previous": 29.875,
+        "next": 30.125,
+        "lower_midpoint": 29.9375,
+        "upper_midpoint": 30.0625
+      },
+      "observed_margin": -2.75,
+      "observed_delta_margin": 0.0
+    },
+    {
+      "line_1based": 12,
+      "condition": "alpha_005",
+      "metric": "pc",
+      "video_sha256": "ddcd827771bdf1fdf1c7430881a0c166da81be60d3ecfde21730cc7d34f15421",
+      "official_score": 0.033203125,
+      "same_logit_fp32_probability": 0.03308597952127457,
+      "yes_cell": {
+        "value": 26.5,
+        "previous": 26.375,
+        "next": 26.625,
+        "lower_midpoint": 26.4375,
+        "upper_midpoint": 26.5625
+      },
+      "no_cell": {
+        "value": 29.875,
+        "previous": 29.75,
+        "next": 30.0,
+        "lower_midpoint": 29.8125,
+        "upper_midpoint": 29.9375
+      },
+      "observed_margin": -3.375,
+      "observed_delta_margin": -0.625,
+      "illustrative_final_rounding_only_delta_margin_range": [
+        -0.875,
+        -0.375
+      ],
+      "illustrative_final_rounding_only_delta_probability_range": [
+        -0.03823446038827279,
+        -0.01607644245569477
+      ]
+    },
+    {
+      "line_1based": 12,
+      "condition": "alpha_010",
+      "metric": "pc",
+      "video_sha256": "930c0e05429e9156098955f963381b3f533dd7563206292065dd628d49a3d533",
+      "official_score": 0.04736328125,
+      "same_logit_fp32_probability": 0.04742587357759476,
+      "yes_cell": {
+        "value": 27.0,
+        "previous": 26.875,
+        "next": 27.125,
+        "lower_midpoint": 26.9375,
+        "upper_midpoint": 27.0625
+      },
+      "no_cell": {
+        "value": 30.0,
+        "previous": 29.875,
+        "next": 30.125,
+        "lower_midpoint": 29.9375,
+        "upper_midpoint": 30.0625
+      },
+      "observed_margin": -3.0,
+      "observed_delta_margin": -0.25,
+      "illustrative_final_rounding_only_delta_margin_range": [
+        -0.5,
+        0.0
+      ],
+      "illustrative_final_rounding_only_delta_probability_range": [
+        -0.02545896322401027,
+        0.0
+      ]
+    },
+    {
+      "line_1based": 12,
+      "condition": "alpha_020",
+      "metric": "pc",
+      "video_sha256": "623f80aed6d076d4a751217966ca01bc1661fe00fd5d162057fe862690bd0040",
+      "official_score": 0.010986328125,
+      "same_logit_fp32_probability": 0.01098694372922182,
+      "yes_cell": {
+        "value": 25.25,
+        "previous": 25.125,
+        "next": 25.375,
+        "lower_midpoint": 25.1875,
+        "upper_midpoint": 25.3125
+      },
+      "no_cell": {
+        "value": 29.75,
+        "previous": 29.625,
+        "next": 29.875,
+        "lower_midpoint": 29.6875,
+        "upper_midpoint": 29.8125
+      },
+      "observed_margin": -4.5,
+      "observed_delta_margin": -1.75,
+      "illustrative_final_rounding_only_delta_margin_range": [
+        -2.0,
+        -1.5
+      ],
+      "illustrative_final_rounding_only_delta_probability_range": [
+        -0.05783821465815504,
+        -0.040971678946638404
+      ]
+    },
+    {
+      "line_1based": 12,
+      "condition": "baseline",
+      "metric": "sa",
+      "video_sha256": "608a81b1c9b3bc8fc67978494584096b07697b83d778d580b85a8b0835b009c9",
+      "official_score": 0.75390625,
+      "same_logit_fp32_probability": 0.7549149990081787,
+      "yes_cell": {
+        "value": 31.625,
+        "previous": 31.5,
+        "next": 31.75,
+        "lower_midpoint": 31.5625,
+        "upper_midpoint": 31.6875
+      },
+      "no_cell": {
+        "value": 30.5,
+        "previous": 30.375,
+        "next": 30.625,
+        "lower_midpoint": 30.4375,
+        "upper_midpoint": 30.5625
+      },
+      "observed_margin": 1.125,
+      "observed_delta_margin": 0.0
+    },
+    {
+      "line_1based": 12,
+      "condition": "alpha_005",
+      "metric": "sa",
+      "video_sha256": "ddcd827771bdf1fdf1c7430881a0c166da81be60d3ecfde21730cc7d34f15421",
+      "official_score": 0.6796875,
+      "same_logit_fp32_probability": 0.6791787147521973,
+      "yes_cell": {
+        "value": 31.25,
+        "previous": 31.125,
+        "next": 31.375,
+        "lower_midpoint": 31.1875,
+        "upper_midpoint": 31.3125
+      },
+      "no_cell": {
+        "value": 30.5,
+        "previous": 30.375,
+        "next": 30.625,
+        "lower_midpoint": 30.4375,
+        "upper_midpoint": 30.5625
+      },
+      "observed_margin": 0.75,
+      "observed_delta_margin": -0.375,
+      "illustrative_final_rounding_only_delta_margin_range": [
+        -0.625,
+        -0.125
+      ],
+      "illustrative_final_rounding_only_delta_probability_range": [
+        -0.12594499650863689,
+        -0.02527355079299365
+      ]
+    },
+    {
+      "line_1based": 12,
+      "condition": "alpha_010",
+      "metric": "sa",
+      "video_sha256": "930c0e05429e9156098955f963381b3f533dd7563206292065dd628d49a3d533",
+      "official_score": 0.70703125,
+      "same_logit_fp32_probability": 0.7057850360870361,
+      "yes_cell": {
+        "value": 31.5,
+        "previous": 31.375,
+        "next": 31.625,
+        "lower_midpoint": 31.4375,
+        "upper_midpoint": 31.5625
+      },
+      "no_cell": {
+        "value": 30.625,
+        "previous": 30.5,
+        "next": 30.75,
+        "lower_midpoint": 30.5625,
+        "upper_midpoint": 30.6875
+      },
+      "observed_margin": 0.875,
+      "observed_delta_margin": -0.25,
+      "illustrative_final_rounding_only_delta_margin_range": [
+        -0.5,
+        0.0
+      ],
+      "illustrative_final_rounding_only_delta_probability_range": [
+        -0.0981211619992981,
+        0.0
+      ]
+    },
+    {
+      "line_1based": 12,
+      "condition": "alpha_020",
+      "metric": "sa",
+      "video_sha256": "623f80aed6d076d4a751217966ca01bc1661fe00fd5d162057fe862690bd0040",
+      "official_score": 0.4375,
+      "same_logit_fp32_probability": 0.43782350420951843,
+      "yes_cell": {
+        "value": 30.125,
+        "previous": 30.0,
+        "next": 30.25,
+        "lower_midpoint": 30.0625,
+        "upper_midpoint": 30.1875
+      },
+      "no_cell": {
+        "value": 30.375,
+        "previous": 30.25,
+        "next": 30.5,
+        "lower_midpoint": 30.3125,
+        "upper_midpoint": 30.4375
+      },
+      "observed_margin": -0.25,
+      "observed_delta_margin": -1.375,
+      "illustrative_final_rounding_only_delta_margin_range": [
+        -1.625,
+        -1.125
+      ],
+      "illustrative_final_rounding_only_delta_probability_range": [
+        -0.3699664611287608,
+        -0.26226795200376113
+      ]
+    },
+    {
+      "line_1based": 26,
+      "condition": "baseline",
+      "metric": "pc",
+      "video_sha256": "67313d052f05c8c44dc150d51d63374b82acc1952b819bfb5a39f499e9df502d",
+      "official_score": 0.095703125,
+      "same_logit_fp32_probability": 0.09534946084022522,
+      "yes_cell": {
+        "value": 26.125,
+        "previous": 26.0,
+        "next": 26.25,
+        "lower_midpoint": 26.0625,
+        "upper_midpoint": 26.1875
+      },
+      "no_cell": {
+        "value": 28.375,
+        "previous": 28.25,
+        "next": 28.5,
+        "lower_midpoint": 28.3125,
+        "upper_midpoint": 28.4375
+      },
+      "observed_margin": -2.25,
+      "observed_delta_margin": 0.0
+    },
+    {
+      "line_1based": 26,
+      "condition": "alpha_005",
+      "metric": "pc",
+      "video_sha256": "d2c0fc49c15432aaef0de07b41e496b15fdccda9ab8b55e43bcf47ffcd9b57f8",
+      "official_score": 0.1064453125,
+      "same_logit_fp32_probability": 0.10669060051441193,
+      "yes_cell": {
+        "value": 26.25,
+        "previous": 26.125,
+        "next": 26.375,
+        "lower_midpoint": 26.1875,
+        "upper_midpoint": 26.3125
+      },
+      "no_cell": {
+        "value": 28.375,
+        "previous": 28.25,
+        "next": 28.5,
+        "lower_midpoint": 28.3125,
+        "upper_midpoint": 28.4375
+      },
+      "observed_margin": -2.125,
+      "observed_delta_margin": 0.125,
+      "illustrative_final_rounding_only_delta_margin_range": [
+        -0.125,
+        0.375
+      ],
+      "illustrative_final_rounding_only_delta_probability_range": [
+        -0.011341129046541693,
+        0.0341038770150973
+      ]
+    },
+    {
+      "line_1based": 26,
+      "condition": "alpha_010",
+      "metric": "pc",
+      "video_sha256": "24635e3b87d7d4c35ca4180688be2e7e834ae369e0c602e9e2a5f87a742602b8",
+      "official_score": 0.095703125,
+      "same_logit_fp32_probability": 0.09534946084022522,
+      "yes_cell": {
+        "value": 26.25,
+        "previous": 26.125,
+        "next": 26.375,
+        "lower_midpoint": 26.1875,
+        "upper_midpoint": 26.3125
+      },
+      "no_cell": {
+        "value": 28.5,
+        "previous": 28.375,
+        "next": 28.625,
+        "lower_midpoint": 28.4375,
+        "upper_midpoint": 28.5625
+      },
+      "observed_margin": -2.25,
+      "observed_delta_margin": 0.0,
+      "illustrative_final_rounding_only_delta_margin_range": [
+        -0.25,
+        0.25
+      ],
+      "illustrative_final_rounding_only_delta_probability_range": [
+        -0.02159154893863094,
+        0.02159154893863094
+      ]
+    },
+    {
+      "line_1based": 26,
+      "condition": "alpha_020",
+      "metric": "pc",
+      "video_sha256": "828df75417acf81680c923ac87fd00a60c1512feb33adb7f1de3963058d51fec",
+      "official_score": 0.095703125,
+      "same_logit_fp32_probability": 0.09534946084022522,
+      "yes_cell": {
+        "value": 26.25,
+        "previous": 26.125,
+        "next": 26.375,
+        "lower_midpoint": 26.1875,
+        "upper_midpoint": 26.3125
+      },
+      "no_cell": {
+        "value": 28.5,
+        "previous": 28.375,
+        "next": 28.625,
+        "lower_midpoint": 28.4375,
+        "upper_midpoint": 28.5625
+      },
+      "observed_margin": -2.25,
+      "observed_delta_margin": 0.0,
+      "illustrative_final_rounding_only_delta_margin_range": [
+        -0.25,
+        0.25
+      ],
+      "illustrative_final_rounding_only_delta_probability_range": [
+        -0.02159154893863094,
+        0.02159154893863094
+      ]
+    },
+    {
+      "line_1based": 26,
+      "condition": "baseline",
+      "metric": "sa",
+      "video_sha256": "67313d052f05c8c44dc150d51d63374b82acc1952b819bfb5a39f499e9df502d",
+      "official_score": 0.93359375,
+      "same_logit_fp32_probability": 0.9324532747268677,
+      "yes_cell": {
+        "value": 33.25,
+        "previous": 33.0,
+        "next": 33.5,
+        "lower_midpoint": 33.125,
+        "upper_midpoint": 33.375
+      },
+      "no_cell": {
+        "value": 30.625,
+        "previous": 30.5,
+        "next": 30.75,
+        "lower_midpoint": 30.5625,
+        "upper_midpoint": 30.6875
+      },
+      "observed_margin": 2.625,
+      "observed_delta_margin": 0.0
+    },
+    {
+      "line_1based": 26,
+      "condition": "alpha_005",
+      "metric": "sa",
+      "video_sha256": "d2c0fc49c15432aaef0de07b41e496b15fdccda9ab8b55e43bcf47ffcd9b57f8",
+      "official_score": 0.94140625,
+      "same_logit_fp32_probability": 0.9399133324623108,
+      "yes_cell": {
+        "value": 33.25,
+        "previous": 33.0,
+        "next": 33.5,
+        "lower_midpoint": 33.125,
+        "upper_midpoint": 33.375
+      },
+      "no_cell": {
+        "value": 30.5,
+        "previous": 30.375,
+        "next": 30.625,
+        "lower_midpoint": 30.4375,
+        "upper_midpoint": 30.5625
+      },
+      "observed_margin": 2.75,
+      "observed_delta_margin": 0.125,
+      "illustrative_final_rounding_only_delta_margin_range": [
+        -0.25,
+        0.5
+      ],
+      "illustrative_final_rounding_only_delta_probability_range": [
+        -0.014938774136578514,
+        0.030026836224730236
+      ]
+    },
+    {
+      "line_1based": 26,
+      "condition": "alpha_010",
+      "metric": "sa",
+      "video_sha256": "24635e3b87d7d4c35ca4180688be2e7e834ae369e0c602e9e2a5f87a742602b8",
+      "official_score": 0.93359375,
+      "same_logit_fp32_probability": 0.9324532747268677,
+      "yes_cell": {
+        "value": 33.25,
+        "previous": 33.0,
+        "next": 33.5,
+        "lower_midpoint": 33.125,
+        "upper_midpoint": 33.375
+      },
+      "no_cell": {
+        "value": 30.625,
+        "previous": 30.5,
+        "next": 30.75,
+        "lower_midpoint": 30.5625,
+        "upper_midpoint": 30.6875
+      },
+      "observed_margin": 2.625,
+      "observed_delta_margin": 0.0,
+      "illustrative_final_rounding_only_delta_margin_range": [
+        -0.375,
+        0.375
+      ],
+      "illustrative_final_rounding_only_delta_probability_range": [
+        -0.023705043514233193,
+        0.023705043514233193
+      ]
+    },
+    {
+      "line_1based": 26,
+      "condition": "alpha_020",
+      "metric": "sa",
+      "video_sha256": "828df75417acf81680c923ac87fd00a60c1512feb33adb7f1de3963058d51fec",
+      "official_score": 0.92578125,
+      "same_logit_fp32_probability": 0.9241418242454529,
+      "yes_cell": {
+        "value": 33.25,
+        "previous": 33.0,
+        "next": 33.5,
+        "lower_midpoint": 33.125,
+        "upper_midpoint": 33.375
+      },
+      "no_cell": {
+        "value": 30.75,
+        "previous": 30.625,
+        "next": 30.875,
+        "lower_midpoint": 30.6875,
+        "upper_midpoint": 30.8125
+      },
+      "observed_margin": 2.5,
+      "observed_delta_margin": -0.125,
+      "illustrative_final_rounding_only_delta_margin_range": [
+        -0.5,
+        0.25
+      ],
+      "illustrative_final_rounding_only_delta_probability_range": [
+        -0.03344056865397793,
+        0.016642474570241705
+      ]
+    }
+  ],
+  "interpretation": [
+    "The official observed PC/SA increases remain valid under the frozen evaluator protocol; do not replace or discount them automatically.",
+    "FP32 softmax improves probability arithmetic but cannot recover precision already lost in the model logits.",
+    "The illustrative midpoint ranges overlap zero for the wheel0.5% paired gains; this is only a last-rounding sensitivity illustration, not evidence that the gains are artifacts.",
+    "Large changes may remain directionally distinct under this last-rounding illustration; it does not bound all mixed-precision model errors."
+  ],
+  "limitations": [
+    "Midpoint ranges assume each recorded grid value was obtained by one round-to-nearest BF16 scalar rounding; underlying unrounded outputs are not stored.",
+    "These are not confidence intervals, model uncertainty intervals or measured FP32-model differences.",
+    "No native FP32 head/model comparison, repeated evaluation or evaluator calibration was performed.",
+    "No official scores/configurations modified and no PC-based generation selection introduced."
+  ],
+  "input_sha256": {
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/evaluation/videocon/scores.json": "2bc255f1a32d4aec5099eb2667dd81b94d987c1ca3fe83c961b98ca14bf989fc",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0012/evaluation/videocon/scores.json": "b93f673e44bff98a19d4c38a43f6fe5bec7e93510c058bc90731b6f87e34e6e2",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0026/evaluation/videocon/scores.json": "e8bc217bf7ff6dbf03f91385c42d8dbad2ac27592bee55359ad9d86f5e246b6c"
+  },
+  "source_evaluator_sha256": "41010cf1af46946ea682ecd7afb131bfbdc944cfe534c79512abf3342d9da500"
+}

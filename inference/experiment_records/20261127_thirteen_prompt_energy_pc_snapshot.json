@@ -1,0 +1,138 @@
+{
+  "recorded_at_utc": "2026-11-26T23:02:58.400514+00:00",
+  "scope": "Frozen supplementary13-unique-prompt1% development snapshot, not independent validation or strength selection.",
+  "statistics": {
+    "delta_pc": {
+      "condition": "exact_relative_1pct",
+      "n_prompts": 13,
+      "mean": 0.010479266826923076,
+      "median": 0.0,
+      "positive": 6,
+      "negative": 4,
+      "unchanged": 3,
+      "descriptive_bootstrap95": [
+        -0.004281850961538462,
+        0.027531550480769232
+      ]
+    },
+    "delta_sa": {
+      "condition": "exact_relative_1pct",
+      "n_prompts": 13,
+      "mean": 0.0009765625,
+      "median": 0.0,
+      "positive": 5,
+      "negative": 4,
+      "unchanged": 4,
+      "descriptive_bootstrap95": [
+        -0.013673753004807691,
+        0.015701998197115357
+      ]
+    },
+    "delta_energy": {
+      "condition": "exact_relative_1pct",
+      "n_prompts": 13,
+      "mean": -16.660687233991673,
+      "median": -3.1153724007333494,
+      "positive": 5,
+      "negative": 8,
+      "unchanged": 0,
+      "descriptive_bootstrap95": [
+        -48.64399482919833,
+        13.461713095691815
+      ]
+    }
+  },
+  "relation": {
+    "created_at_utc": "2026-11-26T23:02:33.951374+00:00",
+    "snapshot_sha256": "9b0162f18712e39b2fec6969a7cc35c600ec95c4cf4d6a14a385676517303f52",
+    "script_sha256": "efee47d7181288708c72321ee8ca78faea8f2c04c76ea859cf0f847ee07f3cf3",
+    "n_unique_prompts": 13,
+    "x_definition": "baseline final MP4 energy minus guided final MP4 energy; positive means energy decreased",
+    "y_definition": "guided PC minus matched baseline PC",
+    "pearson_energy_reduction_vs_pc_gain": -0.013508340394950977,
+    "spearman_energy_reduction_vs_pc_gain": -0.17679827843514553,
+    "sign_contingency": {
+      "decreased": {
+        "pc_up": 4,
+        "pc_down": 2,
+        "pc_tie": 2
+      },
+      "increased": {
+        "pc_up": 2,
+        "pc_down": 2,
+        "pc_tie": 1
+      }
+    },
+    "limitations": [
+      "Selected development prompts, one generation seed, small sample; not held-out validation.",
+      "No causal interpretation, no significance or generalization claim; correlations are descriptive.",
+      "Raw prompt energies are not pooled as a density-to-physics correlation; this uses matched changes.",
+      "Averaging prompt deltas does not remove scene-dependent energy scale or evaluator limitations.",
+      "Energy uses final encoded MP4 inputs, distinct from denoising candidate clean estimates.",
+      "SA/action preservation and visual physics review remain separate requirements.",
+      "PC is post-generation evaluation and is never used for candidate selection."
+    ]
+  },
+  "pc_up_sa_nondecreasing": 5,
+  "input_sha256": {
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/baseline_config.json": "17d14ac04d95a05c53b3e8e502a78c12ca857b82c66375c2c6f9de86a9444aa3",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/baseline_config.json": "e26aabd44a0bf2008fd1e419fa5beda8de745e6b6d9929b5705605c8f1a8dced",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/physics_config.json": "8254f27024845fdf257a1e15cee07dd44835a1f81bd1afb911c6f56e7a52d05b",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/alpha_010.json": "8254f27024845fdf257a1e15cee07dd44835a1f81bd1afb911c6f56e7a52d05b",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0001/summary.json": "ea0b975d4c6e33dba14c7614e9a5bdf76341319baf4cb59213fceda7b7fdfc4c",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0001/cogvideox/manifest.json": "601ceeaf007953905229ed2e7ee397d9b9631130cd7e00ea85659e478561c879",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0001/physical_guidance/manifest.json": "866e88e6fa1759cafaacb60316a5ac8b91a150e4c1c82a61fd58efe434042b54",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0002/summary.json": "737a7a917ae5a70ccafb9a6f43c43a72f5b94df5e6b2ec419810846ca41d84f1",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0002/cogvideox/manifest.json": "ae4d55ed42ecfbd7152a1ee937f13185d2180be8beb9a6c8a8b08d8e92cc4b4a",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0002/physical_guidance/manifest.json": "c457f71e9d915dacd5a04d70d52865a7aedb446aac579ab44c92c5364a8b09f8",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0003/summary.json": "7a535f7c5ff5d9b413bee083ab2d261af0a3a0893fbd9892b3bd9fc99c7ebec1",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0003/cogvideox/manifest.json": "5838990e60fa936cfd321fe97cfbba5c57715977d92344b9b330e5f92ad25345",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0003/physical_guidance/manifest.json": "675e0a5959cff810da379d18f7ae38dd821b2ff689bdf36cbc0be16b0f0257ff",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0004/summary.json": "99c641555b39472c818907989bca3bb39dc6b569642b803e54bac455e4b35cbc",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0004/cogvideox/manifest.json": "f938a387ba3a5ef32c926d5c885ded3c25b0d94100a966423cf0c3f211748d13",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0004/physical_guidance/manifest.json": "0914917be22731826839640ae9f3b9864ef66c2b631ed916c57ff77b27242652",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0005/summary.json": "a88bb1db32db6edd3b66aa74b77c7f6bc4649e973ccc99761b127e8d5c1f5e4e",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0005/cogvideox/manifest.json": "50379e946c3d345f1c6ce9c55de9be393364199b79f6664d813e4f91845ace80",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0005/physical_guidance/manifest.json": "f9041122ad3442eeb165366e129c21006925e3b79947bfac976c6ea33695d3e7",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0006/summary.json": "46444787a6e0cbbddd8962e032a6cb0f57f810d51b99264d30c12362dfa47fab",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0006/cogvideox/manifest.json": "311272bee2884300fbe864c22a3811e3a42b6baacc5734fdb40b1a8695e23434",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0006/physical_guidance/manifest.json": "6d9d5060ac39f9c9a882cf185e1c369b6c2c8cb0cbec805e75890e0b76be7e22",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0007/summary.json": "f636d23e73578104c4e128531057a390242754f6e7f9b65f7318ebeb69372d7c",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0007/cogvideox/manifest.json": "2215b7229c6ac5654015a74a46f4278435f4762d62c2fae2a27a28c23fd9c2db",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0007/physical_guidance/manifest.json": "b3ea407de2bc494e0d8d2cbfabf8bed60292cb8e1c5acb89aae95b8438083c70",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0008/summary.json": "8b57c0d34c08c8fd2e274582fd7744c233323c42e5f8cc0d373731e120c40de6",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0008/cogvideox/manifest.json": "507d2c7539e3357fa1a6a56039f9f588f54f546a41c64084c490c459f2e55b2e",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0008/physical_guidance/manifest.json": "df13caaa2ab8d9e697256b4f5a56a23e18a49aa38ab62a54cb3e3f58640c9345",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0009/summary.json": "f4d644d144f5697140ba4447da14e7b2df6909e5e9aab86d1495d4fe6f594c16",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0009/cogvideox/manifest.json": "038f3fc2f12d2571cfe410579efa2ebc7d71d7f63a8863cc582c0291a8cf2a4e",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0009/physical_guidance/manifest.json": "9624547830f75705b788321fddce7035414b2372a0a89f91fdefb103f8e81465",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0032/summary.json": "b1a251e65a178637c354ff14cfee447b80c62c2091d4d79bc07bc1407d11d9b7",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0032/cogvideox/manifest.json": "a2b0300b72311c87ef7bb420714af249caf6a3d218fefb093b537aaa23cdb8ad",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0032/physical_guidance/manifest.json": "ebd5283232ab265a38dace51c985403dd7c609c1f4fb480b2325456937fd20b4",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0012/summary.json": "afd0f102e9ee316309a010214cc21bd593c52a70d6ddacdc212c197a98f259d7",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0012/baseline/manifest.json": "63d76cc1609a903b5074842f8f4c0d724a830232971a1e6cefd9530aaa20772b",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0012/alpha_010/manifest.json": "10ee83d98b3b6242677dc831965537a3c670872bb4148f5b60d028ee6fecf10c",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0026/summary.json": "b07819774e0236507b943d5901823015c81ab4e479477acd318cdb88a1c07450",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0026/baseline/manifest.json": "991f4c44da32db80a8ee0886fc7f7ca7aeaa40d983f3eaea71b329d17b9c5ef2",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0026/alpha_010/manifest.json": "5c2000c7664d43c52d1a6a85c051a1fa63b02d036bf3a48cac1b3bbdfdb8c05f",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/summary.json": "95a029fec43b966b842e18d6a43a242f1e14ffbb590e47e0a90e4be3b6c1bb28",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/baseline/manifest.json": "780870ba4d0b60cbcc06ae77add0fe601f7e261c72321557b0f8904cf2776335",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/alpha_010/manifest.json": "3f62c803e7d7c217781e1ee444da0d46c8ed15909a00031fd177e47dc60ff2ec",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0059/summary.json": "9342b3d74e7bf3bc1f3454d6f0b2abddc3da16f7b7183bbc7ac09f5d6ef299ad",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0059/baseline/manifest.json": "112a08ef1f0e8ed205cf1750d0aff97d5474af251cec7afd778ff17a802fe1d8",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0059/alpha_010/manifest.json": "0226044a9c107e71ce9a0ee24005f7a15fcc3aebea3308116b62127d19528592"
+  },
+  "artifact_sha256": {
+    "/home/jm.lim/VideoREPA/runs/5b-energy-revision-audit-20261126/one_percent_thirteen_prompt_snapshot/analyze.py": "d06607ec7052fc066ffb3f993da22ae3a4edf3c04951529f233656bc6cc3ca00",
+    "/home/jm.lim/VideoREPA/runs/5b-energy-revision-audit-20261126/one_percent_thirteen_prompt_snapshot/energy_relation.json": "1a17cdf5234f203213dc58a362f88c6f3d3a5e8fa57124c07e07cef5706245b3",
+    "/home/jm.lim/VideoREPA/runs/5b-energy-revision-audit-20261126/one_percent_thirteen_prompt_snapshot/energy_relation.pdf": "2eb07813c1dccab51c72be243e3d9928dd71d0041781089edaab92f5bd27ae29",
+    "/home/jm.lim/VideoREPA/runs/5b-energy-revision-audit-20261126/one_percent_thirteen_prompt_snapshot/energy_relation.png": "cc1d856c38b9819ada26e627e9ad7b5e548230d7e99258517e1cd6ea242dfb6c",
+    "/home/jm.lim/VideoREPA/runs/5b-energy-revision-audit-20261126/one_percent_thirteen_prompt_snapshot/energy_relation.py": "efee47d7181288708c72321ee8ca78faea8f2c04c76ea859cf0f847ee07f3cf3",
+    "/home/jm.lim/VideoREPA/runs/5b-energy-revision-audit-20261126/one_percent_thirteen_prompt_snapshot/energy_relation.svg": "ce67f239028f1aeed7b4b108252fcffaf3480eaa7d133ebfff17f3c13fe49055",
+    "/home/jm.lim/VideoREPA/runs/5b-energy-revision-audit-20261126/one_percent_thirteen_prompt_snapshot/per_prompt.csv": "275272916a1ecb04f339dab6e7b0ff779dec3c299f9b83a1fa5b553cecbd431b",
+    "/home/jm.lim/VideoREPA/runs/5b-energy-revision-audit-20261126/one_percent_thirteen_prompt_snapshot/snapshot.json": "9b0162f18712e39b2fec6969a7cc35c600ec95c4cf4d6a14a385676517303f52"
+  },
+  "figure_visually_inspected": true,
+  "conclusion": "Current paired data do not show a reliable positive relation between final-energy reduction and PC increase. This does not prove no association in the population, nor validate any replacement energy.",
+  "implication": "Keep existing batch unchanged; evaluate frozen regularized/projected hypotheses and candidate-direction controls, followed by unexposed-prompt validation. No global strength chosen."
+}

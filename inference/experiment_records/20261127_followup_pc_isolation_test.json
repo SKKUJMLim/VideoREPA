@@ -1,0 +1,37 @@
+{
+  "recorded_at_utc": "2026-11-26T20:57:18.482859+00:00",
+  "state": "cpu_orchestration_test_passed",
+  "test": "test_extreme_pc_sa_changes_do_not_change_generation_commands",
+  "synthetic_scenes_per_run": 2,
+  "evaluation_cases": [
+    {
+      "pc": 0.0,
+      "sa": 1.0
+    },
+    {
+      "pc": 1.0,
+      "sa": 0.0
+    }
+  ],
+  "verified": [
+    "Real follow-up run loop issues all five declared new method launches before per-scene terminal-energy/PC evaluation.",
+    "Changing synthetic PC/SA to opposite extremes leaves both scenes generation and evaluation commands identical.",
+    "Summary consumes the different synthetic scores, while the next-scene generation command sequence remains fixed."
+  ],
+  "mocked": [
+    "Admission/protocol checks (already separately tested), manifest/media validation, GPU/model/scorer launches, comparison rendering."
+  ],
+  "scope_limits": [
+    "Temporary synthetic records only; no actual new generation or PC/SA model run.",
+    "Does not prove native callback internals or general information-flow security.",
+    "Global strength may be explicitly chosen from the completed development pilot before protocol freeze; test concerns subsequent scene-by-scene execution."
+  ],
+  "source_sha256": {
+    "inference/tests/test_followup_pc_isolation.py": "0f36917c341e9c289664ec5046d4154dcc1ad4ed4bddd7bc56b75154cfdeaa8c",
+    "inference/scripts/run_energy_followup_gpu3.py": "792e8c7934dde78457c463a97d376aa4e4cc7bcd114bf16867784231cac22997",
+    "inference/scripts/run_energy_validation_gpu3.py": "8229e98cad7db7f6f25534303a7141787fa5d573af5d399720c827763ccf1fb9",
+    "inference/scripts/score_energy_followup_gpu3.py": "adf6ff6dd5c1efdd94c45e7d06e31a7b69af4ae446aa6c4dd325f5f111eb38a0"
+  },
+  "command": "CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=4 T2V_cogvideox/bin/python -m unittest discover -s inference/tests -p test_followup_pc_isolation.py -v",
+  "existing_frozen_sources_modified": false
+}

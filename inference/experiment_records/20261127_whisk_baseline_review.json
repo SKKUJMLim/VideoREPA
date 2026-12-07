@@ -1,0 +1,63 @@
+{
+  "recorded_at_utc": "2026-11-26T21:52:19.728517+00:00",
+  "artifacts": {
+    "created_at_utc": "2026-11-26T21:51:39.100706+00:00",
+    "source": {
+      "manifest": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0009/cogvideox/manifest.json",
+      "manifest_sha256": "038f3fc2f12d2571cfe410579efa2ebc7d71d7f63a8863cc582c0291a8cf2a4e",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0009/cogvideox/prompt_000_seed_42.mp4",
+      "video_sha256": "a6a02300c00f5be460ca30084b6e39c2762ae6cc992f87667490bec984d2c8db",
+      "method": "original_cogvideox_5b",
+      "seed": 42,
+      "prompt": "In a cozy kitchen, a hand grips a metal whisk, which is poised above a small bowl filled with a single egg. The camera zooms in as the whisk is vigorously moved in circular motions, breaking the egg yolk and blending the egg whites into a smooth mixture. The whisk stirs rapidly, creating a frothy texture as the egg is thoroughly mixed. The camera follows the rhythmic motion of the whisk, capturing the slight splashes of egg that rise from the bowl as the egg becomes a unified, silky mixture ready for cooking.",
+      "generation_seconds": 286.25739677087404,
+      "stream": {
+        "width": 720,
+        "height": 480,
+        "avg_frame_rate": "8/1",
+        "nb_frames": "49"
+      }
+    },
+    "baseline": null,
+    "diagnostics": {
+      "mean_frame_difference": 17.55156707763672
+    },
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0009/cogvideox/review_artifacts_pre_guidance/all_frames.jpg",
+    "contact_sheet_sha256": "39ab43e18d6ae4c65a3370d000d0778dec00eacdecb2e90904a5512bb5ec6c13",
+    "script_sha256": "0a819d91d7c8094d84a58d55d8182d1fb05b21c0b5290ce87c95626b143fd9bd",
+    "pc_sa_read_by_this_tool": false,
+    "visual_review": "pending; artifact generation does not constitute visual inspection",
+    "limitations": [
+      "Pixel/motion statistics do not measure physical correctness.",
+      "These checks do not replace the frozen experiment protocol audit.",
+      "Model changes can change composition despite shared prompt/seed.",
+      "No claim that the reviewer is blinded or that scoring has not occurred."
+    ]
+  },
+  "visual_review": {
+    "created_at_utc": "2026-11-26T21:52:19.728517+00:00",
+    "line_1based": 9,
+    "variant": "cogvideox",
+    "video_sha256": "a6a02300c00f5be460ca30084b6e39c2762ae6cc992f87667490bec984d2c8db",
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0009/cogvideox/review_artifacts_pre_guidance/all_frames.jpg",
+    "contact_sheet_sha256": "39ab43e18d6ae4c65a3370d000d0778dec00eacdecb2e90904a5512bb5ec6c13",
+    "native_detail": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0009/cogvideox/review_artifacts_pre_guidance/native_mixing_detail.jpg",
+    "native_detail_sha256": "eca6434eba4abe0139608153827c8e240555a28a38caa8ddfcbb788d6c8b2223",
+    "scope": "All49 baseline frames plus native0/7/18/29/41/48 inspected before guidance generation and this scene PC/SA; other-scene scores and method labels known.",
+    "pc_sa_read": false,
+    "observed": [
+      "Repeated whisk sweeps/oscillations and surrounding liquid disturbance remain visible throughout, with broadly stable bowl geometry.",
+      "A distinct rounded orange yolk-like body persists from opening through final frame despite repeated whisking around/over it.",
+      "No clear completed yolk rupture or unified smooth/frothy mixture is established. Liquid is already yellow/orange at opening.",
+      "Fine wire/egg contact is obscured by motion blur and depth ambiguity; the hand/handle mostly extend outside the frame."
+    ],
+    "physics_verdict": "Requested mixing outcome is incomplete. Persistent intact-looking yolk under apparent whisk interaction is a candidate response concern, not a confirmed physical-law violation.",
+    "guidance_review_requirement": "Retain whisking and liquid motion; check whether the visible yolk actually breaks/blends rather than merely disappearing, freezing, or becoming occluded.",
+    "limitations": [
+      "Contact-sheet/native-still inspection is not continuous playback or independent expert assessment.",
+      "No measured immersion depth, force, viscosity or minimum mixing time; do not infer rupture must occur from apparent2D overlap.",
+      "Missing requested action completion and absent offscreen hand are not alone physical-law violations."
+    ]
+  },
+  "prospective_criteria": "/home/jm.lim/VideoREPA/inference/experiment_records/20261127_whisk_prospective_review_criteria.json"
+}

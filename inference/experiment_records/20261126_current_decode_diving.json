@@ -1,0 +1,283 @@
+{
+  "prompt_count": 344,
+  "prompt_sha256": "50ed811862104be8020f9af9b186cdb3952f3dde5c353b32db1a7bb2092f3548",
+  "seed_policy": "fixed_seed_for_every_prompt",
+  "seed": 42,
+  "model_path": "ckpt/cogvideox-5b",
+  "num_inference_steps": 50,
+  "num_frames": 49,
+  "guidance_scale": 6.0,
+  "height": 480,
+  "width": 720,
+  "fps": 8,
+  "dtype": "float16",
+  "physics_guidance_token_aggregation": "pooled",
+  "physics_guidance_token_topk_ratio": 0.1,
+  "physics_guidance_motion_ratio": 0.25,
+  "status": "complete",
+  "compatibility_manifest": "/home/jm.lim/VideoREPA/runs/5b-current-decode-diving-20261126/compatibility/current_decode_1795676523249127866.json",
+  "generation_arguments": {
+    "prompts_path": "inference/videophy_detailed.txt",
+    "output_root": "runs/5b-current-decode-diving-20261126",
+    "mode": "current_decode",
+    "model_path": "ckpt/cogvideox-5b",
+    "seed": 42,
+    "start_index": 31,
+    "end_index": 32,
+    "num_inference_steps": 50,
+    "num_frames": 49,
+    "guidance_scale": 6.0,
+    "height": 480,
+    "width": 720,
+    "fps": 8,
+    "dtype": "float16",
+    "overwrite": false,
+    "physics_guidance_scale": 0.01,
+    "physics_guidance_model": "ckpt/vjepa2-hf-reference",
+    "physics_guidance_start_step": 0,
+    "physics_guidance_end_step": 49,
+    "physics_guidance_interval": 1,
+    "physics_guidance_frames": 16,
+    "physics_guidance_epsilon": 0.01,
+    "physics_guidance_directions": 1,
+    "physics_guidance_token_aggregation": "pooled",
+    "physics_guidance_token_topk_ratio": 0.1,
+    "physics_guidance_motion_ratio": 0.25,
+    "physics_guidance_latent_epsilon": 0.05,
+    "physics_guidance_latent_directions": 1,
+    "physics_guidance_device": "cuda:0"
+  },
+  "model_sources": {
+    "generator": {
+      "repo_id": "zai-org/CogVideoX-5b",
+      "revision": "8fc5b281006c82b82d34fd2543d2f0ebb4e7e321"
+    },
+    "encoder": {
+      "repo_id": "facebook/vjepa2-vitl-fpc64-256",
+      "revision": "b3c1679b7c34d3255ef3547f27c7b226aefab26f"
+    }
+  },
+  "runtime": {
+    "torch": "2.8.0+cu128",
+    "torchvision": "0.23.0+cu128",
+    "diffusers": "0.35.2",
+    "transformers": "4.57.1",
+    "accelerate": "1.11.0"
+  },
+  "video": "/home/jm.lim/VideoREPA/runs/5b-current-decode-diving-20261126/current_decode/0031.mp4",
+  "video_sha256": "0026a9a8afe1eb91251a1706a48ea760298f72b04dacd29e4c35f0068a9be406",
+  "video_probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "width": 720,
+        "height": 480,
+        "avg_frame_rate": "8/1",
+        "nb_read_frames": "49"
+      }
+    ],
+    "format": {
+      "duration": "6.125000"
+    }
+  },
+  "generation_and_export_seconds": 1857.265,
+  "applied_guidance_steps": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49
+  ],
+  "skipped_guidance_steps": 0,
+  "compatibility": {
+    "status": "complete",
+    "method": "cogvideo-current-decode",
+    "source": {
+      "repository": "https://github.com/SKKUJMLim/CogVideo",
+      "head": "7256c9046f485ed641af760d912275dac4a02090",
+      "snapshot": "Working tree, including existing uncommitted guidance fixes; not HEAD-only",
+      "files": {
+        "physics_guidance.py": {
+          "source": "/home/jm.lim/CogVideo/inference/physics_guidance.py",
+          "sha256": "6b40d952e2f96189c623a3f9d4774eeb31fdf0fee2c5503b8a58e632b0935d09"
+        },
+        "batch_generate_videophy.py": {
+          "source": "/home/jm.lim/CogVideo/inference/batch_generate_videophy.py",
+          "sha256": "373b706603fe22a6b5030b8a33926f38dd6976b4dc9746ed1300c1602abf1f3d"
+        }
+      },
+      "selected_mode": "current_decode",
+      "selected_aggregation": "pooled",
+      "historical_runtime_known": false
+    },
+    "runtime": {
+      "torch": "2.8.0+cu128",
+      "torchvision": "0.23.0+cu128",
+      "diffusers": "0.35.2",
+      "transformers": "4.57.1",
+      "accelerate": "1.11.0"
+    },
+    "arguments": {
+      "prompts_path": "inference/videophy_detailed.txt",
+      "output_root": "runs/5b-current-decode-diving-20261126",
+      "mode": "current_decode",
+      "model_path": "ckpt/cogvideox-5b",
+      "seed": 42,
+      "start_index": 31,
+      "end_index": 32,
+      "num_inference_steps": 50,
+      "num_frames": 49,
+      "guidance_scale": 6.0,
+      "height": 480,
+      "width": 720,
+      "fps": 8,
+      "dtype": "float16",
+      "overwrite": false,
+      "physics_guidance_scale": 0.01,
+      "physics_guidance_model": "ckpt/vjepa2-hf-reference",
+      "physics_guidance_start_step": 0,
+      "physics_guidance_end_step": 49,
+      "physics_guidance_interval": 1,
+      "physics_guidance_frames": 16,
+      "physics_guidance_epsilon": 0.01,
+      "physics_guidance_directions": 1,
+      "physics_guidance_token_aggregation": "pooled",
+      "physics_guidance_token_topk_ratio": 0.1,
+      "physics_guidance_motion_ratio": 0.25,
+      "physics_guidance_latent_epsilon": 0.05,
+      "physics_guidance_latent_directions": 1,
+      "physics_guidance_device": "cuda:0"
+    },
+    "physical_gpu": 0,
+    "physics_enabled": true,
+    "model_sources": {
+      "generator": {
+        "repo_id": "zai-org/CogVideoX-5b",
+        "revision": "8fc5b281006c82b82d34fd2543d2f0ebb4e7e321"
+      },
+      "encoder": {
+        "repo_id": "facebook/vjepa2-vitl-fpc64-256",
+        "revision": "b3c1679b7c34d3255ef3547f27c7b226aefab26f"
+      }
+    },
+    "prompt_file_sha256": "34f5e7054c36744711435b1d6e199038b9ad861caf06b84c8bfeb61d1197dfcc",
+    "wrapper_sha256": "c53ce63c04ac6a9a3786644982971739fd2033ee050c720727a3de679d20dbd2",
+    "energy": "Pooled one-sided encoder finite-difference sensitivity squared; not JEPA-SCORE",
+    "evaluation": "Decode current post-step noisy latent directly; no clean estimate or rollout",
+    "correction": "Central latent directional finite differences; RMS normalization; no energy acceptance test",
+    "offload": "sequential",
+    "dynamic_cfg": true,
+    "encoder": "Hugging Face AutoModel, CUDA FP16, skip_predictor=True",
+    "seed_policy": "CPU diffusion generator reseeded per prompt; energy/latent probe RNG continues across batch prompts",
+    "historical_bitwise_reproduction_verified": false,
+    "new_progress": [
+      {
+        "timestamp": "2026-11-26T07:33:06.480188+00:00",
+        "mode": "current_decode",
+        "index": 31,
+        "seed": 42,
+        "status": "completed",
+        "output_path": "runs/5b-current-decode-diving-20261126/current_decode/0031.mp4",
+        "elapsed_seconds": 1857.265
+      }
+    ]
+  },
+  "visual_review": {
+    "frames_reviewed": "All 49 frames in chronological contact sheet",
+    "observation": "Coherent feet-first pool entry, large splash, then settling droplets. The body is initially cropped and the prompt's poised launch is not shown. Some local leg/water contour distortions remain; no frozen or globally collapsed output.",
+    "physical_improvement_assessed": false,
+    "pc_sa_evaluated": false
+  },
+  "validation_scope": "One completed canonical current_decode run; exact source and shared runtime validated previously. No paired full-video equality test or historical-video reproduction claim.",
+  "paired_baseline": {
+    "status": "complete",
+    "baseline": "/home/jm.lim/VideoREPA/runs/5b-current-decode-diving-20261126/baseline/0031.mp4",
+    "guided": "/home/jm.lim/VideoREPA/runs/5b-current-decode-diving-20261126/current_decode/0031.mp4",
+    "comparison": "/home/jm.lim/VideoREPA/runs/5b-current-decode-diving-20261126/baseline_vs_guidance.mp4",
+    "comparison_layout": "baseline left / current_decode guidance right",
+    "matched_arguments_except_mode": true,
+    "matched_runtime_source_checkpoints_offload": true,
+    "baseline_seconds": 435.463,
+    "guidance_seconds": 1857.265,
+    "pixel_mae_from_baseline": 5.7627716064453125,
+    "baseline_motion_mae": 14.365730285644531,
+    "guidance_motion_mae": 14.432584762573242,
+    "files": {
+      "/home/jm.lim/VideoREPA/runs/5b-current-decode-diving-20261126/baseline/0031.mp4": "0e68103f0f1976394c4f7cd7bef25679083cc9ebf04cb53d5b8004f756c7c1d3",
+      "/home/jm.lim/VideoREPA/runs/5b-current-decode-diving-20261126/current_decode/0031.mp4": "0026a9a8afe1eb91251a1706a48ea760298f72b04dacd29e4c35f0068a9be406",
+      "/home/jm.lim/VideoREPA/runs/5b-current-decode-diving-20261126/baseline_vs_guidance.mp4": "a2f26b762b4017e0db2c032144f4010482cfb45242868ae3423106ec1a587c38"
+    },
+    "video_probes": {
+      "baseline": {
+        "width": 720,
+        "height": 480,
+        "avg_frame_rate": "8/1",
+        "nb_read_frames": "49"
+      },
+      "current_decode": {
+        "width": 720,
+        "height": 480,
+        "avg_frame_rate": "8/1",
+        "nb_read_frames": "49"
+      },
+      "baseline_vs_guidance.mp4": {
+        "width": 1440,
+        "height": 520,
+        "avg_frame_rate": "8/1",
+        "nb_read_frames": "49"
+      }
+    },
+    "pc_sa_evaluated": false,
+    "visual_review": {
+      "baseline_frames_reviewed": "All 49 in chronological contact sheet",
+      "observation": "Feet-first pool entry and splash/settling sequence are present. Initial poised launch is absent and the body begins cropped. Guided and baseline retain the broad action; water, pool-edge tiling, shadow and body details differ. No clear physical improvement established by visual review.",
+      "physical_improvement_established": false
+    }
+  }
+}

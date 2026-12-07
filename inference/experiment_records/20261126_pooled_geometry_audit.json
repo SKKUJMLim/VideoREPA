@@ -1,0 +1,28 @@
+{
+  "recorded_at_utc": "2026-11-26T13:03:55.523410+00:00",
+  "state": "cpu_geometry_diagnostic_complete",
+  "summary": "/home/jm.lim/VideoREPA/runs/5b-energy-revision-audit-20261126/pooled_geometry/summary.json",
+  "source_paper": "https://arxiv.org/html/2510.05949v1",
+  "paper_scope": "Sections2.1-2.3 assume high-dimensional Gaussian embedding geometry and JEPA training optimality; the paper does not validate V-JEPA2 pooled video physics guidance.",
+  "observed_original_pooled_deaffine_radius_range": [
+    17.798817755852095,
+    19.544770929412195
+  ],
+  "observed_radius_cv": 0.033359189869632766,
+  "affine_reparameterization": {
+    "examples": 10,
+    "maximum_identity_error": 4.0237091525341384e-07,
+    "verified": "Removing the fixed LayerNorm affine transform changes exact non-null log-volume by a constant across all10 retained examples, up to numerical precision."
+  },
+  "implications": [
+    "Do not claim token LayerNorm establishes Gaussianity of the pooled video representation.",
+    "Fixed full-rank output whitening alone preserves exact candidate score rankings on the fixed1023-dimensional Jacobian image subspace.",
+    "Relative-to-absolute-energy acceptance can change under harmless constant score shifts; the separately prepared fixed mean-log-gain control tests this explicitly.",
+    "Regularized objective has an explicit feature-coordinate convention and must be reported as a surrogate."
+  ],
+  "limitations": [
+    "Only six original videos and four controls; this is not a Gaussianity test.",
+    "Encoder forward geometry measured on CPU; derivative Gram matrices are the retained FP64 GPU audit matrices.",
+    "No new generation PC results, no current-run configuration changes."
+  ]
+}

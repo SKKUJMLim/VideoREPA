@@ -1,0 +1,117 @@
+{
+  "created_at_utc": "2026-11-26T20:37:46.681378+00:00",
+  "artifacts": {
+    "created_at_utc": "2026-11-26T20:36:36.910941+00:00",
+    "source": {
+      "manifest": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0007/physical_guidance/manifest.json",
+      "manifest_sha256": "b3ea407de2bc494e0d8d2cbfabf8bed60292cb8e1c5acb89aae95b8438083c70",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0007/physical_guidance/prompt_000_seed_42.mp4",
+      "video_sha256": "42004945299da99c26955c2e69df47af5cd2bae7969a174645a6b4d58a3cccb7",
+      "method": "jepa-clean",
+      "seed": 42,
+      "prompt": "In a bright kitchen sink, a soft, colorful sponge is held under a steady stream of running water. The camera zooms in as the sponge is pressed gently, releasing a thick lather of dish soap. The water flows over the sponge, rinsing the soap away, leaving the sponge clean and free of suds. The camera captures the soap bubbles dissolving into the water, which swirls down the drain, leaving the sponge ready for its next use in washing dishes.",
+      "generation_seconds": 2616.494641616009,
+      "stream": {
+        "width": 720,
+        "height": 480,
+        "avg_frame_rate": "8/1",
+        "nb_frames": "49"
+      }
+    },
+    "baseline": {
+      "manifest": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0007/cogvideox/manifest.json",
+      "manifest_sha256": "2215b7229c6ac5654015a74a46f4278435f4762d62c2fae2a27a28c23fd9c2db",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0007/cogvideox/prompt_000_seed_42.mp4",
+      "video_sha256": "35758d9674414db415384f95d0aef9195ca852bf936d009e78adf621c93e1bde",
+      "method": "original_cogvideox_5b",
+      "seed": 42,
+      "prompt": "In a bright kitchen sink, a soft, colorful sponge is held under a steady stream of running water. The camera zooms in as the sponge is pressed gently, releasing a thick lather of dish soap. The water flows over the sponge, rinsing the soap away, leaving the sponge clean and free of suds. The camera captures the soap bubbles dissolving into the water, which swirls down the drain, leaving the sponge ready for its next use in washing dishes.",
+      "generation_seconds": 289.0301093168091,
+      "stream": {
+        "width": 720,
+        "height": 480,
+        "avg_frame_rate": "8/1",
+        "nb_frames": "49"
+      }
+    },
+    "diagnostics": {
+      "mean_frame_difference": 7.270981788635254,
+      "pixel_mae_vs_baseline": 2.7434706687927246,
+      "baseline_mean_frame_difference": 7.160092830657959
+    },
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0007/physical_guidance/review_artifacts_pre_pc/all_frames.jpg",
+    "contact_sheet_sha256": "b28193298c9da0d5b4e337450dbc562f327bd68cbfa3ec2d4f82b7b95a09778b",
+    "script_sha256": "0a819d91d7c8094d84a58d55d8182d1fb05b21c0b5290ce87c95626b143fd9bd",
+    "pc_sa_read_by_this_tool": false,
+    "visual_review": "pending; artifact generation does not constitute visual inspection",
+    "limitations": [
+      "Pixel/motion statistics do not measure physical correctness.",
+      "These checks do not replace the frozen experiment protocol audit.",
+      "Model changes can change composition despite shared prompt/seed.",
+      "No claim that the reviewer is blinded or that scoring has not occurred."
+    ]
+  },
+  "visual_review": {
+    "created_at_utc": "2026-11-26T20:37:46.459911+00:00",
+    "line_1based": 7,
+    "variant": "physical_guidance",
+    "video_sha256": "42004945299da99c26955c2e69df47af5cd2bae7969a174645a6b4d58a3cccb7",
+    "baseline_sha256": "35758d9674414db415384f95d0aef9195ca852bf936d009e78adf621c93e1bde",
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0007/physical_guidance/review_artifacts_pre_pc/all_frames.jpg",
+    "contact_sheet_sha256": "b28193298c9da0d5b4e337450dbc562f327bd68cbfa3ec2d4f82b7b95a09778b",
+    "native_detail": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0007/physical_guidance/review_artifacts_pre_pc/native_rinse_detail.jpg",
+    "native_detail_sha256": "e0792f02900d32714e88c76e06a27335ade6bd534a556ce61a820a6ea16d21ed",
+    "scope": "All49 baseline/guided frames and guided native0/12/24/36/42/48 reviewed before reading this scene PC/SA; labels and other-scene scores known",
+    "pc_sa_read": false,
+    "observed": [
+      "Hand-held pink/blue sponge repositioning, running water and evolving foam remain present across baseline and guidance.",
+      "Broad hand/sponge/faucet geometry is retained, with small local water/foam/appearance differences and no clear gross collapse.",
+      "A separate strong squeeze releasing thick lather is not clearly established; the sponge remains substantially rectangular.",
+      "A fully foam-free endpoint or clear drain swirl is not established; visible foam persists."
+    ],
+    "physics_verdict": "Broad rinsing action preserved, no established physical repair or restored detailed event completion.",
+    "limitations": [
+      "Contact-sheet/native-still inspection is not continuous playback or independent expert assessment.",
+      "No quantitative hand pressure, deformation or water transport measurement.",
+      "Incomplete requested events do not alone establish physical-law violation."
+    ]
+  },
+  "guidance": {
+    "scheduled_steps": [
+      25,
+      30,
+      35,
+      40,
+      45
+    ],
+    "accepted_steps": [
+      25,
+      30,
+      40,
+      45
+    ],
+    "selected_signs": [
+      -1,
+      1,
+      null,
+      -1,
+      1
+    ],
+    "native_prediction_checks": 5,
+    "all_exact_match": true,
+    "energy_seconds": 2055.039848442888,
+    "energy_fraction": 0.785417182117234,
+    "generation_cost_ratio": 9.052671528930713
+  },
+  "comparison": {
+    "path": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0007/baseline_vs_guidance_pre_pc.mp4",
+    "sha256": "0270272522fc2d8003f46034044cdec68a56a29f6a1bf62b0d72b9f8c6fbe4a8",
+    "stream": {
+      "width": 1152,
+      "height": 424,
+      "avg_frame_rate": "8/1",
+      "nb_frames": "49"
+    }
+  },
+  "pc_sa": "pending; no PC/SA read during review"
+}

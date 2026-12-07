@@ -1,0 +1,101 @@
+{
+  "recorded_at_utc": "2026-11-26T14:11:05.410438+00:00",
+  "scope": "Completed same-setting GPU0/GPU3 reproducibility; not independent prompt/seed evidence of physical improvement",
+  "line_1based": 32,
+  "seed": 42,
+  "strength": 0.01,
+  "gpu0_and_gpu3_videos": [
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0032/physical_guidance/prompt_000_seed_42.mp4",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/alpha_010/prompt_000_seed_42.mp4"
+  ],
+  "sha256": [
+    "5adb7838e1a746403b372f238e9d28390b31aa0e0d65ac9bee30fdc78136cdcb",
+    "5adb7838e1a746403b372f238e9d28390b31aa0e0d65ac9bee30fdc78136cdcb"
+  ],
+  "generation_seconds": [
+    2736.2516340531874,
+    2652.9264504879247
+  ],
+  "mp4_byte_identical": true,
+  "decoded_frames_identical": true,
+  "pixel_mae_0_255": 0.0,
+  "num_frames": 49,
+  "updates_per_run": [
+    5,
+    5
+  ],
+  "next_prediction_checks_per_run": [
+    5,
+    5
+  ],
+  "all_next_prediction_checks_passed": true,
+  "rows": [
+    {
+      "step": 25,
+      "step_matches": true,
+      "energies_exact_equal": true,
+      "clean_prediction_sha256_equal": true,
+      "selection_equal": true,
+      "energies": [
+        -885.3598107296225,
+        -803.0973974059475,
+        -870.2724818702708
+      ],
+      "selected_sign": null
+    },
+    {
+      "step": 30,
+      "step_matches": true,
+      "energies_exact_equal": true,
+      "clean_prediction_sha256_equal": true,
+      "selection_equal": true,
+      "energies": [
+        -491.7087064366286,
+        -502.0337309866134,
+        -466.62105416722943
+      ],
+      "selected_sign": 1
+    },
+    {
+      "step": 35,
+      "step_matches": true,
+      "energies_exact_equal": true,
+      "clean_prediction_sha256_equal": true,
+      "selection_equal": true,
+      "energies": [
+        -315.6526647202742,
+        -425.22462794666626,
+        -319.10992897789635
+      ],
+      "selected_sign": 1
+    },
+    {
+      "step": 40,
+      "step_matches": true,
+      "energies_exact_equal": true,
+      "clean_prediction_sha256_equal": true,
+      "selection_equal": true,
+      "energies": [
+        -393.9052733846547,
+        -366.81045103868064,
+        -360.74848874717964
+      ],
+      "selected_sign": null
+    },
+    {
+      "step": 45,
+      "step_matches": true,
+      "energies_exact_equal": true,
+      "clean_prediction_sha256_equal": true,
+      "selection_equal": true,
+      "energies": [
+        -62.88333283958907,
+        -65.76933850516082,
+        -66.60606509567069
+      ],
+      "selected_sign": -1
+    }
+  ],
+  "pc_scores_reused_for_pilot": false,
+  "note": "Pilot will still run its own final-energy and PC/SA evaluation after alpha020 completes."
+}

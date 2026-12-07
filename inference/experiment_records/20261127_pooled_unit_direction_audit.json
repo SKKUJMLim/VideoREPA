@@ -1,0 +1,71 @@
+{
+  "recorded_at_utc": "2026-11-26T21:11:19.635778+00:00",
+  "state": "cpu_formula_and_retained_control_audit_complete",
+  "hypothesis": "Remove pooled radial scale/derivative by nonlinear direction normalization; this may discard physically useful information.",
+  "feature": "phi=P((mean_tokens(encoder(x))-beta)/gamma)/norm(P((mean_tokens(encoder(x))-beta)/gamma)), P=I-11.T/d",
+  "energy": "-sum(log(max(sigma_i(D_x phi),1e-6))) over1022 tangent dimensions",
+  "paper": "https://arxiv.org/html/2510.05949v1",
+  "paper_distinction": "Separate feature-map surrogate, not a missing term in paper Eq5 and not guaranteed Gaussian/uniform density or physical correctness.",
+  "tests": {
+    "passed": 4,
+    "scope": "Synthetic direct-autograd chain rule, feature-scaling invariance, radial-removal/cancellation rejection and invalid-input handling"
+  },
+  "result": {
+    "original_preferred": 3,
+    "controls": 4,
+    "pairs": [
+      {
+        "scene": 1,
+        "control": "freeze_first",
+        "control_minus_original_energy": -88.62917092181533,
+        "original_preferred": false,
+        "original_exact_control_minus_original_energy": -48.30146121488019
+      },
+      {
+        "scene": 1,
+        "control": "blur_sigma3",
+        "control_minus_original_energy": 292.4953204810222,
+        "original_preferred": true,
+        "original_exact_control_minus_original_energy": 188.9860436429194
+      },
+      {
+        "scene": 6,
+        "control": "freeze_first",
+        "control_minus_original_energy": 192.8938039444074,
+        "original_preferred": true,
+        "original_exact_control_minus_original_energy": 182.7411842229535
+      },
+      {
+        "scene": 6,
+        "control": "blur_sigma3",
+        "control_minus_original_energy": 200.53354695719736,
+        "original_preferred": true,
+        "original_exact_control_minus_original_energy": 87.31571100405426
+      }
+    ],
+    "maximum_cofactor_identity_error": 2.3646862246096134e-11
+  },
+  "decision": "Do not add to the current scheduled five-method follow-up. The known frozen-video preference persists. This retrospective result neither proves nor rules out guidance PC improvement.",
+  "numerical_amendment": "Added a pre-projection Gram-scale uncertainty bound so a nearly radial Gram cannot turn cancellation residuals into a resolved spectrum. Original audit/source snapshot preserved; guarded rerun gives the same four orderings.",
+  "sources": {
+    "/home/jm.lim/VideoREPA/runs/5b-energy-revision-audit-20261126/pooled_unit_direction_v1_guarded/protocol.json": "35873a3521f947af8774f9230af26087d0de3e5954e2b3585f3d044c168bb463",
+    "/home/jm.lim/VideoREPA/runs/5b-energy-revision-audit-20261126/pooled_unit_direction_v1_guarded/summary.json": "db73fd5c8c23928369d11c8b7846e2649608544c5257373ebabae1935dc8d27c",
+    "/home/jm.lim/VideoREPA/inference/pooled_direction_metric.py": "f2d6bdf24e5b2160d91439de3458efcaeec6987c4f382acdb30eb49241353dd5",
+    "/home/jm.lim/VideoREPA/inference/scripts/audit_pooled_direction.py": "246973adc7a652c9d644f64d942fa2a7523f0e1cd747c211e8a34cd244570605",
+    "/home/jm.lim/VideoREPA/inference/tests/test_pooled_direction_metric.py": "bce3e8cde509501dac4e4b9ba1432375e14cdbbc57eacfddf8a28fcd55d3e1f8"
+  },
+  "frozen_batches_verified": [
+    "5b-threeway-videophy-20261126",
+    "5b-jepa-strength-gpu3-20261126"
+  ],
+  "queued_native_input_hashes_verified": 13,
+  "limitations": [
+    "Six historical original clips and four freeze/blur controls; not independent validation.",
+    "Includes previously exposed calibration lines, not the eight reserved validation prompts.",
+    "Reuses CPU pooled features and retained GPU FP64 Jacobian Grams; no same-forward native parity claim.",
+    "No PC/SA fitting, encoder execution, new video or measured Jacobian speedup.",
+    "L2 normalization does not establish a uniform angular distribution or physical validity."
+  ],
+  "native_guidance_implemented": false,
+  "pc_sa_read": false
+}

@@ -1,0 +1,32 @@
+{
+  "created_at_utc": "2026-11-26T16:45:11.298913+00:00",
+  "diagnostics": {
+    "created_at_utc": "2026-11-26T16:44:32.774042+00:00",
+    "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0004/videorepa/prompt_000_seed_42.mp4",
+    "sha256": "bc0ea6298844f6794b2fa62612e0074680ba2a8db0422bfd91849e102fb0af2e",
+    "generation_seconds": 289.4065793370828,
+    "mean_frame_difference": 6.815373420715332,
+    "pc_read": false
+  },
+  "visual_review": {
+    "created_at_utc": "2026-11-26T16:45:11.297923+00:00",
+    "line_1based": 4,
+    "video_sha256": "bc0ea6298844f6794b2fa62612e0074680ba2a8db0422bfd91849e102fb0af2e",
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0004/videorepa/review_pre_pc.jpg",
+    "contact_sheet_sha256": "dde8f99e1856fc912562983be4b08f791246ea1b73ba2a671c12ff603e8a4801",
+    "scope": "All49 frames as a contact sheet; prior to this scene PC/SA evaluation",
+    "pc_sa_read": false,
+    "observed": [
+      "Exterior view shows a red-and-white sailboat, changing waves and a wake as the boat moves across the frame.",
+      "The sail shape changes over time; the boat remains broadly coherent, with no clear physical violation established from this inspection.",
+      "A logo-like BOAT SHOW text appears at upper right in the generated frames; it was not requested by the prompt or added by the contact-sheet renderer."
+    ],
+    "compared_to_baseline": "The original model uses an onboard viewpoint while VideoREPA uses an exterior viewpoint. Same prompt/seed does not guarantee matched composition after changing model weights.",
+    "physics_verdict": "Unresolved; no established physical correction before PC/SA. Preserve generated overlay as an observed visual artifact.",
+    "limitations": [
+      "Contact sheets do not determine quantitative wind/sail dynamics.",
+      "Frame-change magnitudes and cross-model pixel differences are confounded by viewpoint/object size; do not interpret them as physical-quality scores.",
+      "No claim of training-data memorization or overlay source attribution."
+    ]
+  }
+}

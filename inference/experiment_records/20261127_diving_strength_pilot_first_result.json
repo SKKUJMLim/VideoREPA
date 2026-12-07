@@ -1,0 +1,153 @@
+{
+  "recorded_at_utc": "2026-11-26T15:06:20.349576+00:00",
+  "state": "complete",
+  "line_1based": 32,
+  "scope": "First of8 development prompts; strengths are paired conditions, not independent scenes.",
+  "conditions": [
+    {
+      "line_1based": 32,
+      "variant": "baseline",
+      "strength": 0.0,
+      "video": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/baseline/prompt_000_seed_42.mp4",
+      "sha256": "b8d3a2c85e445151787a36c1d020017659ce133f409227a3f937dabb1b1b34c6",
+      "generation_seconds": 289.997181332903,
+      "final_energy": 151.3237672600704,
+      "final_energy_seconds": 139.7134266779758,
+      "pixel_mae_vs_baseline": 0.0,
+      "mean_frame_difference": 10.422493934631348,
+      "pc": 0.07568359375,
+      "pc_fp32": 0.07585817575454712,
+      "sa": 0.96875,
+      "sa_fp32": 0.9669140577316284,
+      "delta_pc": 0.0,
+      "delta_pc_fp32": 0.0,
+      "delta_sa": 0.0,
+      "delta_sa_fp32": 0.0
+    },
+    {
+      "line_1based": 32,
+      "variant": "alpha_005",
+      "strength": 0.005,
+      "video": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/alpha_005/prompt_000_seed_42.mp4",
+      "sha256": "156d70c1f98ad3084126de183b6bbef8fe8e214f6a1e1b44d849a4c3b3d2456e",
+      "generation_seconds": 2728.666009388864,
+      "final_energy": 126.63911613573433,
+      "final_energy_seconds": 139.47919630794786,
+      "pixel_mae_vs_baseline": 2.561250686645508,
+      "mean_frame_difference": 10.286947250366211,
+      "pc": 0.1064453125,
+      "pc_fp32": 0.10669060051441193,
+      "sa": 0.96875,
+      "sa_fp32": 0.970687747001648,
+      "accepted_updates": 4,
+      "energy_evaluation_seconds": 2154.758388100192,
+      "mean_actual_update_rms": 0.004125619772821665,
+      "delta_pc": 0.03076171875,
+      "delta_pc_fp32": 0.030832424759864807,
+      "delta_sa": 0.0,
+      "delta_sa_fp32": 0.0037736892700195312
+    },
+    {
+      "line_1based": 32,
+      "variant": "alpha_010",
+      "strength": 0.01,
+      "video": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/alpha_010/prompt_000_seed_42.mp4",
+      "sha256": "5adb7838e1a746403b372f238e9d28390b31aa0e0d65ac9bee30fdc78136cdcb",
+      "generation_seconds": 2652.9264504879247,
+      "final_energy": 146.511378694841,
+      "final_energy_seconds": 136.02997658983804,
+      "pixel_mae_vs_baseline": 3.142637014389038,
+      "mean_frame_difference": 10.327587127685547,
+      "pc": 0.0849609375,
+      "pc_fp32": 0.08509904146194458,
+      "sa": 0.96875,
+      "sa_fp32": 0.970687747001648,
+      "accepted_updates": 3,
+      "energy_evaluation_seconds": 2074.9803746647667,
+      "mean_actual_update_rms": 0.0060303425416350365,
+      "delta_pc": 0.00927734375,
+      "delta_pc_fp32": 0.009240865707397461,
+      "delta_sa": 0.0,
+      "delta_sa_fp32": 0.0037736892700195312
+    },
+    {
+      "line_1based": 32,
+      "variant": "alpha_020",
+      "strength": 0.02,
+      "video": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/alpha_020/prompt_000_seed_42.mp4",
+      "sha256": "8d9957e0ba57894c979361303a194950bb957bd307ca9c9b34e069d5c8595806",
+      "generation_seconds": 2633.7027994750533,
+      "final_energy": 153.7919153392881,
+      "final_energy_seconds": 135.72934638895094,
+      "pixel_mae_vs_baseline": 4.944502353668213,
+      "mean_frame_difference": 10.221795082092285,
+      "pc": 0.1064453125,
+      "pc_fp32": 0.10669060051441193,
+      "sa": 0.9765625,
+      "sa_fp32": 0.977022647857666,
+      "accepted_updates": 4,
+      "energy_evaluation_seconds": 2059.6497717965394,
+      "mean_actual_update_rms": 0.016002428904175758,
+      "delta_pc": 0.03076171875,
+      "delta_pc_fp32": 0.030832424759864807,
+      "delta_sa": 0.0078125,
+      "delta_sa_fp32": 0.010108590126037598
+    }
+  ],
+  "guidance_verification": {
+    "alpha_005": {
+      "accepted_steps": [
+        30,
+        35,
+        40,
+        45
+      ],
+      "verified_next_predictions": 5,
+      "energy_evaluation_fraction": 0.7896746544597412,
+      "runtime_ratio_vs_baseline": 9.409284589757737
+    },
+    "alpha_010": {
+      "accepted_steps": [
+        30,
+        35,
+        45
+      ],
+      "verified_next_predictions": 5,
+      "energy_evaluation_fraction": 0.7821477200331496,
+      "runtime_ratio_vs_baseline": 9.148111158509817
+    },
+    "alpha_020": {
+      "accepted_steps": [
+        30,
+        35,
+        40,
+        45
+      ],
+      "verified_next_predictions": 5,
+      "energy_evaluation_fraction": 0.7820357605296492,
+      "runtime_ratio_vs_baseline": 9.081822062441661
+    }
+  },
+  "comparison": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/comparison.mp4",
+  "comparison_sha256": "aee6921cee0e4fd108b71be6731070b69c3088aa7adfb3ea9478c22dbe64df1c",
+  "comparison_validated": {
+    "frames": 49,
+    "width": 1152,
+    "height": 848,
+    "fps": 8
+  },
+  "observations": [
+    "All three guidance strengths increase final PC relative to matched baseline; 0.5% and2% share identical PC logits/probabilities.",
+    "BF16 SA is unchanged for0.5/1% and increases for2%; FP32-softmax probabilities from the same BF16 logits show small increases for all.",
+    "All reviewed videos retain feet-first pool entry, splash and settling rings. No clear physical correction established; initial poised launch remains absent.",
+    "2% final exported energy rises by2.468148079 despite four locally accepted energy-decreasing proposals and higher final PC. Final energy ordering does not track strength-PC ordering monotonically.",
+    "GPU0/GPU3 baseline and1% outputs and full final spectra are byte/numerically identical; this is numeric replication, not a new prompt."
+  ],
+  "inference": "Promising matched PC increase with SA preserved in one scene; no selected strength or broad physics/generalization claim.",
+  "next": "Continue remaining7 development prompts; keep frozen GPU0 settings. Native projected-energy and regularized matched interventions remain pending available GPU.",
+  "source_sha256": {
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/summary.json": "95a029fec43b966b842e18d6a43a242f1e14ffbb590e47e0a90e4be3b6c1bb28",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/evaluation/videocon/scores.json": "2bc255f1a32d4aec5099eb2667dd81b94d987c1ca3fe83c961b98ca14bf989fc",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0032/terminal_energy/summary.json": "4cd067b72abe2ed49c89916f56fe08a75339236716ddeeece0f7a8e181664083"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "title": "Beyond Generative Priors: Minority Sampling with JEPA-Guided Diffusion",
+  "authors": [
+    "Sol Park",
+    "Soobin Um"
+  ],
+  "venue": "ICML 2026",
+  "paper_url": "https://proceedings.mlr.press/v306/park26z.html",
+  "pdf_url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/park26z/park26z.pdf",
+  "arxiv": "2605.24631",
+  "paper_sha256": "679486881e828f87b0628fe26e959190bfb052cd923586e22e997ff1ac6f288a",
+  "official_code": {
+    "repo": "https://github.com/soobin-um/jepa-guidance",
+    "revision": "88e2241e9ce7ff2453e0bd983aef0c8fc60e7f2d",
+    "file": "latent_sdxl.py",
+    "sha256": "3165c63aca2f5f16b0c01cf1d8ecef34d946279bf20933de0f12c2915409a404"
+  },
+  "reviewed_sections": [
+    "3.2",
+    "4.2",
+    "4.3",
+    "Algorithm 1"
+  ],
+  "reference_only": true,
+  "experiment_changes": false,
+  "findings": {
+    "objective": "Minimize sum log singular values for low-density minority samples; opposite log-volume direction to our negative-logvolume minimization.",
+    "spectrum": "Adaptive orthonormal output subspace via randomized SVD with oversampling/power iterations; top-k singular values of projected Jacobian. Not equivalent to our fixed input K8 central-FD subspace Gram.",
+    "gradient": "Official code retains denoiser graph from clean estimate to noisy latent, then differentiates score w.r.t. noisy latent. Stop-gradient on RSVD basis does not remove derivative of Jacobian itself.",
+    "code_injection": "latent_sdxl.py: subtract guidance from current noisy zt before recomputing noise prediction and DDIM update.",
+    "paper_injection": "Algorithm1: first native xt-1 update, then subtract eta_t times gradient w.r.t. xt. Must distinguish paper algorithm from released-code update location.",
+    "scale": "Official code optionally normalizes gradient by maximum absolute coordinate; constant or variance scaling. eta is not directly comparable with clean-latent RMS percentage.",
+    "schedule": "Deferred start and interval; code gate t_ratio=1-step/total_steps <= g_start_t. g_start_t=.8 skips roughly first20%, not first80%. README defaults and function fallback defaults differ; inspect actual script arguments before reproduction.",
+    "limitation": "Image minority sampling does not establish video physics improvements or guarantee improvement after sign reversal."
+  },
+  "future_comparisons": [
+    "noisy-latent gradient vs detached clean-latent gradient",
+    "input fixed sketch vs adaptive top-k spectrum",
+    "scheduler insertion and update scale",
+    "early domain-gap vs late weak motion modification"
+  ]
+}

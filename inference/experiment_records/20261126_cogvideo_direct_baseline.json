@@ -1,0 +1,122 @@
+{
+  "status": "complete",
+  "experiment": {
+    "status": "complete",
+    "date": "2026-11-26",
+    "cwd": "/home/jm.lim/CogVideo",
+    "command": [
+      "/home/jm.lim/VideoREPA/T2V_cogvideo_reference/bin/python",
+      "-u",
+      "/home/jm.lim/CogVideo/inference/cli_demo.py",
+      "--prompt",
+      "At the edge of a sparkling blue pool, a diver stands poised, ready to leap. The camera captures the moment as they launch themselves into the air, performing a graceful dive before hitting the water. With a sharp splash, the diver breaks the surface, sending droplets flying in all directions. The camera follows the ripples and bubbles created by the impact, capturing the diver’s swift descent into the pool, the water settling back into calmness as the splash fades away.",
+      "--model_path",
+      "/home/jm.lim/VideoREPA/ckpt/cogvideox-5b",
+      "--generate_type",
+      "t2v",
+      "--output_path",
+      "/home/jm.lim/CogVideo/outputs/diving_baseline_direct_20261126/baseline.mp4",
+      "--num_inference_steps",
+      "50",
+      "--num_frames",
+      "49",
+      "--guidance_scale",
+      "6.0",
+      "--seed",
+      "42",
+      "--dtype",
+      "float16",
+      "--fps",
+      "8",
+      "--scheduler",
+      "dpm",
+      "--height",
+      "480",
+      "--width",
+      "720",
+      "--num_videos_per_prompt",
+      "1",
+      "--physics_guidance_scale",
+      "0"
+    ],
+    "prompt": "At the edge of a sparkling blue pool, a diver stands poised, ready to leap. The camera captures the moment as they launch themselves into the air, performing a graceful dive before hitting the water. With a sharp splash, the diver breaks the surface, sending droplets flying in all directions. The camera follows the ripples and bubbles created by the impact, capturing the diver’s swift descent into the pool, the water settling back into calmness as the splash fades away.",
+    "line_1based": 32,
+    "physical_gpu": 0,
+    "guidance": false,
+    "use_dynamic_cfg": true,
+    "offload": "sequential",
+    "generator_device": "cpu",
+    "runtime": {
+      "torch": "2.8.0+cu128",
+      "torchvision": "0.23.0+cu128",
+      "diffusers": "0.35.2",
+      "transformers": "4.57.1",
+      "accelerate": "1.11.0"
+    },
+    "model_source": {
+      "repo_id": "zai-org/CogVideoX-5b",
+      "revision": "8fc5b281006c82b82d34fd2543d2f0ebb4e7e321"
+    },
+    "source_hashes": {
+      "inference/cli_demo.py": "0624a5532b8ae54aba603454427b8db5dd91545d71de5dff023576d0c9bd1363",
+      "inference/physics_guidance.py": "6b40d952e2f96189c623a3f9d4774eeb31fdf0fee2c5503b8a58e632b0935d09"
+    },
+    "reference_video": "/home/jm.lim/VideoREPA/runs/5b-current-decode-diving-20261126/baseline/0031.mp4",
+    "historical_runtime_or_video_reproduction_claimed": false,
+    "exit_code": 0,
+    "process_seconds": 444.1332924440503
+  },
+  "comparison": {
+    "status": "complete",
+    "cogvideo_file": "/home/jm.lim/CogVideo/outputs/diving_baseline_direct_20261126/baseline.mp4",
+    "videorepa_file": "/home/jm.lim/VideoREPA/runs/5b-current-decode-diving-20261126/baseline/0031.mp4",
+    "cogvideo_sha256": "0e68103f0f1976394c4f7cd7bef25679083cc9ebf04cb53d5b8004f756c7c1d3",
+    "videorepa_sha256": "0e68103f0f1976394c4f7cd7bef25679083cc9ebf04cb53d5b8004f756c7c1d3",
+    "file_hashes_equal": true,
+    "all_frame_pixels_equal": true,
+    "pixel_mae": 0.0,
+    "max_pixel_difference": 0,
+    "frames": 49,
+    "process_seconds": 444.1332924440503,
+    "same_explicit_runtime_and_model": true,
+    "ffprobe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 720,
+          "height": 480,
+          "avg_frame_rate": "8/1",
+          "nb_frames": "49"
+        }
+      ],
+      "format": {
+        "duration": "6.125000"
+      }
+    }
+  },
+  "defaults_audit": {
+    "current_cli_defaults": {
+      "--model_path": "THUDM/CogVideoX1.5-5B",
+      "--num_inference_steps": 50,
+      "--scheduler": "dpm",
+      "--num_frames": 81,
+      "--fps": 16,
+      "--dtype": "bfloat16",
+      "--seed": 42
+    },
+    "actual_test": {
+      "model": "CogVideoX-5b",
+      "dtype": "float16",
+      "num_frames": 49,
+      "fps": 8,
+      "seed": 42,
+      "num_inference_steps": 50,
+      "scheduler": "dpm",
+      "dynamic_cfg": true
+    },
+    "interpretation": "Potential historical differences only; the old executed command/runtime is not known. This generation isolates current entrypoint differences by using explicit matched settings."
+  },
+  "conclusion": "Current native CogVideo cli_demo.py baseline and VideoREPA compatibility baseline are byte-identical and all49 decoded frames match exactly under the shared pinned runtime/checkpoint and explicit settings. Historical conditions remain unknown; current CLI defaults differ from the saved command settings. No historical reconstruction claim.",
+  "visual_review": "All frame pixels equal the previously reviewed matched baseline, so that review applies; no new physics improvement claim."
+}

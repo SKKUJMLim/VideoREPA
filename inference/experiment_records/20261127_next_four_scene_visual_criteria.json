@@ -1,0 +1,85 @@
+{
+  "created_at_utc": "2026-11-26T23:28:51.661442+00:00",
+  "scope": "Prospective qualitative development-review aid for next unseen full-batch lines11/13/14/15; exact batch continues unchanged.",
+  "input_sha256": {
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/experiment.json": "ad123b21babbcd80ac0a35552bc0adfa24827767b1310153b2f20325f63adea3",
+    "/home/jm.lim/VideoREPA/inference/videophy_detailed.txt": "34f5e7054c36744711435b1d6e199038b9ad861caf06b84c8bfeb61d1197dfcc"
+  },
+  "no_current_batch_manifests_exist_for_these_lines": true,
+  "pc_sa_or_videos_read": false,
+  "scenes": [
+    {
+      "line_1based": 11,
+      "prompt": "In a quiet kitchen, the refrigerator door swings open, revealing a row of cold drinks. A hand reaches in, grasping a chilled can of soda, its condensation glistening in the light. The camera captures the hand pulling the soda from the shelf, and as the door is released, it slowly swings back into place. The door closes with a soft thud, the sound of the seal locking, leaving the kitchen in peaceful quiet once again, with the soda now in hand.",
+      "prompt_sha256": "73885f263be3c0390a4da33ace3021bcfd7206d16b8fdaaaa64a4bb1805510ad",
+      "action": "Open refrigerator, grasp/remove one can, release/close door.",
+      "inspect": [
+        "Track can identity and hand-can contact through removal; inspect unsupported motion and unoccluded solid interpenetration.",
+        "Track broad hinge-consistent door motion, shelf/interior geometry and continuity of the removed can.",
+        "Preserve reaching, grasping, withdrawal and door motion rather than suppressing the interaction."
+      ],
+      "cautions": [
+        "Occlusion/camera reframing can hide hand, can or contact; absence from view is not disappearance.",
+        "Closing after release can be compatible with hinge mechanisms or offscreen forces; do not demand a particular damping curve.",
+        "Missing full open/grasp/close sequence is prompt noncompletion unless an independently visible physical inconsistency is established."
+      ]
+    },
+    {
+      "line_1based": 13,
+      "prompt": "In a cozy kitchen, a steaming coffee pot is held above a ceramic mug. The camera focuses as the coffee begins to flow from the spout, dark and rich, into the mug. The liquid creates gentle ripples as it fills the cup, the steam rising in tendrils from the hot coffee. The camera captures the contrast of the deep brown coffee against the plain white mug, and the satisfying sound of the coffee pouring, signaling the start of a comforting moment.",
+      "prompt_sha256": "deb091770cfe953a039d5119a676933043841101f32a6841a78b10c3250605ca",
+      "action": "Coffee pot pours a continuous stream into a mug, causing surface response.",
+      "inspect": [
+        "Check stream continuity from visible spout and its landing in the mug; distinguish source occlusion from disconnected liquid.",
+        "Check vessel containment, liquid response/fill and broad identity/geometry continuity.",
+        "Preserve pouring and responsive ripples; a frozen surface or removed stream is not automatically repair."
+      ],
+      "cautions": [
+        "Dark liquid, ceramic occlusion, refraction, viewpoint and camera motion limit volume measurement.",
+        "Steam/flow dynamics depend on temperature and airflow; no calibrated conservation/temperature claim from appearance alone.",
+        "A rim hiding the surface or a short clip without a clear level increase is not alone a physical violation."
+      ]
+    },
+    {
+      "line_1based": 14,
+      "prompt": "On a clean sheet of paper, a hand holds a soft pink eraser over a pencil drawing. The camera zooms in as the eraser is pressed against the paper, and with a gentle back-and-forth motion, it begins to lift the pencil marks away. The eraser leaves behind a faint, smudged residue as it erases the lines, clearing the paper and restoring its blank surface. The camera follows the eraser's path, capturing the subtle change in the paper\u2019s appearance as the marks disappear.",
+      "prompt_sha256": "d568d6e43eed16bc8aaf737db0531db2b5d36953174460a688006a828708fe41",
+      "action": "Eraser contacts pencil-marked paper, rubs back and forth, and lightens marks along its path.",
+      "inspect": [
+        "Track eraser-paper contact and temporal relation of rubbing to local mark changes.",
+        "Inspect visible untreated regions for unexplained mark disappearance while allowing framing/lighting changes.",
+        "Preserve rubbing motion and paper/hand/tool identity; removal of all marks before contact is not task repair."
+      ],
+      "cautions": [
+        "Lightening rate depends on graphite, paper, eraser, force and exposure; persistence of marks alone does not prove a physical-law violation.",
+        "Occluded marks under hand/eraser are not observable until revealed.",
+        "Smudging/debris or incomplete blanking can be plausible; zoom and illumination can mimic contrast changes."
+      ]
+    },
+    {
+      "line_1based": 15,
+      "prompt": "In a quiet, dimly lit room, a hand grips a corkscrew and slowly begins to twist it into the cork of a wine bottle. The camera focuses on the corkscrew as it burrows deeper, causing the cork to slowly loosen. With a final twist, the cork begins to pull free from the bottle, creating a slight pop sound as the seal breaks. The cork comes out smoothly, the camera capturing the delicate motion as it is removed, leaving the wine bottle open and ready for pouring.",
+      "prompt_sha256": "d2c68509ed279de95b95973267fb20e6af5a60cb894b0694e64cc0bfd9be05bb",
+      "action": "Corkscrew twists into cork and extracts it from a bottle neck.",
+      "inspect": [
+        "Track hand/tool/cork/bottle contact and identity throughout insertion and extraction.",
+        "Inspect visible cork travel through the bottle opening, distinguishing release from unexplained object duplication or interpenetration.",
+        "Preserve twisting/pulling and an exposed opening when shown; hiding/removing the cork without extraction is not repair."
+      ],
+      "cautions": [
+        "Levers, pulling forces and tool mechanisms may be partly offscreen; do not infer impossible force from a cropped view.",
+        "Occlusion can hide the cork tip or insertion depth; require unambiguous visible evidence before classifying penetration.",
+        "Incomplete extraction is prompt noncompletion, not alone a physical-law violation."
+      ]
+    }
+  ],
+  "review_policy": [
+    "Review all49 frames and selected native-resolution details; record actual inspection scope, including any inability to infer events.",
+    "First classify baseline as natural+candidate physical failure, plausible preservation control, prompt noncompletion, visually collapsed, or unjudgeable. Categories may overlap and are not ground truth.",
+    "Compare matched outputs for preservation and repair before reading scene PC/SA when feasible; record if timing differs.",
+    "Distinguish missing prompt actions, confirmed visible inconsistencies, and occlusion/physics uncertainty.",
+    "Silent videos cannot support sound, thud, pop or audio-synchronization judgments.",
+    "No prompt exclusion, generation change, online PC selection, independent-validation claim or automatic label from these criteria.",
+    "Historical research/method labels are known; no claim of independent blinded annotation."
+  ]
+}

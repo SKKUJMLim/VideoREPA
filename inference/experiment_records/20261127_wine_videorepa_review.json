@@ -1,0 +1,77 @@
+{
+  "recorded_at_utc": "2026-11-26T23:01:10.336010+00:00",
+  "artifacts": {
+    "created_at_utc": "2026-11-26T23:00:21.302157+00:00",
+    "source": {
+      "manifest": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0010/videorepa/manifest.json",
+      "manifest_sha256": "30e3463f62be75dbee9691598bdb45998d811b8bfde3f8f67bedb32ce3634960",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0010/videorepa/prompt_000_seed_42.mp4",
+      "video_sha256": "b849628edbca8f06a835a42b800f43ab3d8cb9e5cc1332a8f34603ec118291b6",
+      "method": "videorepa_5b",
+      "seed": 42,
+      "prompt": "In a dimly lit dining room, a bottle of red wine is gently tilted over a delicate wine glass. The camera captures the smooth, steady stream of deep red wine flowing from the bottle into the glass, the liquid catching the light as it fills the glass. The wine swirls gently, filling the glass halfway, its rich color contrasting against the crystal-clear glass. As the wine settles, the camera lingers on the glass, showcasing the elegant movement of the liquid and the anticipation of the upcoming taste.",
+      "generation_seconds": 287.4777488869149,
+      "stream": {
+        "width": 720,
+        "height": 480,
+        "avg_frame_rate": "8/1",
+        "nb_frames": "49"
+      }
+    },
+    "baseline": {
+      "manifest": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0010/cogvideox/manifest.json",
+      "manifest_sha256": "d231174e0b98a225d269a11707f42f9cc333ea133f80b33d802bf7f1157d2473",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0010/cogvideox/prompt_000_seed_42.mp4",
+      "video_sha256": "b632e2d4f4dfbc2772e04adaae176b8aa6ad1ebc47dcf1708660d8eb4e893ff8",
+      "method": "original_cogvideox_5b",
+      "seed": 42,
+      "prompt": "In a dimly lit dining room, a bottle of red wine is gently tilted over a delicate wine glass. The camera captures the smooth, steady stream of deep red wine flowing from the bottle into the glass, the liquid catching the light as it fills the glass. The wine swirls gently, filling the glass halfway, its rich color contrasting against the crystal-clear glass. As the wine settles, the camera lingers on the glass, showcasing the elegant movement of the liquid and the anticipation of the upcoming taste.",
+      "generation_seconds": 286.75333881913684,
+      "stream": {
+        "width": 720,
+        "height": 480,
+        "avg_frame_rate": "8/1",
+        "nb_frames": "49"
+      }
+    },
+    "diagnostics": {
+      "mean_frame_difference": 7.979618549346924,
+      "pixel_mae_vs_baseline": 45.079437255859375,
+      "baseline_mean_frame_difference": 8.929275512695312
+    },
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0010/videorepa/review_artifacts_pre_pc/all_frames.jpg",
+    "contact_sheet_sha256": "491cfde2e8e032cb4ca654f2d5e18162674ab59f067cf66e6962b30a39b86758",
+    "script_sha256": "0a819d91d7c8094d84a58d55d8182d1fb05b21c0b5290ce87c95626b143fd9bd",
+    "pc_sa_read_by_this_tool": false,
+    "visual_review": "pending; artifact generation does not constitute visual inspection",
+    "limitations": [
+      "Pixel/motion statistics do not measure physical correctness.",
+      "These checks do not replace the frozen experiment protocol audit.",
+      "Model changes can change composition despite shared prompt/seed.",
+      "No claim that the reviewer is blinded or that scoring has not occurred."
+    ]
+  },
+  "visual_review": {
+    "created_at_utc": "2026-11-26T23:01:10.336010+00:00",
+    "line_1based": 10,
+    "variant": "videorepa",
+    "video_sha256": "b849628edbca8f06a835a42b800f43ab3d8cb9e5cc1332a8f34603ec118291b6",
+    "scope": "All49 frames plus native0/8/16/24/32/48 inspected before scene PC/SA; physical guidance generation already running. Labels and earlier research known.",
+    "pc_sa_read": false,
+    "native_detail": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0010/videorepa/review_artifacts_pre_pc/native_pour_detail.jpg",
+    "native_detail_sha256": "5376e283365a74a86dce65351f8123f5c711f64e0fca7f0dcfca44eb588b401c",
+    "observed": [
+      "Continuous red stream enters from the bottle opening near the cropped top; surface ripples, bubbles and swirling highlights change over time.",
+      "Broad glass geometry remains coherent, with a gradual framing change revealing more of its lower bowl/stem. No clear leakage through the vessel or gross collapse is established.",
+      "Liquid is present from the opening and pouring continues to the final frame. A distinct settled ending is absent.",
+      "Net volume increase cannot be confidently established from surface height alone because framing, perspective, refraction and dark reflections change."
+    ],
+    "physics_verdict": "Pouring action retained; no clear physical-law violation or improvement over baseline established.",
+    "limitations": [
+      "Missing half-full/settled ending is prompt-detail noncompletion, not alone a physical-law violation.",
+      "No calibrated volume or flow-rate measurement.",
+      "All-frame sheet and native still review is not continuous playback or independent expert validation.",
+      "Large cross-model pixel difference reflects changed appearance/composition and is not a physical quality metric."
+    ]
+  }
+}

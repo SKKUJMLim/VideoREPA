@@ -1,0 +1,76 @@
+{
+  "recorded_at_utc": "2026-11-26T21:00:40.952374+00:00",
+  "scope": "Same initial nominal state, step25 only; no PC/SA read",
+  "rows": [
+    {
+      "variant": "alpha_005",
+      "step_index": 25,
+      "status": "applied",
+      "selected_sign": -1,
+      "energy_before": -1626.4164007154045,
+      "energy_after": -1651.349656732106,
+      "threshold": 1.6264164007154045,
+      "attempts": [
+        {
+          "sign": 1,
+          "energy": -1605.812823922789,
+          "relative_update_rms": 0.004978153854608536
+        },
+        {
+          "sign": -1,
+          "energy": -1651.349656732106,
+          "relative_update_rms": 0.004978220909833908
+        }
+      ],
+      "native_prediction_verification": {
+        "kind": "next_prediction_verification",
+        "step_index": 26,
+        "status": "verified",
+        "exact_clean_prediction_match": true,
+        "expected": "b47af4eb3ceb0abe2e556c7f00d00dd0c558544c25bc4005e5780723a22c06e0",
+        "actual": "b47af4eb3ceb0abe2e556c7f00d00dd0c558544c25bc4005e5780723a22c06e0"
+      }
+    },
+    {
+      "variant": "alpha_010",
+      "step_index": 25,
+      "status": "rejected_all_candidates",
+      "selected_sign": null,
+      "energy_before": -1626.4164007154045,
+      "energy_after": -1626.4164007154045,
+      "threshold": 1.6264164007154045,
+      "attempts": [
+        {
+          "sign": 1,
+          "energy": -1575.696616894516,
+          "relative_update_rms": 0.009997263550758362
+        },
+        {
+          "sign": -1,
+          "energy": -1577.4958975258273,
+          "relative_update_rms": 0.009996562264859676
+        }
+      ],
+      "native_prediction_verification": {
+        "kind": "next_prediction_verification",
+        "step_index": 26,
+        "status": "verified",
+        "exact_clean_prediction_match": true,
+        "expected": "c72f42ed6437e40e1359b8ab6f01503b84983a7881729e0c44564094104138ec",
+        "actual": "c72f42ed6437e40e1359b8ab6f01503b84983a7881729e0c44564094104138ec"
+      }
+    }
+  ],
+  "input_sha256": {
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0059/alpha_005/spectral_energy/energy_0000.json": "1111f2ce65542ecf25c48b50e5be90dfcec455b0950df7a92c16ca511174869d",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0059/alpha_005/spectral_energy/energy_0001.json": "badd661366897cc8732a5b34a9cbeef1fb378f616cd6b3e099749df669ea9d3e",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0059/alpha_005/spectral_energy/energy_0002.json": "0922595831faf7e61ddd45ca33b816c22cc7d38c23fcff9fb23c3ed9bb89849f",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0059/alpha_010/spectral_energy/energy_0000.json": "04cc2d21d2b0f3753e602493087b02f5061c93f799e5783465c19fe48a0d846f",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0059/alpha_010/spectral_energy/energy_0001.json": "f71fbb23c6d7c42659c9ffc1fb4731842be9d9b3864bf4b182fe8cce16badc61",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0059/alpha_010/spectral_energy/energy_0002.json": "df355e51bb392b6b7a945f074a160c38e0c420f7a20e746b40474a5f9e3cf8cc"
+  },
+  "limitations": [
+    "Larger nominal strength need not produce more accepted updates.",
+    "This single-step response does not select a global strength or establish final energy/PC/SA effects."
+  ]
+}

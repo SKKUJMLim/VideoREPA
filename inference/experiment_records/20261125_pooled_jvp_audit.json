@@ -1,0 +1,815 @@
+{
+  "date": "2026-11-25",
+  "status": "complete",
+  "study": "Pooled encoder-input Jacobian numerical audit on six CogVideoX-5B videos",
+  "run": "runs/5b-jvp-audit-20261125",
+  "protocol": {
+    "batch": "runs/5b-pc-energy-20261125",
+    "videos": [
+      {
+        "scene": 1,
+        "caption": "Wine pouring from a bottle into a glass.",
+        "source_line": 10,
+        "video": "runs/5b-pc-energy-20261125/scene_01/baseline/prompt_000_seed_42.mp4",
+        "video_sha256": "e9dea5d1f7cf60368843ee76664d3d0a953219707c3450c02bd369260e1e87c4"
+      },
+      {
+        "scene": 2,
+        "caption": "Oil cascades into vinegar for vinaigrette.",
+        "source_line": 38,
+        "video": "runs/5b-pc-energy-20261125/scene_02/baseline/prompt_000_seed_42.mp4",
+        "video_sha256": "3ce11e7e2af456e3b5cac7fa55b64da27b92495e0315a38e8cbe6eae4827004b"
+      },
+      {
+        "scene": 3,
+        "caption": "Book slides across the glass table.",
+        "source_line": 65,
+        "video": "runs/5b-pc-energy-20261125/scene_03/baseline/prompt_000_seed_42.mp4",
+        "video_sha256": "432d591bf0e35d95d07a64ce3c377245ed43e9756353864fdec2c2fe62987db4"
+      },
+      {
+        "scene": 4,
+        "caption": "Brick falling onto another brick.",
+        "source_line": 100,
+        "video": "runs/5b-pc-energy-20261125/scene_04/baseline/prompt_000_seed_42.mp4",
+        "video_sha256": "3ba5120b69e37e3b07554abdb7401bda83cb1c9735301e22e5472c8a5531a92d"
+      },
+      {
+        "scene": 5,
+        "caption": "A rubber duck floats in a bubble bath.",
+        "source_line": 104,
+        "video": "runs/5b-pc-energy-20261125/scene_05/baseline/prompt_000_seed_42.mp4",
+        "video_sha256": "e116f54bc54d8b4c3835bb378a92aefc3a489235742d3b51d9238476d866f567"
+      },
+      {
+        "scene": 6,
+        "caption": "Heavy hammer hits the nail into the wood plank.",
+        "source_line": 111,
+        "video": "runs/5b-pc-energy-20261125/scene_06/baseline/prompt_000_seed_42.mp4",
+        "video_sha256": "45f25b09cd6f9abc8c5e6bb4f71b46a0cb38063503d27f10f78bf7e9149169aa"
+      }
+    ],
+    "epsilons": [
+      0.02,
+      0.01,
+      0.005,
+      0.001,
+      0.0005,
+      0.0001,
+      5e-05,
+      1e-05,
+      3e-06,
+      1e-06,
+      1e-07
+    ],
+    "seeds": [
+      1729,
+      2718,
+      3141
+    ],
+    "probes_per_seed": 4,
+    "input": "16 full-frame resized 256x256 ImageNet-normalized frames; no perturbation clamp",
+    "frame_indices": [
+      0,
+      3,
+      6,
+      10,
+      13,
+      16,
+      19,
+      22,
+      26,
+      29,
+      32,
+      35,
+      38,
+      42,
+      45,
+      48
+    ],
+    "estimator": "RMS-normalized Gaussian probes; token derivative pooled before feature mean square",
+    "reference": "torch.func.jvp of frozen FP32 V-JEPA2 with existing explicit attention",
+    "backend_checks": "Repeated base; native/explicit forward parity; native FD for all eps at first probe and all probes at .01",
+    "validation": "One native reverse-mode adjoint check per video against first explicit JVP",
+    "epsilon_rationale": "Fixed after one-video preflight, extended downward for numerical convergence; no selection by PC",
+    "scope": "Existing MP4 encoder-input derivatives only; not latent guidance or a full Jacobian",
+    "physical_gpu": 0,
+    "tf32": false,
+    "runner_sha256": "0aa9483249e5cf6f410f980d3b8960f7d0a21102f2ad6a7f2b6e8fc5e52948fc",
+    "encoder_code_sha256": "dca3298bd2d39b7fd3b8d942c825a53fb5a6ea41c6e574aa4ef338a0f13117ee",
+    "preprocessing_code_sha256": "1802db5c594577d00d887df1bd730a10f73db8d6b0cff99d2059868c339789a7"
+  },
+  "provenance": {
+    "encoder": {
+      "source_revision": "204698b45b3712590f06245fbfba32d3be539812",
+      "checkpoint": "ckpt/vjepa2-vitl.pt",
+      "checkpoint_bytes": 5127726842,
+      "architecture": "V-JEPA2 ViT-L/16",
+      "checkpoint_key": "target_encoder",
+      "dtype": "float32",
+      "device": "cuda:0",
+      "download": {
+        "url": "https://dl.fbaipublicfiles.com/vjepa2/vitl.pt",
+        "source_revision": "204698b45b3712590f06245fbfba32d3be539812",
+        "bytes": 5127726842,
+        "sha256": "5346856ec9df69487fe72a25bf2632aaa8112df33fb67708e3f7374edc1f7012"
+      }
+    },
+    "torch": "2.6.0+cu124",
+    "config": {
+      "world_source": "ckpt/vjepa2-source",
+      "world_revision": "204698b45b3712590f06245fbfba32d3be539812",
+      "world_checkpoint": "ckpt/vjepa2-vitl.pt",
+      "world_checkpoint_url": "https://dl.fbaipublicfiles.com/vjepa2/vitl.pt",
+      "world_frames": 16,
+      "crop_size": 256,
+      "guidance_steps": [
+        45
+      ],
+      "strength": 0.01,
+      "decode_scale": 1.0,
+      "difference_epsilon": 0.01,
+      "difference_probes": 4,
+      "probe_seed": 12345,
+      "energy_reduction": "global",
+      "boundary_radius": 1,
+      "top_k": 2,
+      "nms_radius": 1,
+      "temporal_sigma": 1.0,
+      "minimum_event_score": 0.0,
+      "backward_scale": 1.0,
+      "latent_num_directions": 4,
+      "latent_epsilon": 0.05,
+      "token_aggregation": "pooled",
+      "acceptance_probes": 4,
+      "minimum_relative_energy_decrease": 0.001,
+      "backtracking_factors": [
+        1.0,
+        0.3,
+        0.1
+      ]
+    },
+    "cuda": "12.4",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "checkpoint_sha256": "5346856ec9df69487fe72a25bf2632aaa8112df33fb67708e3f7374edc1f7012",
+    "native_attention_source_sha256": "b93f6c7e0747deb216419c000c2878f11a9189024a9adeacfd437e172396dff0"
+  },
+  "summary": {
+    "n_videos": 6,
+    "rows": [
+      {
+        "scene": 1,
+        "caption": "Wine pouring from a bottle into a glass.",
+        "pc": 0.62109375,
+        "jvp_energy": 7252.074157714844,
+        "jvp_seed_std": 1771.546820864347,
+        "jvp_seed_cv": 0.2442813989953142,
+        "old_fd_energy": 1275.1050618489583,
+        "remeasured_native_fd_energy": 1275.1050660368767,
+        "video_sha256": "e9dea5d1f7cf60368843ee76664d3d0a953219707c3450c02bd369260e1e87c4"
+      },
+      {
+        "scene": 2,
+        "caption": "Oil cascades into vinegar for vinaigrette.",
+        "pc": 0.5,
+        "jvp_energy": 1933.3589833577473,
+        "jvp_seed_std": 522.295870803545,
+        "jvp_seed_cv": 0.27014945248111727,
+        "old_fd_energy": 3391.6239013671875,
+        "remeasured_native_fd_energy": 3391.6239394289955,
+        "video_sha256": "3ce11e7e2af456e3b5cac7fa55b64da27b92495e0315a38e8cbe6eae4827004b"
+      },
+      {
+        "scene": 3,
+        "caption": "Book slides across the glass table.",
+        "pc": 0.53125,
+        "jvp_energy": 455.61634572347003,
+        "jvp_seed_std": 139.29812267331928,
+        "jvp_seed_cv": 0.3057355689294438,
+        "old_fd_energy": 410.27186330159503,
+        "remeasured_native_fd_energy": 410.27186159868575,
+        "video_sha256": "432d591bf0e35d95d07a64ce3c377245ed43e9756353864fdec2c2fe62987db4"
+      },
+      {
+        "scene": 4,
+        "caption": "Brick falling onto another brick.",
+        "pc": 0.1640625,
+        "jvp_energy": 560.5220286051432,
+        "jvp_seed_std": 169.61716061801832,
+        "jvp_seed_cv": 0.30260569961917455,
+        "old_fd_energy": 186.4244613647461,
+        "remeasured_native_fd_energy": 186.42446122879667,
+        "video_sha256": "3ba5120b69e37e3b07554abdb7401bda83cb1c9735301e22e5472c8a5531a92d"
+      },
+      {
+        "scene": 5,
+        "caption": "A rubber duck floats in a bubble bath.",
+        "pc": 0.5625,
+        "jvp_energy": 566.0640385945638,
+        "jvp_seed_std": 175.02663475282992,
+        "jvp_seed_cv": 0.3091993534643004,
+        "old_fd_energy": 529.9426193237305,
+        "remeasured_native_fd_energy": 529.9426157100824,
+        "video_sha256": "e116f54bc54d8b4c3835bb378a92aefc3a489235742d3b51d9238476d866f567"
+      },
+      {
+        "scene": 6,
+        "caption": "Heavy hammer hits the nail into the wood plank.",
+        "pc": 0.02294921875,
+        "jvp_energy": 683.6923700968424,
+        "jvp_seed_std": 73.60998615948607,
+        "jvp_seed_cv": 0.10766536146814026,
+        "old_fd_energy": 1418.1368815104167,
+        "remeasured_native_fd_energy": 1418.1368826022444,
+        "video_sha256": "45f25b09cd6f9abc8c5e6bb4f71b46a0cb38063503d27f10f78bf7e9149169aa"
+      }
+    ],
+    "convergence": [
+      {
+        "epsilon": 0.02,
+        "method": "forward",
+        "n_directions": 72,
+        "median_relative_l2_error": 1.3239708569265656,
+        "p90_relative_l2_error": 1.5873788251483227,
+        "max_relative_l2_error": 1.9695331206970927,
+        "median_cosine": 0.028120778208383004,
+        "median_energy_ratio": 0.8020584643934179
+      },
+      {
+        "epsilon": 0.02,
+        "method": "central",
+        "n_directions": 72,
+        "median_relative_l2_error": 0.998691370735437,
+        "p90_relative_l2_error": 1.0054493737170704,
+        "max_relative_l2_error": 1.0143405981749636,
+        "median_cosine": 0.05833734083448018,
+        "median_energy_ratio": 0.0033400013692365246
+      },
+      {
+        "epsilon": 0.02,
+        "method": "pool_first_forward",
+        "n_directions": 72,
+        "median_relative_l2_error": 1.3239708678295528,
+        "p90_relative_l2_error": 1.5873788251746999,
+        "max_relative_l2_error": 1.9695331384430992,
+        "median_cosine": 0.028120769200050813,
+        "median_energy_ratio": 0.8020584640538874
+      },
+      {
+        "epsilon": 0.01,
+        "method": "forward",
+        "n_directions": 72,
+        "median_relative_l2_error": 1.3582722100306714,
+        "p90_relative_l2_error": 1.851730920292276,
+        "max_relative_l2_error": 2.6562302117361414,
+        "median_cosine": 0.024291102388732985,
+        "median_energy_ratio": 0.927280443119933
+      },
+      {
+        "epsilon": 0.01,
+        "method": "central",
+        "n_directions": 72,
+        "median_relative_l2_error": 0.9971239438963275,
+        "p90_relative_l2_error": 1.0088731387458523,
+        "max_relative_l2_error": 1.026564318458177,
+        "median_cosine": 0.09188842114341216,
+        "median_energy_ratio": 0.013400165146094323
+      },
+      {
+        "epsilon": 0.01,
+        "method": "pool_first_forward",
+        "n_directions": 72,
+        "median_relative_l2_error": 1.3582721995778604,
+        "p90_relative_l2_error": 1.8517309229284993,
+        "max_relative_l2_error": 2.6562302098190025,
+        "median_cosine": 0.024291105034633238,
+        "median_energy_ratio": 0.927280423793752
+      },
+      {
+        "epsilon": 0.005,
+        "method": "forward",
+        "n_directions": 72,
+        "median_relative_l2_error": 1.292093197994863,
+        "p90_relative_l2_error": 2.3363636509738597,
+        "max_relative_l2_error": 3.264827769578758,
+        "median_cosine": 0.03474365628075846,
+        "median_energy_ratio": 0.8273545311116441
+      },
+      {
+        "epsilon": 0.005,
+        "method": "central",
+        "n_directions": 72,
+        "median_relative_l2_error": 0.9922214882594882,
+        "p90_relative_l2_error": 1.0049972359721755,
+        "max_relative_l2_error": 1.0161193944971834,
+        "median_cosine": 0.14597946116896895,
+        "median_energy_ratio": 0.02844947593033845
+      },
+      {
+        "epsilon": 0.005,
+        "method": "pool_first_forward",
+        "n_directions": 72,
+        "median_relative_l2_error": 1.2920932250942205,
+        "p90_relative_l2_error": 2.3363636678137247,
+        "max_relative_l2_error": 3.264827783239308,
+        "median_cosine": 0.034743664985055836,
+        "median_energy_ratio": 0.8273545260369006
+      },
+      {
+        "epsilon": 0.001,
+        "method": "forward",
+        "n_directions": 72,
+        "median_relative_l2_error": 1.0185895850752813,
+        "p90_relative_l2_error": 1.1286983718283885,
+        "max_relative_l2_error": 1.2201212798580157,
+        "median_cosine": 0.2588856108497581,
+        "median_energy_ratio": 0.38183931335580185
+      },
+      {
+        "epsilon": 0.001,
+        "method": "central",
+        "n_directions": 72,
+        "median_relative_l2_error": 0.8977411408634162,
+        "p90_relative_l2_error": 0.9776211792492775,
+        "max_relative_l2_error": 0.9982973564245172,
+        "median_cosine": 0.45005918764161273,
+        "median_energy_ratio": 0.17213175017748705
+      },
+      {
+        "epsilon": 0.001,
+        "method": "pool_first_forward",
+        "n_directions": 72,
+        "median_relative_l2_error": 1.0185896038055926,
+        "p90_relative_l2_error": 1.1286987572420073,
+        "max_relative_l2_error": 1.2201214211832407,
+        "median_cosine": 0.2588855710643842,
+        "median_energy_ratio": 0.38183932517995056
+      },
+      {
+        "epsilon": 0.0005,
+        "method": "forward",
+        "n_directions": 72,
+        "median_relative_l2_error": 0.928139164980732,
+        "p90_relative_l2_error": 1.0154361124582427,
+        "max_relative_l2_error": 1.0584630210133161,
+        "median_cosine": 0.4406252293181112,
+        "median_energy_ratio": 0.48491749753939833
+      },
+      {
+        "epsilon": 0.0005,
+        "method": "central",
+        "n_directions": 72,
+        "median_relative_l2_error": 0.8109729646937739,
+        "p90_relative_l2_error": 0.942622484112601,
+        "max_relative_l2_error": 0.9888105569439145,
+        "median_cosine": 0.5882536249625943,
+        "median_energy_ratio": 0.2900098140973937
+      },
+      {
+        "epsilon": 0.0005,
+        "method": "pool_first_forward",
+        "n_directions": 72,
+        "median_relative_l2_error": 0.928139420177706,
+        "p90_relative_l2_error": 1.0154363126430876,
+        "max_relative_l2_error": 1.0584635196743402,
+        "median_cosine": 0.4406255856398455,
+        "median_energy_ratio": 0.4849182233529429
+      },
+      {
+        "epsilon": 0.0001,
+        "method": "forward",
+        "n_directions": 72,
+        "median_relative_l2_error": 0.679710765488297,
+        "p90_relative_l2_error": 0.8550011004686587,
+        "max_relative_l2_error": 0.9928119810280707,
+        "median_cosine": 0.757796380167,
+        "median_energy_ratio": 0.8648995865541259
+      },
+      {
+        "epsilon": 0.0001,
+        "method": "central",
+        "n_directions": 72,
+        "median_relative_l2_error": 0.468561205424556,
+        "p90_relative_l2_error": 0.7572122617093724,
+        "max_relative_l2_error": 0.9173091669617749,
+        "median_cosine": 0.8884702444114175,
+        "median_energy_ratio": 0.7095301614586786
+      },
+      {
+        "epsilon": 0.0001,
+        "method": "pool_first_forward",
+        "n_directions": 72,
+        "median_relative_l2_error": 0.6797104368030769,
+        "p90_relative_l2_error": 0.8549978338992762,
+        "max_relative_l2_error": 0.9928123479609863,
+        "median_cosine": 0.7577960276762721,
+        "median_energy_ratio": 0.86490056951623
+      },
+      {
+        "epsilon": 5e-05,
+        "method": "forward",
+        "n_directions": 72,
+        "median_relative_l2_error": 0.421513018161039,
+        "p90_relative_l2_error": 0.7594886615557764,
+        "max_relative_l2_error": 1.0180977696083857,
+        "median_cosine": 0.9124662178459338,
+        "median_energy_ratio": 0.9337920622747846
+      },
+      {
+        "epsilon": 5e-05,
+        "method": "central",
+        "n_directions": 72,
+        "median_relative_l2_error": 0.21563195670035085,
+        "p90_relative_l2_error": 0.6088873530600016,
+        "max_relative_l2_error": 0.8856026315464529,
+        "median_cosine": 0.9772088164974959,
+        "median_energy_ratio": 0.8661955357105082
+      },
+      {
+        "epsilon": 5e-05,
+        "method": "pool_first_forward",
+        "n_directions": 72,
+        "median_relative_l2_error": 0.4215132241238615,
+        "p90_relative_l2_error": 0.7594907348012557,
+        "max_relative_l2_error": 1.018098516122408,
+        "median_cosine": 0.9124687703345,
+        "median_energy_ratio": 0.9337989776616996
+      },
+      {
+        "epsilon": 1e-05,
+        "method": "forward",
+        "n_directions": 72,
+        "median_relative_l2_error": 0.09694064540619661,
+        "p90_relative_l2_error": 0.3665567750967462,
+        "max_relative_l2_error": 1.091904462660222,
+        "median_cosine": 0.9952947483638193,
+        "median_energy_ratio": 1.0038378307975035
+      },
+      {
+        "epsilon": 1e-05,
+        "method": "central",
+        "n_directions": 72,
+        "median_relative_l2_error": 0.0280783389456549,
+        "p90_relative_l2_error": 0.20989346208041182,
+        "max_relative_l2_error": 0.9446443465912485,
+        "median_cosine": 0.9996137862240841,
+        "median_energy_ratio": 0.9895926924795386
+      },
+      {
+        "epsilon": 1e-05,
+        "method": "pool_first_forward",
+        "n_directions": 72,
+        "median_relative_l2_error": 0.09693772927895652,
+        "p90_relative_l2_error": 0.366562087082613,
+        "max_relative_l2_error": 1.0919017162048255,
+        "median_cosine": 0.9952950782376286,
+        "median_energy_ratio": 1.003903270572474
+      },
+      {
+        "epsilon": 3e-06,
+        "method": "forward",
+        "n_directions": 72,
+        "median_relative_l2_error": 0.11745550047350348,
+        "p90_relative_l2_error": 0.1796382856266334,
+        "max_relative_l2_error": 0.41324894151791275,
+        "median_cosine": 0.9936179013498434,
+        "median_energy_ratio": 1.015730853003264
+      },
+      {
+        "epsilon": 3e-06,
+        "method": "central",
+        "n_directions": 72,
+        "median_relative_l2_error": 0.06088899583786982,
+        "p90_relative_l2_error": 0.08910668156183234,
+        "max_relative_l2_error": 0.19902707256375066,
+        "median_cosine": 0.9983301900051726,
+        "median_energy_ratio": 1.0004681798989121
+      },
+      {
+        "epsilon": 3e-06,
+        "method": "pool_first_forward",
+        "n_directions": 72,
+        "median_relative_l2_error": 0.11753123126996852,
+        "p90_relative_l2_error": 0.17968467902980975,
+        "max_relative_l2_error": 0.413240777487515,
+        "median_cosine": 0.9936200865774956,
+        "median_energy_ratio": 1.015860002866915
+      },
+      {
+        "epsilon": 1e-06,
+        "method": "forward",
+        "n_directions": 72,
+        "median_relative_l2_error": 0.2490999104460761,
+        "p90_relative_l2_error": 0.371513904434043,
+        "max_relative_l2_error": 0.477475619942353,
+        "median_cosine": 0.9742058265465366,
+        "median_energy_ratio": 1.0619037705285548
+      },
+      {
+        "epsilon": 1e-06,
+        "method": "central",
+        "n_directions": 72,
+        "median_relative_l2_error": 0.1559517078104697,
+        "p90_relative_l2_error": 0.2402483623116519,
+        "max_relative_l2_error": 0.32823880446848175,
+        "median_cosine": 0.988876541359808,
+        "median_energy_ratio": 1.0147678127987827
+      },
+      {
+        "epsilon": 1e-06,
+        "method": "pool_first_forward",
+        "n_directions": 72,
+        "median_relative_l2_error": 0.2490783377924657,
+        "p90_relative_l2_error": 0.37114839004815564,
+        "max_relative_l2_error": 0.47732260577164126,
+        "median_cosine": 0.9741991754856802,
+        "median_energy_ratio": 1.0629204599485709
+      },
+      {
+        "epsilon": 1e-07,
+        "method": "forward",
+        "n_directions": 72,
+        "median_relative_l2_error": 1.2280739483674232,
+        "p90_relative_l2_error": 1.9025702535592168,
+        "max_relative_l2_error": 2.4045243617547176,
+        "median_cosine": 0.6310626816336699,
+        "median_energy_ratio": 2.5147493887936605
+      },
+      {
+        "epsilon": 1e-07,
+        "method": "central",
+        "n_directions": 72,
+        "median_relative_l2_error": 0.8356040830723515,
+        "p90_relative_l2_error": 1.282235499692229,
+        "max_relative_l2_error": 1.4689595152883264,
+        "median_cosine": 0.7814835341971801,
+        "median_energy_ratio": 1.6104820173239125
+      },
+      {
+        "epsilon": 1e-07,
+        "method": "pool_first_forward",
+        "n_directions": 72,
+        "median_relative_l2_error": 1.229037589728053,
+        "p90_relative_l2_error": 1.9037453261466404,
+        "max_relative_l2_error": 2.404489494382197,
+        "median_cosine": 0.631621218095062,
+        "median_energy_ratio": 2.5207849506828937
+      }
+    ],
+    "checks": [
+      {
+        "scene": 1,
+        "forward_backend_relative_l2": 4.491538129514083e-05,
+        "repeat_forward_max_abs": 0.0,
+        "adjoint_check": {
+          "jvp_dot_v": -1083.861074040034,
+          "vjp_dot_r": -1084.2244777302444,
+          "relative_scalar_error": 0.0003351738479204273,
+          "error_over_norm_product": 5.941632285736493e-06,
+          "peak_allocated_gib": 1.6147937774658203
+        },
+        "derivative_peak_allocated_gib": 2.6510705947875977
+      },
+      {
+        "scene": 2,
+        "forward_backend_relative_l2": 3.445382753852755e-05,
+        "repeat_forward_max_abs": 0.0,
+        "adjoint_check": {
+          "jvp_dot_v": -328.5482960954256,
+          "vjp_dot_r": -329.2405860860131,
+          "relative_scalar_error": 0.0021026872744255905,
+          "error_over_norm_product": 2.7355939177235556e-05,
+          "peak_allocated_gib": 1.6157703399658203
+        },
+        "derivative_peak_allocated_gib": 2.6598634719848633
+      },
+      {
+        "scene": 3,
+        "forward_backend_relative_l2": 3.0429413527599536e-05,
+        "repeat_forward_max_abs": 0.0,
+        "adjoint_check": {
+          "jvp_dot_v": 929.8795881750193,
+          "vjp_dot_r": 929.8821373808399,
+          "relative_scalar_error": 2.7414289598125543e-06,
+          "error_over_norm_product": 1.227248952353565e-07,
+          "peak_allocated_gib": 1.6147937774658203
+        },
+        "derivative_peak_allocated_gib": 2.6598634719848633
+      },
+      {
+        "scene": 4,
+        "forward_backend_relative_l2": 3.2636646210448816e-05,
+        "repeat_forward_max_abs": 0.0,
+        "adjoint_check": {
+          "jvp_dot_v": -82.06054641910725,
+          "vjp_dot_r": -82.57060446077236,
+          "relative_scalar_error": 0.006177235167358167,
+          "error_over_norm_product": 2.1503068225572944e-05,
+          "peak_allocated_gib": 1.6157703399658203
+        },
+        "derivative_peak_allocated_gib": 2.6598634719848633
+      },
+      {
+        "scene": 5,
+        "forward_backend_relative_l2": 2.078431316476781e-05,
+        "repeat_forward_max_abs": 0.0,
+        "adjoint_check": {
+          "jvp_dot_v": -486.4890931741188,
+          "vjp_dot_r": -485.72209514846185,
+          "relative_scalar_error": 0.001576598605022466,
+          "error_over_norm_product": 2.7379558053093492e-05,
+          "peak_allocated_gib": 1.6157703399658203
+        },
+        "derivative_peak_allocated_gib": 2.6598634719848633
+      },
+      {
+        "scene": 6,
+        "forward_backend_relative_l2": 3.975765503128059e-05,
+        "repeat_forward_max_abs": 0.0,
+        "adjoint_check": {
+          "jvp_dot_v": 540.9879464127029,
+          "vjp_dot_r": 539.3235435236361,
+          "relative_scalar_error": 0.0030765988412559623,
+          "error_over_norm_product": 7.229689059447513e-05,
+          "peak_allocated_gib": 1.6147937774658203
+        },
+        "derivative_peak_allocated_gib": 2.6599855422973633
+      }
+    ],
+    "jvp_pc_statistics": {
+      "spearman": 0.2571428571428572,
+      "exact_two_sided_permutation_p": 0.6583333333333333,
+      "permutations": 720,
+      "exploratory_bootstrap_95_percentile_ci": [
+        -0.8064516129032258,
+        1.0
+      ],
+      "bootstrap_valid": 5000,
+      "bootstrap_draws": 5000,
+      "pearson_raw_energy": 0.4742975190154051,
+      "pearson_log10_energy": 0.44703629694770924,
+      "leave_one_out_spearman": [
+        -0.3,
+        0.3,
+        0.49999999999999994,
+        0.19999999999999998,
+        0.3,
+        0.49999999999999994
+      ]
+    },
+    "median_jvp_seconds": 0.3641319664893672,
+    "total_measurement_seconds": 221.46121790702455,
+    "caveats": [
+      "Energy evaluated on saved MP4s, not guidance-time decoded tensors.",
+      "Six development videos; probe repetitions are not additional observations.",
+      "Correct input derivatives do not establish a physical-error objective.",
+      "Costs exclude generator, VAE, rollout and differentiation of energy w.r.t. latents.",
+      "The epsilon grid was expanded after one-video numerical preflight, not chosen using PC."
+    ]
+  },
+  "fp64_followup_protocol": {
+    "scene": 1,
+    "seed": 1729,
+    "probe": 0,
+    "epsilons": [
+      0.0001,
+      1e-05,
+      1e-06,
+      1e-07,
+      1e-08
+    ],
+    "video_sha256": "e9dea5d1f7cf60368843ee76664d3d0a953219707c3450c02bd369260e1e87c4",
+    "runner_sha256": "9ca5f2e832f4c7e8c71c12d11422b867289dec44bb547a5c8c7dd497955276c8",
+    "reason": "Adaptive numerical follow-up: FP32 central-FD error plateaus, then rises at tiny epsilon",
+    "input": "Exact casts of FP32 preprocessed input and original RMS-normalized direction",
+    "scope": "Single direction; numerical diagnostic, no PC-based selection or new guidance"
+  },
+  "fp64_followup": {
+    "scene": 1,
+    "seed": 1729,
+    "probe": 0,
+    "measurements": [
+      {
+        "epsilon": 0.0001,
+        "forward": {
+          "energy": 4221.571129694868,
+          "relative_l2_error": 0.8404142122122664,
+          "cosine": 0.6725195592139356,
+          "energy_ratio": 1.1464816904369814
+        },
+        "central": {
+          "energy": 2494.6524358166807,
+          "relative_l2_error": 0.5721939438137497,
+          "cosine": 0.820123732578213,
+          "energy_ratio": 0.677490264596007
+        }
+      },
+      {
+        "epsilon": 1e-05,
+        "forward": {
+          "energy": 3800.4429927793435,
+          "relative_l2_error": 0.12178645974635206,
+          "cosine": 0.9928251971055557,
+          "energy_ratio": 1.0321129676396028
+        },
+        "central": {
+          "energy": 3596.7420901376177,
+          "relative_l2_error": 0.03508003001625783,
+          "cosine": 0.9994463499363188,
+          "energy_ratio": 0.9767924843338757
+        }
+      },
+      {
+        "epsilon": 1e-06,
+        "forward": {
+          "energy": 3696.5876356927715,
+          "relative_l2_error": 0.01178336440619763,
+          "cosine": 0.9999326132852003,
+          "energy_ratio": 1.0039082396614305
+        },
+        "central": {
+          "energy": 3681.290152847697,
+          "relative_l2_error": 0.00036918016853717536,
+          "cosine": 0.9999999394235949,
+          "energy_ratio": 0.9997537949173195
+        }
+      },
+      {
+        "epsilon": 1e-07,
+        "forward": {
+          "energy": 3683.6708009973254,
+          "relative_l2_error": 0.001173873490830464,
+          "cosine": 0.9999993311728024,
+          "energy_ratio": 1.000400324238056
+        },
+        "central": {
+          "energy": 3682.1876571290286,
+          "relative_l2_error": 3.694576993480031e-06,
+          "cosine": 0.9999999999939337,
+          "energy_ratio": 0.999997536451934
+        }
+      },
+      {
+        "epsilon": 1e-08,
+        "forward": {
+          "energy": 3682.3445483851383,
+          "relative_l2_error": 0.00011735169905961225,
+          "cosine": 0.9999999933158673,
+          "energy_ratio": 1.000040144511112
+        },
+        "central": {
+          "energy": 3682.1965640688277,
+          "relative_l2_error": 7.155305396566198e-08,
+          "cosine": 0.9999999999999976,
+          "energy_ratio": 0.9999999553720668
+        }
+      }
+    ],
+    "jvp_seconds": 6.576945526059717,
+    "jvp_energy": 3682.196728397658,
+    "fp32_jvp_vs_fp64": {
+      "energy": 3684.625368938426,
+      "relative_l2_error": 0.0023028829809725554,
+      "cosine": 0.9999974035810831,
+      "energy_ratio": 1.000659562951115
+    },
+    "seconds": 34.73868396994658,
+    "peak_allocated_gib": 5.102689743041992
+  },
+  "backend_summary": {
+    "native_fd_primary_max_relative_reproduction_error": 1.1222296202058356e-08,
+    "native_vs_explicit_primary_fd_median_relative_l2": 1.4886418792176034e-05,
+    "native_vs_explicit_primary_fd_max_relative_l2": 3.193330601823964e-05,
+    "native_jvp_error": "Trying to use forward AD with _scaled_dot_product_efficient_attention that does not support it because it has not been implemented yet.\nPlease file an issue to PyTorch at https://github.com/pytorch/pytorch/issues/new?template=feature-request.yml so that we can prioritize its implementation or submit a PR adding the implementation to derivatives.yaml"
+  },
+  "validation": {
+    "analytic_tests": "2 passed: cubic derivative/convergence and token cancellation before squaring",
+    "repeated_forward": "Identical on all six videos",
+    "independent_adjoint": "Native reverse AD checked against explicit forward AD, one direction per video",
+    "fp64": "One direction of scene 1; no universal FP32 precision guarantee",
+    "source_integrity": "Measurement runner SHA256 verified after completion; encoder/native source not edited"
+  },
+  "conclusions": [
+    "The historical epsilon .01 energy was reproduced; this is not a video/preprocessing mismatch.",
+    "The historical finite-difference direction is a poor approximation of the local Jacobian on these videos.",
+    "Smaller epsilon improves FD until FP32 numerical error dominates; central FD alone at .01 is insufficient.",
+    "FP64 convergence and independent reverse-mode checks support forward AD as a numerical reference.",
+    "JVP avoids an explicit full Jacobian and is feasible for encoder-only evaluation; higher-order latent guidance was not tested.",
+    "Neither this six-video JVP result nor the prior FD result establishes the desired inverse PC-energy association.",
+    "JVP removes the finite-difference step size, not Monte Carlo uncertainty or semantic confounding."
+  ],
+  "next_steps": [
+    "Keep the existing finite-difference guidance implementation unchanged as historical baseline; use JVP for objective diagnostics.",
+    "Test normalized pooled features and temporally coherent perturbations as explicitly new hypotheses, with matched computation and fixed directions.",
+    "Validate energy with physical-failure/preservation controls, VideoCon plus visual review, then evaluate on held-out videos.",
+    "Only after objective validation, compare matched latent guidance schedules including all 50 outer steps and report actual updates and full costs."
+  ],
+  "artifacts": {
+    "summary.json": "runs/5b-jvp-audit-20261125/summary.json",
+    "scores.csv": "runs/5b-jvp-audit-20261125/scores.csv",
+    "convergence.csv": "runs/5b-jvp-audit-20261125/convergence.csv",
+    "jvp_audit.png": "runs/5b-jvp-audit-20261125/jvp_audit.png",
+    "fp64_check.json": "runs/5b-jvp-audit-20261125/fp64_check.json",
+    "protocol.json": "runs/5b-jvp-audit-20261125/protocol.json"
+  }
+}

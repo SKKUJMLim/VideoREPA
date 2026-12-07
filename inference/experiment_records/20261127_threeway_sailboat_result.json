@@ -1,0 +1,242 @@
+{
+  "recorded_at_utc": "2026-11-26T17:38:07.590538+00:00",
+  "state": "complete_individual_PC_gain_with_preservation; not independently validated",
+  "line_1based": 4,
+  "conditions": [
+    {
+      "line_1based": 4,
+      "variant": "cogvideox",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0004/cogvideox/prompt_000_seed_42.mp4",
+      "sha256": "6d68a6f6eb703927b91a820e3afd4a7c58b0ad423794bb1841624bb9c9c0ab55",
+      "generation_seconds": 298.76390295801684,
+      "mean_frame_difference": 12.036273002624512,
+      "final_energy": -718.3109459353498,
+      "final_energy_seconds": 135.30023293499835,
+      "pc": 0.73046875,
+      "sa": 0.99609375,
+      "delta_pc_vs_baseline": 0.0,
+      "delta_sa_vs_baseline": 0.0,
+      "pc_fp32": 0.7310585379600525,
+      "delta_pc_fp32": 0.0,
+      "sa_fp32": 0.9947799444198608,
+      "delta_sa_fp32": 0.0
+    },
+    {
+      "line_1based": 4,
+      "variant": "videorepa",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0004/videorepa/prompt_000_seed_42.mp4",
+      "sha256": "bc0ea6298844f6794b2fa62612e0074680ba2a8db0422bfd91849e102fb0af2e",
+      "generation_seconds": 289.4065793370828,
+      "mean_frame_difference": 6.815373420715332,
+      "final_energy": -964.347280131534,
+      "final_energy_seconds": 136.46965703112073,
+      "pc": 0.65234375,
+      "sa": 0.96875,
+      "delta_pc_vs_baseline": -0.078125,
+      "delta_sa_vs_baseline": -0.02734375,
+      "pc_fp32": 0.6513549089431763,
+      "delta_pc_fp32": -0.07970362901687622,
+      "sa_fp32": 0.9669140577316284,
+      "delta_sa_fp32": -0.027865886688232422
+    },
+    {
+      "line_1based": 4,
+      "variant": "physical_guidance",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0004/physical_guidance/prompt_000_seed_42.mp4",
+      "sha256": "09efebbd253a4a21727e19129d51fdd80cbb7237a5e3c1696c9f7a952eb8e6d1",
+      "generation_seconds": 2639.439156892011,
+      "mean_frame_difference": 12.040775299072266,
+      "final_energy": -691.1579334444327,
+      "final_energy_seconds": 133.4314389131032,
+      "pc": 0.75390625,
+      "sa": 0.99609375,
+      "accepted_updates": 4,
+      "delta_pc_vs_baseline": 0.0234375,
+      "delta_sa_vs_baseline": 0.0,
+      "pc_fp32": 0.7549149990081787,
+      "delta_pc_fp32": 0.02385646104812622,
+      "sa_fp32": 0.9953904151916504,
+      "delta_sa_fp32": 0.0006104707717895508
+    }
+  ],
+  "delta_energy": 27.153012490917035,
+  "delta_pc": 0.0234375,
+  "delta_sa": 0.0,
+  "guidance": {
+    "strength": 0.01,
+    "scheduled_steps": [
+      25,
+      30,
+      35,
+      40,
+      45
+    ],
+    "accepted_steps": [
+      30,
+      35,
+      40,
+      45
+    ],
+    "selected_signs": [
+      null,
+      1,
+      -1,
+      -1,
+      1
+    ],
+    "verified_next_predictions": 5,
+    "spectral_seconds": 2074.769928533118,
+    "generation_seconds": 2639.439156892011,
+    "spectral_fraction": 0.7860646922341634,
+    "runtime_ratio_vs_baseline": 8.834531651110852
+  },
+  "matched_conditions": {
+    "backbone": "original pinned CogVideoX-5B",
+    "seed": 42,
+    "dtype": "bfloat16",
+    "scheduler": "DPM50 trailing",
+    "dynamic_cfg_base": 6,
+    "frames": 49,
+    "width": 720,
+    "height": 480,
+    "fps": 8,
+    "offload": "model",
+    "encoder": "frozen FP32 native V-JEPA2 target",
+    "energy": "complete pooled1023 non-null E=-sum(log sigma)",
+    "proposal": "both signs of normalized epsilon-CFG residual,1% noisy-latent RMS",
+    "acceptance": "minimum relative energy decrease0.001",
+    "physical_gpu": 0,
+    "rollout_steps": 0,
+    "pc_used_during_generation": false
+  },
+  "visual_review": {
+    "created_at_utc": "2026-11-26T17:29:31.684214+00:00",
+    "line_1based": 4,
+    "video_sha256": "09efebbd253a4a21727e19129d51fdd80cbb7237a5e3c1696c9f7a952eb8e6d1",
+    "baseline_sha256": "6d68a6f6eb703927b91a820e3afd4a7c58b0ad423794bb1841624bb9c9c0ab55",
+    "scope": "All49-frame contact sheet compared with previously reviewed matched baseline, before scene PC/SA",
+    "pc_sa_read": false,
+    "observed": [
+      "Onboard viewpoint, broad sail/deck/rail geometry and horizon remain coherent.",
+      "Moving waves and hull-adjacent spray/foam remain; no visible freezing or disappearance of the broad sailing action.",
+      "Changes are predominantly local surface/contour detail; no clear physical correction or gross new visual collapse is identified."
+    ],
+    "physical_correction_established": false,
+    "action_preservation": "Broad sailing/wave/spray sequence retained",
+    "baseline_context": "Baseline already appeared broadly natural with no clear physical violation; treat as a preservation case.",
+    "limitations": [
+      "Contact sheets cannot establish wind/force/buoyancy correctness.",
+      "Frame differences and small pixel MAE do not measure physics.",
+      "Assistant inspection, not independent expert evaluation or continuous playback."
+    ],
+    "pc_status": "Pending independent terminal PC/SA; no outcome inferred from local energy descent."
+  },
+  "comparison": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0004/comparison.mp4",
+  "comparison_sha256": "cee156ae17ded9c0faa3f3a102be2b05881a97ae17ecec7ac0365d0d5c990ead",
+  "comparison_validation": {
+    "width": 1728,
+    "height": 424,
+    "r_frame_rate": "8/1",
+    "nb_frames": "49"
+  },
+  "full_batch_current_statistics": {
+    "delta_pc": [
+      {
+        "condition": "videorepa",
+        "n_prompts": 5,
+        "mean": -0.068603515625,
+        "median": -0.078125,
+        "positive": 1,
+        "negative": 4,
+        "unchanged": 0,
+        "descriptive_bootstrap95": [
+          -0.121484375,
+          -0.01572265625
+        ]
+      },
+      {
+        "condition": "physical_guidance",
+        "n_prompts": 5,
+        "mean": 0.01455078125,
+        "median": 0.00927734375,
+        "positive": 3,
+        "negative": 2,
+        "unchanged": 0,
+        "descriptive_bootstrap95": [
+          -0.01484375,
+          0.048828125
+        ]
+      }
+    ],
+    "delta_sa": [
+      {
+        "condition": "videorepa",
+        "n_prompts": 5,
+        "mean": -0.04375,
+        "median": -0.02734375,
+        "positive": 2,
+        "negative": 3,
+        "unchanged": 0,
+        "descriptive_bootstrap95": [
+          -0.15873046874999988,
+          0.06953125
+        ]
+      },
+      {
+        "condition": "physical_guidance",
+        "n_prompts": 5,
+        "mean": 0.01328125,
+        "median": 0.0,
+        "positive": 2,
+        "negative": 1,
+        "unchanged": 2,
+        "descriptive_bootstrap95": [
+          -0.0078125,
+          0.03984375
+        ]
+      }
+    ],
+    "final_energy_difference": [
+      {
+        "condition": "videorepa",
+        "n_prompts": 5,
+        "mean": -248.4382146795635,
+        "median": -90.26732364795532,
+        "positive": 1,
+        "negative": 4,
+        "unchanged": 0,
+        "descriptive_bootstrap95": [
+          -597.5634436093776,
+          -1.7562856809597633
+        ]
+      },
+      {
+        "condition": "physical_guidance",
+        "n_prompts": 5,
+        "mean": -30.121135596777936,
+        "median": -4.812388565229412,
+        "positive": 2,
+        "negative": 3,
+        "unchanged": 0,
+        "descriptive_bootstrap95": [
+          -80.76591854317864,
+          18.854359386390524
+        ]
+      }
+    ]
+  },
+  "interpretation": [
+    "Actual matched PC gain+0.0234375 with unchanged official SA; FP32 softmax confirms PC increase and a small SA increase.",
+    "Natural-looking baseline is broadly preserved; no specific physical error correction established from49-frame review.",
+    "Final exact energy increases27.153 despite four accepted local descent updates and higher PC. Do not treat final-energy decrease as a necessary or sufficient PC-improvement criterion.",
+    "Generation cost is about44min versus4.98min baseline; no compute-saving claim.",
+    "Full-batch five unique prompts:3 PC increases/2 declines; descriptive bootstrap includes0. This is development evidence, not independent validation.",
+    "Keep the bottle pilot failures and other adverse outcomes; no strength/method promotion from this scene."
+  ],
+  "input_sha256": {
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0004/summary.json": "99c641555b39472c818907989bca3bb39dc6b569642b803e54bac455e4b35cbc",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0004/evaluation/videocon/scores.json": "8f6b97a1b504451a35b208a390235c2e41524a9ea29d0a23b15fa441f703ff8a",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0004/terminal_energy/summary.json": "c93e53a0ddd78886815da3801852b479150947c71f71c5e54366c4f300fd0a16",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0004/physical_guidance/pre_pc_visual_review.json": "9ed5bbce4999ed58f736d9840718bf024cedb85ae10bd6e2bd26740730c0b1ef"
+  }
+}

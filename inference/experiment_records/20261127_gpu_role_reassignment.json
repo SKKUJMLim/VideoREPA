@@ -1,0 +1,34 @@
+{
+  "created_at_utc": "2026-11-27T02:29:00.850030+00:00",
+  "authorization": "Latest explicit user GPU role reassignment",
+  "gpu3_batch": "/home/jm.lim/VideoREPA/runs/5b-videophy-pair-gpu3-20261127",
+  "gpu3_status": {
+    "state": "running",
+    "physical_gpu": 3,
+    "total_videos": 684,
+    "total_pairs": 342,
+    "completed_videos": 28,
+    "completed_pairs": 14,
+    "reused_videos": 28,
+    "child_pid": 2820095,
+    "active_line": 14,
+    "active_variant": "cogvideox",
+    "phase": "generation",
+    "updated_at_utc": "2026-11-27T02:26:41.226929+00:00",
+    "active_log": "/home/jm.lim/VideoREPA/runs/5b-videophy-pair-gpu3-20261127/line_0014/cogvideox.log"
+  },
+  "gpu0_research_batch": "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu0-20261127",
+  "gpu0_queue_status": {
+    "state": "waiting_for_current_gpu0_worker",
+    "physical_gpu": 0,
+    "created_at_utc": "2026-11-27T02:28:28.617927+00:00",
+    "child_pid": null
+  },
+  "total_prompts": 342,
+  "total_dataset_videos": 684,
+  "reused_dataset_videos": 28,
+  "reused_pilot_videos": 23,
+  "tests": "4 CPU admission tests passed; all old/new frozen source/config checks and native input hashes passed; actual GPU3 generation worker environment checked.",
+  "transition": "Old GPU3 strength worker finished before retired parent. Current GPU0 coffee generation is preserved; CPU queue waits its lock before safe parent retirement.",
+  "limitations": "Dataset generation ongoing. New GPU0 pilot continuation/native preflight queued; no new research success claim."
+}

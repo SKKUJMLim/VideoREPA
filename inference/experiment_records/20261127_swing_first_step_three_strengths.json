@@ -1,0 +1,51 @@
+{
+  "recorded_at_utc": "2026-11-26T21:48:28.814029+00:00",
+  "line_1based": 59,
+  "step_index": 25,
+  "conditions": [
+    {
+      "strength": 0.005,
+      "nominal_energy": -1626.4164007154045,
+      "positive_energy": -1605.812823922789,
+      "negative_energy": -1651.349656732106,
+      "threshold": 1.6264164007154045,
+      "selected_sign": -1,
+      "status": "applied",
+      "native_prediction_match": true
+    },
+    {
+      "strength": 0.01,
+      "nominal_energy": -1626.4164007154045,
+      "positive_energy": -1575.696616894516,
+      "negative_energy": -1577.4958975258273,
+      "threshold": 1.6264164007154045,
+      "selected_sign": null,
+      "status": "rejected_all_candidates",
+      "native_prediction_match": true
+    },
+    {
+      "strength": 0.02,
+      "nominal_energy": -1626.4164007154045,
+      "positive_energy": -1569.4385138887917,
+      "negative_energy": -1619.7838016063033,
+      "threshold": 1.6264164007154045,
+      "selected_sign": null,
+      "status": "rejected_all_candidates",
+      "native_prediction_match": true
+    }
+  ],
+  "initial_parity_record": "/home/jm.lim/VideoREPA/inference/experiment_records/20261127_swing_initial_three_strength_parity.json",
+  "input_sha256": {
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0059/alpha_005/spectral_energy/energy_0000.json": "1111f2ce65542ecf25c48b50e5be90dfcec455b0950df7a92c16ca511174869d",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0059/alpha_005/spectral_energy/energy_0001.json": "badd661366897cc8732a5b34a9cbeef1fb378f616cd6b3e099749df669ea9d3e",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0059/alpha_005/spectral_energy/energy_0002.json": "0922595831faf7e61ddd45ca33b816c22cc7d38c23fcff9fb23c3ed9bb89849f",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0059/alpha_010/spectral_energy/energy_0000.json": "04cc2d21d2b0f3753e602493087b02f5061c93f799e5783465c19fe48a0d846f",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0059/alpha_010/spectral_energy/energy_0001.json": "f71fbb23c6d7c42659c9ffc1fb4731842be9d9b3864bf4b182fe8cce16badc61",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0059/alpha_010/spectral_energy/energy_0002.json": "df355e51bb392b6b7a945f074a160c38e0c420f7a20e746b40474a5f9e3cf8cc",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0059/alpha_020/spectral_energy/energy_0000.json": "4faf8673d3d79e38f65c36cfa6c2190c265fb5a55bfa87bbe007e156053f9627",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0059/alpha_020/spectral_energy/energy_0001.json": "3fe6e963d9d8a5d9afb34a7c6bd95790c0b52c6f618a0da2ff34cf1bac84cd38",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0059/alpha_020/spectral_energy/energy_0002.json": "fa0d0a08e46f7f124cd3caa67a0aac421bafe689d6518c0db95186e38c04b1fd"
+  },
+  "interpretation": "Same nominal state: only0.5% accepts a negative proposal;1% and2% reject both. Increasing strength need not increase acceptance. No final PC/SA or global strength selection implied.",
+  "pc_sa_read": false
+}

@@ -1,0 +1,206 @@
+{
+  "recorded_at_utc": "2026-11-26T15:33:58.142749+00:00",
+  "state": "complete_PC_decline",
+  "line_1based": 2,
+  "conditions": [
+    {
+      "line_1based": 2,
+      "variant": "cogvideox",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0002/cogvideox/prompt_000_seed_42.mp4",
+      "sha256": "8612f51c6976d2650ad5e0e404957d9d0062978d112c10f94ad3ffd0e5e4df2e",
+      "generation_seconds": 286.61367390910164,
+      "mean_frame_difference": 4.054285526275635,
+      "final_energy": -1266.8816760626844,
+      "final_energy_seconds": 135.4459353259299,
+      "pc": 0.65234375,
+      "sa": 0.6796875,
+      "delta_pc_vs_baseline": 0.0,
+      "delta_sa_vs_baseline": 0.0,
+      "pc_fp32": 0.6513549089431763,
+      "sa_fp32": 0.6791787147521973,
+      "delta_pc_fp32": 0.0,
+      "delta_sa_fp32": 0.0
+    },
+    {
+      "line_1based": 2,
+      "variant": "videorepa",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0002/videorepa/prompt_000_seed_42.mp4",
+      "sha256": "5d7499441515e51d550181df161ddec1798c45ca209adf99d1acd480c10d3c20",
+      "generation_seconds": 287.4735596580431,
+      "mean_frame_difference": 5.907205581665039,
+      "final_energy": -1340.6989669134055,
+      "final_energy_seconds": 134.427269380074,
+      "pc": 0.5,
+      "sa": 0.81640625,
+      "delta_pc_vs_baseline": -0.15234375,
+      "delta_sa_vs_baseline": 0.13671875,
+      "pc_fp32": 0.5,
+      "sa_fp32": 0.8175744414329529,
+      "delta_pc_fp32": -0.15135490894317627,
+      "delta_sa_fp32": 0.13839572668075562
+    },
+    {
+      "line_1based": 2,
+      "variant": "physical_guidance",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0002/physical_guidance/prompt_000_seed_42.mp4",
+      "sha256": "e3b51d8dd783722a46ffa267acf03667f49a7a024225223db486f016c884738c",
+      "generation_seconds": 2606.0488990009762,
+      "mean_frame_difference": 4.01151180267334,
+      "final_energy": -1346.7754128267777,
+      "final_energy_seconds": 133.3635631231591,
+      "pc": 0.62109375,
+      "sa": 0.70703125,
+      "accepted_updates": 5,
+      "delta_pc_vs_baseline": -0.03125,
+      "delta_sa_vs_baseline": 0.02734375,
+      "pc_fp32": 0.622459352016449,
+      "sa_fp32": 0.7057850360870361,
+      "delta_pc_fp32": -0.028895556926727295,
+      "delta_sa_fp32": 0.026606321334838867
+    }
+  ],
+  "delta_energy": -79.89373676409332,
+  "delta_pc": -0.03125,
+  "delta_sa": 0.02734375,
+  "guidance": {
+    "accepted_updates": 5,
+    "selected_signs": [
+      1,
+      1,
+      1,
+      -1,
+      1
+    ],
+    "verified_next_predictions": 5,
+    "spectral_seconds": 2051.4626781148836,
+    "generation_seconds": 2606.0488990009762,
+    "spectral_fraction": 0.7871927034451686,
+    "runtime_ratio_vs_baseline": 9.092549086919956
+  },
+  "visual_review": {
+    "created_at_utc": "2026-11-26T15:24:57.681820+00:00",
+    "scope": "All49 guided frames reviewed before final PC/SA; compared with baseline49-frame sheet",
+    "video_sha256": "e3b51d8dd783722a46ffa267acf03667f49a7a024225223db486f016c884738c",
+    "observed": [
+      "Continuous thin honey strands descend from the jar to milk, followed by evolving contact rings.",
+      "Jar and bowl geometry and the broad pouring action remain coherent.",
+      "Guidance changes local stream/ripple detail subtly; no clear physical correction established.",
+      "The baseline itself did not show an obvious physical violation; complete diffusion/steam remain unclear in both."
+    ],
+    "decision": "Treat as an action/visual-preservation example; judge final PC/SA independently and retain every condition.",
+    "pixel_mae_vs_baseline": 2.4170029163360596,
+    "mean_frame_difference": 4.01151180267334,
+    "baseline_frame_difference": 4.054285526275635,
+    "limitations": [
+      "Contact-sheet inspection does not establish quantitative fluid mechanics or replace continuous video/human evaluation.",
+      "Frame differences are descriptive, not a physical-quality metric."
+    ]
+  },
+  "comparison": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0002/comparison.mp4",
+  "comparison_sha256": "02ef0f523d7d171c6231ac0e95ee66491617e3fcc044fe668ed2ec92f73e1d3c",
+  "comparison_validated": {
+    "frames": 49,
+    "width": 1728,
+    "height": 424,
+    "fps": 8
+  },
+  "full_batch_current_statistics": {
+    "delta_pc": [
+      {
+        "condition": "videorepa",
+        "n_prompts": 3,
+        "mean": -0.09098307291666667,
+        "median": -0.1123046875,
+        "positive": 0,
+        "negative": 3,
+        "unchanged": 0,
+        "descriptive_bootstrap95": [
+          -0.15234375,
+          -0.00830078125
+        ]
+      },
+      {
+        "condition": "physical_guidance",
+        "n_prompts": 3,
+        "mean": 0.017740885416666668,
+        "median": 0.00927734375,
+        "positive": 2,
+        "negative": 1,
+        "unchanged": 0,
+        "descriptive_bootstrap95": [
+          -0.03125,
+          0.0751953125
+        ]
+      }
+    ],
+    "delta_sa": [
+      {
+        "condition": "videorepa",
+        "n_prompts": 3,
+        "mean": -0.08072916666666667,
+        "median": -0.1328125,
+        "positive": 1,
+        "negative": 2,
+        "unchanged": 0,
+        "descriptive_bootstrap95": [
+          -0.24609375,
+          0.13671875
+        ]
+      },
+      {
+        "condition": "physical_guidance",
+        "n_prompts": 3,
+        "mean": 0.028645833333333332,
+        "median": 0.02734375,
+        "positive": 2,
+        "negative": 0,
+        "unchanged": 1,
+        "descriptive_bootstrap95": [
+          0.0,
+          0.05859375
+        ]
+      }
+    ],
+    "final_energy_difference": [
+      {
+        "condition": "videorepa",
+        "n_prompts": 3,
+        "mean": -301.962471851226,
+        "median": -73.81729085072106,
+        "positive": 1,
+        "negative": 2,
+        "unchanged": 0,
+        "descriptive_bootstrap95": [
+          -935.7608569169925,
+          103.6907322140355
+        ]
+      },
+      {
+        "condition": "physical_guidance",
+        "n_prompts": 3,
+        "mean": -66.71592357749357,
+        "median": -79.89373676409332,
+        "positive": 0,
+        "negative": 3,
+        "unchanged": 0,
+        "descriptive_bootstrap95": [
+          -115.44164540315796,
+          -4.812388565229412
+        ]
+      }
+    ]
+  },
+  "interpretation": [
+    "Failure of PC improvement in a visually coherent preservation example: both intermediate and final energy decline, but final PC declines.",
+    "SA rises; this does not reverse the failed PC-improvement outcome.",
+    "No detected sampler-history, prediction-parity or video-integrity failure explains this result.",
+    "Three unique full-batch prompts: PC improves2 and declines1; neither success nor failure generalizes from this count.",
+    "Do not use PC to turn guidance on/off during generation or retrospectively remove this case."
+  ],
+  "next": "Keep fixed GPU0 batch and GPU3 pilot unchanged. Test regularized/projected objectives and signed-direction controls separately; preserve baseline-natural scenes as preservation checks.",
+  "source_sha256": {
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0002/summary.json": "737a7a917ae5a70ccafb9a6f43c43a72f5b94df5e6b2ec419810846ca41d84f1",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0002/evaluation/videocon/scores.json": "fd29a07000d4c273e16275c97b7c367b0e7101a2e6cb9ba4bacae4e383407358",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0002/terminal_energy/summary.json": "36071fe26451d15acbfc61f956d9215b6586fccdb85b90d71c269302fce488eb"
+  }
+}

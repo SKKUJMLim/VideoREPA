@@ -1,0 +1,65 @@
+{
+  "created_at_utc": "2026-11-26T16:27:03.291261+00:00",
+  "state": "generation complete; PC/SA pending",
+  "line_1based": 3,
+  "diagnostics": {
+    "created_at_utc": "2026-11-26T16:26:26.675365+00:00",
+    "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0003/physical_guidance/prompt_000_seed_42.mp4",
+    "sha256": "f556a23df53450f9c46a6484738ef59e166961a1afdb0541554b00c05e64fc1e",
+    "baseline_sha256": "8cb8e9e3e6c19292490b3dc90fed7943ae95f4d3bb9c045a7885ae4d2b65a093",
+    "generation_seconds": 2603.259891036898,
+    "validation": {
+      "width": 720,
+      "height": 480,
+      "r_frame_rate": "8/1",
+      "nb_frames": "49"
+    },
+    "accepted_steps": [
+      25,
+      30,
+      35,
+      40,
+      45
+    ],
+    "selected_signs": [
+      1,
+      1,
+      -1,
+      1,
+      1
+    ],
+    "next_prediction_checks": 5,
+    "energy_seconds": 2050.3239529253915,
+    "pixel_mae_vs_baseline": 4.4808220863342285,
+    "mean_frame_difference_baseline": 17.79304313659668,
+    "mean_frame_difference_guidance": 17.628704071044922,
+    "pc_status": "pending; not read for this record",
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0003/physical_guidance/review_pre_pc.jpg",
+    "entry_detail": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0003/physical_guidance/entry_detail_pre_pc.jpg"
+  },
+  "visual_review": {
+    "created_at_utc": "2026-11-26T16:27:01.129432+00:00",
+    "video_sha256": "f556a23df53450f9c46a6484738ef59e166961a1afdb0541554b00c05e64fc1e",
+    "baseline_sha256": "8cb8e9e3e6c19292490b3dc90fed7943ae95f4d3bb9c045a7885ae4d2b65a093",
+    "reviewed_frames": "All49-frame contact sheet plus native-size frames8..13",
+    "pc_sa_read": false,
+    "review_type": "Assistant visual inspection; not independent human ground truth",
+    "action_preservation": "Initial platform stance, rotation and downward motion remain; no wholesale action suppression.",
+    "physical_failure_candidate": "Splash-like material still appears around the airborne body around frame9(1.125s), grows through10/11, before apparent water entry near12(1.5s). This reproduces the baseline effect-before-contact candidate.",
+    "physical_correction_established": false,
+    "visual_change": "Local limb/body contours and water details change. Baseline and guidance both retain blurred/deformed anatomy around rotation and occluded entry.",
+    "limitation": "Camera motion and body/splash occlusion limit exact contact-time labeling. This is a visible persistence judgment, not an expert-confirmed physical label.",
+    "preserved_prospective_criterion": "Do not count action suppression or splash deletion alone as corrected physics.",
+    "pc_status": "Await independent terminal PC/SA scoring; no score-based result claimed here."
+  },
+  "comparison": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0003/baseline_vs_guidance_pre_pc.mp4",
+  "comparison_sha256": "6164ef080474f73021f1f58885bef9440ee85d4f2a92c220abbf64847e75deb4",
+  "comparison_validation": {
+    "width": 1152,
+    "height": 424,
+    "r_frame_rate": "8/1",
+    "nb_frames": "49"
+  },
+  "energy_share": 0.7875986412208472,
+  "conclusion": "Visible event-order candidate persists despite all five accepted energy decreases. Do not infer PC outcome before scoring."
+}

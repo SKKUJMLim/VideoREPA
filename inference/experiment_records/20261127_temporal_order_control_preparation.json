@@ -1,0 +1,102 @@
+{
+  "recorded_at_utc": "2026-11-26T22:01:08.967551+00:00",
+  "state": "CPU prepared; GPU measurement pending",
+  "protocol": "/home/jm.lim/VideoREPA/runs/5b-energy-revision-audit-20261126/temporal_order_v1/protocol.json",
+  "protocol_sha256": "527661872b0cc641ca60820decad6f8773663819856b5bfe797d55ff790944e7",
+  "hypothesis": "Full/regularized/projected pooled Jacobian volumes may respond to temporal order, beyond per-frame appearance.",
+  "input_checks": [
+    {
+      "line_1based": 2,
+      "variant": "original",
+      "same_frames_bitwise_after_inverse": true,
+      "mean_adjacent_absolute_difference": 0.1377484793737234
+    },
+    {
+      "line_1based": 2,
+      "variant": "reverse",
+      "same_frames_bitwise_after_inverse": true,
+      "mean_adjacent_absolute_difference": 0.1377484793737234
+    },
+    {
+      "line_1based": 2,
+      "variant": "interleave",
+      "same_frames_bitwise_after_inverse": true,
+      "mean_adjacent_absolute_difference": 0.5307191228019664
+    },
+    {
+      "line_1based": 32,
+      "variant": "original",
+      "same_frames_bitwise_after_inverse": true,
+      "mean_adjacent_absolute_difference": 0.2731736983991567
+    },
+    {
+      "line_1based": 32,
+      "variant": "reverse",
+      "same_frames_bitwise_after_inverse": true,
+      "mean_adjacent_absolute_difference": 0.27317369839915673
+    },
+    {
+      "line_1based": 32,
+      "variant": "interleave",
+      "same_frames_bitwise_after_inverse": true,
+      "mean_adjacent_absolute_difference": 0.8596386343492194
+    },
+    {
+      "line_1based": 26,
+      "variant": "original",
+      "same_frames_bitwise_after_inverse": true,
+      "mean_adjacent_absolute_difference": 0.25229403917590915
+    },
+    {
+      "line_1based": 26,
+      "variant": "reverse",
+      "same_frames_bitwise_after_inverse": true,
+      "mean_adjacent_absolute_difference": 0.2522940391759092
+    },
+    {
+      "line_1based": 26,
+      "variant": "interleave",
+      "same_frames_bitwise_after_inverse": true,
+      "mean_adjacent_absolute_difference": 0.2950059716279898
+    }
+  ],
+  "cpu_tests": {
+    "count": 3,
+    "passed": 3,
+    "coverage": [
+      "Exact inverse/frame preservation",
+      "Orthogonal input-permutation Jacobian chain rule and order-sensitive toy feature",
+      "Invalid input rejection"
+    ]
+  },
+  "actual_admission_check": "Live pilot correctly rejected before CUDA initialization",
+  "production_integrity": {
+    "5b-threeway-videophy-20261126": "source/config hashes unchanged",
+    "5b-jepa-strength-gpu3-20261126": "source/config hashes unchanged",
+    "projected_preflight_queue": "all13 input hashes unchanged"
+  },
+  "scope": "Supplementary development diagnostic only, not generation, PC evaluation, new seeds or independent validation.",
+  "implementation": {
+    "runner": "inference/scripts/audit_temporal_order.py",
+    "transform": "inference/temporal_order_control.py",
+    "test": "inference/tests/test_temporal_order_control.py"
+  },
+  "sources": {
+    "inference/scripts/audit_temporal_order.py": "e2ae4dc9ec86ad1a246e85e8f96cbeef0d63a29d121e4f70994281269f2a4d2c",
+    "inference/temporal_order_control.py": "7cd3d6aabfccc0317ff29c7dbbc8af01e080e1c27b26dbdf15a4cf6bad26a39e",
+    "inference/tests/test_temporal_order_control.py": "fa5c76bb187befdf2ea95d57329c944ee8e009b97250dbe1ecb238df8b31e60b"
+  },
+  "pending": [
+    "Native GPU evaluation of9 inputs after existing pilot/native preflight",
+    "Report full/regularized/projected energy orderings without assigning reversal ground-truth labels"
+  ],
+  "limitations": [
+    "CPU preprocessing may differ slightly from earlier GPU terminal scoring; fresh originals are measured with every control.",
+    "Reverse wheel motion can be plausible; even reversed pouring/diving is not a certified physics label.",
+    "Interleave creates temporal discontinuities; detecting them does not prove understanding physical causality.",
+    "No rank/lambda/strength selection or matched-guidance promotion is automated.",
+    "No GPU execution until current pilot and queued native preflight finish; existing batches unchanged.",
+    "Mean adjacent differences are ImageNet-normalized input units, not a physics metric.",
+    "No energy results, measured speedup, new guided videos, PC/SA improvement or causal physics inference yet."
+  ]
+}

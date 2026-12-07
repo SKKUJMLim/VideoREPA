@@ -1,0 +1,42 @@
+{
+  "recorded_at_utc": "2026-11-27T00:06:31.622888+00:00",
+  "line_1based": 111,
+  "strengths": [
+    0.005,
+    0.01,
+    0.02
+  ],
+  "scope": "Initial nominal step25 before intervention; later trajectories can differ.",
+  "matched_fields": [
+    "step_index",
+    "candidate",
+    "estimate_timestep",
+    "estimate_cfg_scale",
+    "noisy_latent_sha256",
+    "clean_prediction_sha256",
+    "input_sha256",
+    "energy_density",
+    "singular_values",
+    "effective_dimension"
+  ],
+  "all_exact_match": true,
+  "physics_config_differences_only_strength": true,
+  "energy_density": -2329.4008743707973,
+  "dimension": 1023,
+  "noisy_latent_sha256": "0a9623bdb5e4d95c808b6c7ad87b5e9fb1bc6c57c9bacec90a4568d6d5f4fea9",
+  "clean_prediction_sha256": "b7a8b5ac4961f1ace0676e9226ba03c66bece581a8e71a0d88751236e12e402b",
+  "input_sha256": "30fefb09474bb17e46aa882f710b8b45c6394727dc18c99cb838a76cec54403c",
+  "input_files_sha256": {
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0111/alpha_005/spectral_energy/energy_0000.json": "aa525b5736c204ecadb64a7f577545753b062b058a3eda428c2edd4ba81d911c",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0111/alpha_010/spectral_energy/energy_0000.json": "2f6593265f88f3b6a9e5a270c184abf60496f366b8bb442d63c06d6e84a38ee2",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0111/alpha_020/spectral_energy/energy_0000.json": "345410c882f24725251ee083fc25902f9255d3955b5326904be920ff07b038e6",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/alpha_005.json": "f034727870ad69084c1e3b1fdc16bde02f8c55e105d91008cb632a90334d5e92",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/alpha_010.json": "8254f27024845fdf257a1e15cee07dd44835a1f81bd1afb911c6f56e7a52d05b",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/alpha_020.json": "57a06b9798ae93bae2095abc4d899fbcb57ffa0ccf557dc6aef7d3b322dbfdd4"
+  },
+  "pc_sa_read": false,
+  "limitations": [
+    "Only initial nominal state is matched; no final-video parity or improvement claim.",
+    "This does not establish general determinism on different hardware or all future executions."
+  ]
+}

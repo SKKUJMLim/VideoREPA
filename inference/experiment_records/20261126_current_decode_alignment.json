@@ -1,0 +1,400 @@
+{
+  "status": "complete",
+  "canonical": "/home/jm.lim/CogVideo/inference/batch_generate_videophy.py",
+  "selected_mode": "current_decode",
+  "user_selection": "CogVideo existing current_decode is canonical; preserve JEPA-SCORE as separate experiment",
+  "snapshot": {
+    "repository": "https://github.com/SKKUJMLim/CogVideo",
+    "head": "7256c9046f485ed641af760d912275dac4a02090",
+    "snapshot": "Working tree, including existing uncommitted guidance fixes; not HEAD-only",
+    "files": {
+      "physics_guidance.py": {
+        "source": "/home/jm.lim/CogVideo/inference/physics_guidance.py",
+        "sha256": "6b40d952e2f96189c623a3f9d4774eeb31fdf0fee2c5503b8a58e632b0935d09"
+      },
+      "batch_generate_videophy.py": {
+        "source": "/home/jm.lim/CogVideo/inference/batch_generate_videophy.py",
+        "sha256": "373b706603fe22a6b5030b8a33926f38dd6976b4dc9746ed1300c1602abf1f3d"
+      }
+    },
+    "selected_mode": "current_decode",
+    "selected_aggregation": "pooled",
+    "historical_runtime_known": false
+  },
+  "differences_from_latest_jepa": {
+    "energy": [
+      "pooled encoder FD squared sensitivity",
+      "complete nonnull log singular values"
+    ],
+    "candidate_video": [
+      "decode noisy post-step latent directly",
+      "one next-timestep clean estimate"
+    ],
+    "encoder": [
+      "HF V-JEPA2 CUDA FP16",
+      "native V-JEPA2 FP32"
+    ],
+    "direction": [
+      "random Gaussian, central latent FD",
+      "bidirectional epsilon CFG residual"
+    ],
+    "scale": [
+      0.01,
+      0.03
+    ],
+    "steps": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
+      [
+        25,
+        30,
+        35,
+        40,
+        45
+      ]
+    ],
+    "acceptance": [
+      "no energy acceptance test",
+      "strict lower clean-estimate energy"
+    ],
+    "offload": [
+      "sequential",
+      "model"
+    ]
+  },
+  "historical_runtime_unknown": true,
+  "checkpoint_revision": "b3c1679b7c34d3255ef3547f27c7b226aefab26f",
+  "environment": "T2V_cogvideo_reference",
+  "entrypoint": "inference/scripts/run_cogvideo_current_decode.py",
+  "runtime_lock": "requirements-cogvideo-reference.lock",
+  "tests": {
+    "compatibility": 7,
+    "original_cogvideo": 4,
+    "status": "passed",
+    "logs": "/home/jm.lim/VideoREPA/runs/current-decode-parity-20261126"
+  },
+  "gpu_audit": {
+    "status": "passed",
+    "physical_gpu": 0,
+    "runtime": {
+      "torch": "2.8.0+cu128",
+      "torchvision": "0.23.0+cu128",
+      "diffusers": "0.35.2",
+      "transformers": "4.57.1",
+      "accelerate": "1.11.0"
+    },
+    "arguments": {
+      "prompts_path": "/home/jm.lim/VideoREPA/inference/videophy_detailed.txt",
+      "output_root": "outputs/videophy",
+      "mode": "current_decode",
+      "model_path": "/home/jm.lim/VideoREPA/ckpt/cogvideox-5b",
+      "seed": 42,
+      "start_index": 0,
+      "end_index": null,
+      "num_inference_steps": 50,
+      "num_frames": 49,
+      "guidance_scale": 6.0,
+      "height": 480,
+      "width": 720,
+      "fps": 8,
+      "dtype": "float16",
+      "overwrite": false,
+      "physics_guidance_scale": 0.01,
+      "physics_guidance_model": "/home/jm.lim/VideoREPA/ckpt/vjepa2-hf-reference",
+      "physics_guidance_start_step": 0,
+      "physics_guidance_end_step": 49,
+      "physics_guidance_interval": 1,
+      "physics_guidance_frames": 16,
+      "physics_guidance_epsilon": 0.01,
+      "physics_guidance_directions": 1,
+      "physics_guidance_token_aggregation": "pooled",
+      "physics_guidance_token_topk_ratio": 0.1,
+      "physics_guidance_motion_ratio": 0.25,
+      "physics_guidance_latent_epsilon": 0.05,
+      "physics_guidance_latent_directions": 1,
+      "physics_guidance_device": "cuda"
+    },
+    "prompt": "At the edge of a sparkling blue pool, a diver stands poised, ready to leap. The camera captures the moment as they launch themselves into the air, performing a graceful dive before hitting the water. With a sharp splash, the diver breaks the surface, sending droplets flying in all directions. The camera follows the ripples and bubbles created by the impact, capturing the diver\u2019s swift descent into the pool, the water settling back into calmness as the splash fades away.",
+    "line_1based": 32,
+    "scope": "Real first-step component and update parity; not full video parity",
+    "source": {
+      "repository": "https://github.com/SKKUJMLim/CogVideo",
+      "head": "7256c9046f485ed641af760d912275dac4a02090",
+      "snapshot": "Working tree, including existing uncommitted guidance fixes; not HEAD-only",
+      "files": {
+        "physics_guidance.py": {
+          "source": "/home/jm.lim/CogVideo/inference/physics_guidance.py",
+          "sha256": "6b40d952e2f96189c623a3f9d4774eeb31fdf0fee2c5503b8a58e632b0935d09"
+        },
+        "batch_generate_videophy.py": {
+          "source": "/home/jm.lim/CogVideo/inference/batch_generate_videophy.py",
+          "sha256": "373b706603fe22a6b5030b8a33926f38dd6976b4dc9746ed1300c1602abf1f3d"
+        }
+      },
+      "selected_mode": "current_decode",
+      "selected_aggregation": "pooled",
+      "historical_runtime_known": false
+    },
+    "audit_source_sha256": "50754242c8258e796208bd731dbf45ea437ae6d87ea6790978a5e4a789272693",
+    "runtime_lock_sha256": "133ac2b02f830eaf40c2cc50fea760033f4319e50810a9a56d24a7b1ee3d100b",
+    "model_sources": {
+      "generator": {
+        "repo_id": "zai-org/CogVideoX-5b",
+        "revision": "8fc5b281006c82b82d34fd2543d2f0ebb4e7e321"
+      },
+      "encoder": {
+        "repo_id": "facebook/vjepa2-vitl-fpc64-256",
+        "revision": "b3c1679b7c34d3255ef3547f27c7b226aefab26f"
+      }
+    },
+    "encoder_weights_sha256": "25466aef85727d16546c6cf8c99f12fcfad9cbca8225d45f23685e2e025b786b",
+    "encoder_classes": [
+      "VJEPA2Model",
+      "VJEPA2Model"
+    ],
+    "encoder_dtypes": [
+      "torch.float16",
+      "torch.float16"
+    ],
+    "frozen_encoder": [
+      true,
+      true
+    ],
+    "pipeline_class": "CogVideoXPipeline",
+    "scheduler_class": "CogVideoXDPMScheduler",
+    "scheduler_config": {
+      "num_train_timesteps": 1000,
+      "beta_start": 0.00085,
+      "beta_end": 0.012,
+      "beta_schedule": "scaled_linear",
+      "trained_betas": null,
+      "clip_sample": false,
+      "set_alpha_to_one": true,
+      "steps_offset": 0,
+      "prediction_type": "v_prediction",
+      "clip_sample_range": 1.0,
+      "sample_max_value": 1.0,
+      "timestep_spacing": "trailing",
+      "rescale_betas_zero_snr": true,
+      "snr_shift_scale": 1.0,
+      "_class_name": "CogVideoXDPMScheduler",
+      "_diffusers_version": "0.31.0.dev0"
+    },
+    "step_index": 0,
+    "timestep": 999,
+    "exact_corrected_latent_match": true,
+    "exact_encoder_inputs_tokens_energies_probes": true,
+    "main_rng_unchanged": true,
+    "global_rng_unchanged": true,
+    "scheduler_calls": 1,
+    "input_latent_sha256": "b9393b49dec8f1aa032f81ac60ed448eb6bb7e39ae9281b6b7caeae0e3e6e6b9",
+    "corrected_latent_sha256": "c3f2b1a62225b2b87e32091bb148dcb35e0eb0a7c928c72c4681bec25537c2a8",
+    "relative_update_rms": 0.01000202912837267,
+    "telemetry": [
+      {
+        "inputs": [
+          {
+            "shape": [
+              1,
+              16,
+              3,
+              256,
+              256
+            ],
+            "dtype": "torch.float16",
+            "sha256": "d85d29c225bb67095b48ea5d98bd2727e2d947d818a95faaa739269e35cf3160"
+          },
+          {
+            "shape": [
+              1,
+              16,
+              3,
+              256,
+              256
+            ],
+            "dtype": "torch.float16",
+            "sha256": "9877d4f78a23bdcb59942cb2fb6a8f0cd88000ea01d7b55b6fc8898556b99b64"
+          },
+          {
+            "shape": [
+              1,
+              16,
+              3,
+              256,
+              256
+            ],
+            "dtype": "torch.float16",
+            "sha256": "2673518d2dcc4548d41cf73b2c27d8d8f0e9757e3882258099b4bcdf6fe868c7"
+          },
+          {
+            "shape": [
+              1,
+              16,
+              3,
+              256,
+              256
+            ],
+            "dtype": "torch.float16",
+            "sha256": "2d621eb1634c38135e67b1cfe6e88d378d24217347e44608e92b9454f4f2851d"
+          }
+        ],
+        "tokens": [
+          "e2dc70471ab1d85ad13c482a9f8f3533267fbb9d410ceac063a79bcc06c274af",
+          "a4674d295fb08024715c61d391bbc70c00bc559f3a63484c19e0271e8a600086",
+          "1e9f8b04595b5805df691bcbae901d5e362b8aacd947965d80e2ea1c8128c1fc",
+          "924c4c32193be0862a2e15596f9e5d08fa66fc9ec73cfe9720bfa71cf30fa8e5"
+        ],
+        "energies": [
+          [
+            0.2587425112724304
+          ],
+          [
+            0.3668578863143921
+          ]
+        ],
+        "probes": [
+          [
+            "262a56d5da09f4b07513b4fbdc7a7def8d8f70d8cefe19129b11b64b17b09ad4"
+          ],
+          [
+            "262a56d5da09f4b07513b4fbdc7a7def8d8f70d8cefe19129b11b64b17b09ad4"
+          ]
+        ]
+      },
+      {
+        "inputs": [
+          {
+            "shape": [
+              1,
+              16,
+              3,
+              256,
+              256
+            ],
+            "dtype": "torch.float16",
+            "sha256": "d85d29c225bb67095b48ea5d98bd2727e2d947d818a95faaa739269e35cf3160"
+          },
+          {
+            "shape": [
+              1,
+              16,
+              3,
+              256,
+              256
+            ],
+            "dtype": "torch.float16",
+            "sha256": "9877d4f78a23bdcb59942cb2fb6a8f0cd88000ea01d7b55b6fc8898556b99b64"
+          },
+          {
+            "shape": [
+              1,
+              16,
+              3,
+              256,
+              256
+            ],
+            "dtype": "torch.float16",
+            "sha256": "2673518d2dcc4548d41cf73b2c27d8d8f0e9757e3882258099b4bcdf6fe868c7"
+          },
+          {
+            "shape": [
+              1,
+              16,
+              3,
+              256,
+              256
+            ],
+            "dtype": "torch.float16",
+            "sha256": "2d621eb1634c38135e67b1cfe6e88d378d24217347e44608e92b9454f4f2851d"
+          }
+        ],
+        "tokens": [
+          "e2dc70471ab1d85ad13c482a9f8f3533267fbb9d410ceac063a79bcc06c274af",
+          "a4674d295fb08024715c61d391bbc70c00bc559f3a63484c19e0271e8a600086",
+          "1e9f8b04595b5805df691bcbae901d5e362b8aacd947965d80e2ea1c8128c1fc",
+          "924c4c32193be0862a2e15596f9e5d08fa66fc9ec73cfe9720bfa71cf30fa8e5"
+        ],
+        "energies": [
+          [
+            0.2587425112724304
+          ],
+          [
+            0.3668578863143921
+          ]
+        ],
+        "probes": [
+          [
+            "262a56d5da09f4b07513b4fbdc7a7def8d8f70d8cefe19129b11b64b17b09ad4"
+          ],
+          [
+            "262a56d5da09f4b07513b4fbdc7a7def8d8f70d8cefe19129b11b64b17b09ad4"
+          ]
+        ]
+      }
+    ],
+    "peak_allocated_gib": 5.065608978271484,
+    "seconds": 70.34653704497032
+  },
+  "validation_limits": [
+    "Only the actual first callback was audited with real models, not two complete 50-step videos",
+    "Historical CogVideo installed runtime and MP4 were not located; no old-video reproduction claim",
+    "Prompt order and skipped batch prefixes affect the persistent guidance probe RNG"
+  ],
+  "source_hashes": {
+    "inference/scripts/run_cogvideo_current_decode.py": "c53ce63c04ac6a9a3786644982971739fd2033ee050c720727a3de679d20dbd2",
+    "inference/scripts/audit_current_decode_parity.py": "50754242c8258e796208bd731dbf45ea437ae6d87ea6790978a5e4a789272693",
+    "inference/tests/test_cogvideo_current_decode.py": "160f25fc2cb2db733d2349a15a1b101d0bcd3fed30ceaed2d9ecfeb9dc4f2529",
+    "requirements-cogvideo-reference.lock": "133ac2b02f830eaf40c2cc50fea760033f4319e50810a9a56d24a7b1ee3d100b"
+  },
+  "unchanged": "Original CogVideo implementation and existing VideoREPA JEPA-SCORE paths/environments retained"
+}

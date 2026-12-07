@@ -1,0 +1,204 @@
+{
+  "recorded_at_utc": "2026-11-26T16:35:22.485032+00:00",
+  "state": "complete_PC_and_SA_decline",
+  "line_1based": 3,
+  "conditions": [
+    {
+      "line_1based": 3,
+      "variant": "cogvideox",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0003/cogvideox/prompt_000_seed_42.mp4",
+      "sha256": "8cb8e9e3e6c19292490b3dc90fed7943ae95f4d3bb9c045a7885ae4d2b65a093",
+      "generation_seconds": 286.42003502789885,
+      "mean_frame_difference": 17.79304313659668,
+      "final_energy": -291.2631783554684,
+      "final_energy_seconds": 134.69303915603086,
+      "pc": 0.0179443359375,
+      "sa": 0.81640625,
+      "delta_pc_vs_baseline": 0.0,
+      "delta_sa_vs_baseline": 0.0,
+      "pc_fp32": 0.01798621006309986,
+      "delta_pc_fp32": 0.0,
+      "sa_fp32": 0.8175744414329529,
+      "delta_sa_fp32": 0.0
+    },
+    {
+      "line_1based": 3,
+      "variant": "videorepa",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0003/videorepa/prompt_000_seed_42.mp4",
+      "sha256": "deea5f5cb5ae22d6bdfb9947b671e9bb9aafc94cdfd859074c80efdfd3a941fe",
+      "generation_seconds": 287.0189485158771,
+      "mean_frame_difference": 14.246232986450195,
+      "final_energy": -381.53050200342375,
+      "final_energy_seconds": 135.7903455600608,
+      "pc": 0.0260009765625,
+      "sa": 0.8671875,
+      "delta_pc_vs_baseline": 0.008056640625,
+      "delta_sa_vs_baseline": 0.05078125,
+      "pc_fp32": 0.02595735713839531,
+      "delta_pc_fp32": 0.007971147075295448,
+      "sa_fp32": 0.8670357465744019,
+      "delta_sa_fp32": 0.049461305141448975
+    },
+    {
+      "line_1based": 3,
+      "variant": "physical_guidance",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0003/physical_guidance/prompt_000_seed_42.mp4",
+      "sha256": "f556a23df53450f9c46a6484738ef59e166961a1afdb0541554b00c05e64fc1e",
+      "generation_seconds": 2603.259891036898,
+      "mean_frame_difference": 17.628704071044922,
+      "final_energy": -268.87409809779444,
+      "final_energy_seconds": 135.66861327691004,
+      "pc": 0.0140380859375,
+      "sa": 0.796875,
+      "accepted_updates": 5,
+      "delta_pc_vs_baseline": -0.00390625,
+      "delta_sa_vs_baseline": -0.01953125,
+      "pc_fp32": 0.014063626527786255,
+      "delta_pc_fp32": -0.003922583535313606,
+      "sa_fp32": 0.7981867790222168,
+      "delta_sa_fp32": -0.019387662410736084
+    }
+  ],
+  "delta_energy": 22.38908025767398,
+  "delta_pc": -0.00390625,
+  "delta_sa": -0.01953125,
+  "guidance": {
+    "accepted_updates": 5,
+    "selected_signs": [
+      1,
+      1,
+      -1,
+      1,
+      1
+    ],
+    "verified_next_predictions": 5,
+    "spectral_seconds": 2050.3239529253915,
+    "generation_seconds": 2603.259891036898,
+    "spectral_fraction": 0.7875986412208472,
+    "runtime_ratio_vs_baseline": 9.08895877616706
+  },
+  "visual_review": {
+    "created_at_utc": "2026-11-26T16:27:01.129432+00:00",
+    "video_sha256": "f556a23df53450f9c46a6484738ef59e166961a1afdb0541554b00c05e64fc1e",
+    "baseline_sha256": "8cb8e9e3e6c19292490b3dc90fed7943ae95f4d3bb9c045a7885ae4d2b65a093",
+    "reviewed_frames": "All49-frame contact sheet plus native-size frames8..13",
+    "pc_sa_read": false,
+    "review_type": "Assistant visual inspection; not independent human ground truth",
+    "action_preservation": "Initial platform stance, rotation and downward motion remain; no wholesale action suppression.",
+    "physical_failure_candidate": "Splash-like material still appears around the airborne body around frame9(1.125s), grows through10/11, before apparent water entry near12(1.5s). This reproduces the baseline effect-before-contact candidate.",
+    "physical_correction_established": false,
+    "visual_change": "Local limb/body contours and water details change. Baseline and guidance both retain blurred/deformed anatomy around rotation and occluded entry.",
+    "limitation": "Camera motion and body/splash occlusion limit exact contact-time labeling. This is a visible persistence judgment, not an expert-confirmed physical label.",
+    "preserved_prospective_criterion": "Do not count action suppression or splash deletion alone as corrected physics.",
+    "pc_status": "Await independent terminal PC/SA scoring; no score-based result claimed here."
+  },
+  "comparison": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0003/comparison.mp4",
+  "comparison_sha256": "cec3a283a46c4fae8050846822fe0858d9a39cd704a8a844a99da0ad9b2121fe",
+  "comparison_validation": {
+    "width": 1728,
+    "height": 424,
+    "r_frame_rate": "8/1",
+    "nb_frames": "49"
+  },
+  "full_batch_current_statistics": {
+    "delta_pc": [
+      {
+        "condition": "videorepa",
+        "n_prompts": 4,
+        "mean": -0.06622314453125,
+        "median": -0.060302734375,
+        "positive": 1,
+        "negative": 3,
+        "unchanged": 0,
+        "descriptive_bootstrap95": [
+          -0.13232421875,
+          -0.0001220703125
+        ]
+      },
+      {
+        "condition": "physical_guidance",
+        "n_prompts": 4,
+        "mean": 0.0123291015625,
+        "median": 0.002685546875,
+        "positive": 2,
+        "negative": 2,
+        "unchanged": 0,
+        "descriptive_bootstrap95": [
+          -0.0211181640625,
+          0.055419921875
+        ]
+      }
+    ],
+    "delta_sa": [
+      {
+        "condition": "videorepa",
+        "n_prompts": 4,
+        "mean": -0.0478515625,
+        "median": -0.041015625,
+        "positive": 2,
+        "negative": 2,
+        "unchanged": 0,
+        "descriptive_bootstrap95": [
+          -0.189453125,
+          0.09375
+        ]
+      },
+      {
+        "condition": "physical_guidance",
+        "n_prompts": 4,
+        "mean": 0.0166015625,
+        "median": 0.013671875,
+        "positive": 2,
+        "negative": 1,
+        "unchanged": 1,
+        "descriptive_bootstrap95": [
+          -0.009765625,
+          0.0439453125
+        ]
+      }
+    ],
+    "final_energy_difference": [
+      {
+        "condition": "videorepa",
+        "n_prompts": 4,
+        "mean": -249.03868480040833,
+        "median": -82.0423072493382,
+        "positive": 1,
+        "negative": 3,
+        "unchanged": 0,
+        "descriptive_bootstrap95": [
+          -720.2749654004247,
+          55.2012182485378
+        ]
+      },
+      {
+        "condition": "physical_guidance",
+        "n_prompts": 4,
+        "mean": -44.43967261870168,
+        "median": -42.353062664661365,
+        "positive": 1,
+        "negative": 3,
+        "unchanged": 0,
+        "descriptive_bootstrap95": [
+          -97.66769108362564,
+          8.788345846222285
+        ]
+      }
+    ]
+  },
+  "interpretation": [
+    "Guidance fails on this visible effect-before-contact candidate: airborne splash persists, PC and SA both decline.",
+    "Every intermediate clean-estimate update reduced its local energy, but the final exported video energy rises22.389; no final-energy descent guarantee.",
+    "FP32 softmax on the same BF16 evaluator logits confirms both score-decline directions.",
+    "All five native next-prediction checks and retained-video hashes pass; these checks exclude the covered bookkeeping/parity errors, not every possible implementation issue.",
+    "VideoREPA improves both scores on this scene; early four-scene results do not establish any model-wide ranking.",
+    "Four unique full-batch prompts: guidance PC rises2 and declines2. No generalization or independent validation claim."
+  ],
+  "next": "Preserve frozen batches and failure outputs. Complete strength pilot, then actual separate objective/control interventions; do not promote rollout or increase frequency merely from this failure.",
+  "source_sha256": {
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0003/summary.json": "7a535f7c5ff5d9b413bee083ab2d261af0a3a0893fbd9892b3bd9fc99c7ebec1",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0003/evaluation/videocon/scores.json": "a2960bef6b7cbf21f7dacc2d693f6a2351ec2197eebb1c46d085f4a184145e71",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0003/terminal_energy/summary.json": "1288848e893b071d79ee5bfa2bc5968c03a3b264207e1ee3c5caa033cca224e8",
+    "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0003/physical_guidance/pre_pc_visual_review.json": "e6f9235bac8e3cca276c0fcb5f8cc41b5ee5865e3c871e311cb03d5885e4c69b"
+  }
+}

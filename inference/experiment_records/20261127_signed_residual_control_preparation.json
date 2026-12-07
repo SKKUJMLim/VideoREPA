@@ -1,0 +1,30 @@
+{
+  "created_at_utc": "2026-11-26T15:16:16.397227+00:00",
+  "state": "CPU verified; no native GPU control video yet",
+  "sources": {
+    "inference/signed_residual_control.py": "013cc32957ec6f4c8b55592b6587c3da09398e699812dc4151998593d34878fd",
+    "inference/scripts/run_signed_residual_control.py": "c1d80171d7e8fac49f90f63134113fbe5550688811efef631b3963028bcc8697",
+    "inference/tests/test_signed_residual_control.py": "d157488ec38cf37395ed1d0f935ceea93231c592a0ea35b9a63d2931266e5db7"
+  },
+  "tests": {
+    "count": 2,
+    "passed": 2,
+    "each_covers_signs": [
+      -1,
+      1
+    ],
+    "checks": [
+      "No energy scorer or VAE decode is called.",
+      "Two next-DPM clean predictions exactly match for each sign; sampler history/RNG preserved.",
+      "Final latent exactly matches original energy-guidance callback when it selects the identical predetermined sign at the same points."
+    ]
+  },
+  "protocol": "/home/jm.lim/VideoREPA/runs/5b-energy-revision-audit-20261126/signed_direction_control_proposal.json",
+  "limitations": [
+    "Shared harness still loads the frozen encoder; it is not called. Count its loading/memory overhead honestly.",
+    "One auxiliary denoiser prediction per point is retained for parity checking.",
+    "All scheduled points are updated, unlike energy-based rejection; update-count and compute differences must be reported.",
+    "No PC/SA result or CFG-scale equivalence claim."
+  ],
+  "execution": "After current pilot and native projected preflight, strength chosen on development prompts; separate outputs. Current frozen batches unchanged."
+}

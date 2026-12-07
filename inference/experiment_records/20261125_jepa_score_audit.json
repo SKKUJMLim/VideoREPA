@@ -1,0 +1,89 @@
+{
+  "date": "2026-11-25",
+  "status": "paper_and_code_audited",
+  "user_reference": "Gaussian Embeddings: How JEPAs Secretly Learn Your Data Density (JEPA-SCORE)",
+  "paper": {
+    "arxiv": "2510.05949v1",
+    "url": "https://arxiv.org/html/2510.05949v1",
+    "sections": [
+      "2.2 Lemma 2",
+      "2.3 Theorem 1 and equations 4-5",
+      "Appendix B Listing 1"
+    ],
+    "score": "sum log(nonzero singular values of encoder input Jacobian)",
+    "implementation": "Appendix B explicitly constructs Jacobian, computes svdvals, clips singular values below 1e-6, then sums logs.",
+    "orientation": "Larger JEPA-SCORE corresponds to greater learned data density under the paper assumptions; it is not a lower-is-better sensitivity norm.",
+    "assumptions": [
+      "Gaussian/high-dimensional embedding argument; JEPA optimality and invariance/augmentation model.",
+      "Non-injective encoder level sets introduce ambiguity; the theorem concerns generator density and an augmentation expectation.",
+      "Reported pretrained-model experiments are I-JEPA, DINOv2 and MetaCLIP images; no V-JEPA2 video-physics validation established here."
+    ]
+  },
+  "current_method": {
+    "feature": "g(x)=global mean of frozen V-JEPA2 tokens",
+    "jvp_objective": "mean_r mean_features((J_g r)^2); isotropic RMS1 probes imply expectation ||J_g||_F^2/output_dim",
+    "historical_guidance": "Decrease finite-difference approximation of that sensitivity; finite epsilon was separately found inaccurate.",
+    "verdict": "Different spectral functional and optimization goal from JEPA-SCORE. Prior failures do not test or refute the paper score.",
+    "source_hashes": {
+      "inference/checked_rollout_guidance.py": "dd481b3cfbda9d3c5cac439ad239a1d75ebfabc9b2e4d1410f09a6d5a8802547",
+      "inference/scripts/audit_pooled_jvp.py": "0aa9483249e5cf6f410f980d3b8960f7d0a21102f2ad6a7f2b6e8fc5e52948fc",
+      "inference/scripts/study_pooled_variants.py": "2757d7c35140dca4334868bb0b3a533247cee56510c6de472ad0ccb56a1ebed4"
+    }
+  },
+  "mathematical_checks": {
+    "spectral_examples": [
+      {
+        "name": "isotropic_unit",
+        "singular_values": [
+          1.0,
+          1.0
+        ],
+        "frobenius_squared": 2.0,
+        "jepa_log_volume": 0.0
+      },
+      {
+        "name": "isotropic_contracted",
+        "singular_values": [
+          0.1,
+          0.1
+        ],
+        "frobenius_squared": 0.020000000000000004,
+        "jepa_log_volume": -4.605170185988091
+      },
+      {
+        "name": "anisotropic_large_trace",
+        "singular_values": [
+          10.0,
+          0.1
+        ],
+        "frobenius_squared": 100.01,
+        "jepa_log_volume": 4.440892098500626e-16
+      },
+      {
+        "name": "balanced_smaller_trace",
+        "singular_values": [
+          2.0,
+          2.0
+        ],
+        "frobenius_squared": 8.0,
+        "jepa_log_volume": 1.3862943611198906
+      }
+    ],
+    "assertions_passed": 2,
+    "identities": [
+      "JEPA-SCORE = 0.5 log pseudo-det(J J^T), summing only positive eigenvalues.",
+      "For full row rank, ordinary det suffices. Rank-deficient cases require an explicit rank/floor convention.",
+      "Paper singular-value clipping at epsilon corresponds to clipping Gram eigenvalues at epsilon squared, not adding epsilon I.",
+      "A random JVP norm estimates trace, not trace(log(Gram)); changing its sign cannot reproduce the spectrum score."
+    ]
+  },
+  "next_protocol": [
+    "Preserve frozen encoder and pooled aggregation; verify how pooling changes the embedding assumptions.",
+    "Audit sign and spectrum first on small exact-Jacobian examples, then test matrix-free spectral approximations with JVP/VJP.",
+    "If using regularized logdet or a low-rank sketch, label it as a surrogate; check rank/floor and approximation convergence before PC comparisons.",
+    "Use E_density=-S as the paper-motivated direction, and separately compare +trace and -trace as diagnostic controls, not claimed equivalents.",
+    "Reuse existing original/freeze/blur/shuffle clips; distinguish density, action preservation and physical correctness.",
+    "All prior development/transfer/new-video PC scores are now seen. Any new objective choice on those clips is development, requiring fresh validation."
+  ],
+  "scope": "CPU algebra checks and paper/local-code audit only; no new GPU experiment or production guidance change in this audit."
+}

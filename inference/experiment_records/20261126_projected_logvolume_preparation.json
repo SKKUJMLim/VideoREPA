@@ -1,0 +1,68 @@
+{
+  "created_at_utc": "2026-11-26T14:56:26.302312+00:00",
+  "state": "CPU verified; native GPU preflight and guided videos pending",
+  "hypothesis": "A fixed lower-dimensional pooled feature may retain useful Jacobian volume information with fewer reverse-AD rows, while reducing dependence on weak discarded directions. Physical benefit is unproven.",
+  "energy": "E_W=-sum(log(max(sigma(D_x[W.T pooled_encoder(x)]),1e-6)))",
+  "full_jepa_score_estimate": false,
+  "projection_rank": 64,
+  "projection_seed": 20261126,
+  "projection_path": "/home/jm.lim/VideoREPA/runs/5b-energy-revision-audit-20261126/projected_logvolume/projection_seed_20261126.npy",
+  "projection_sha256": "df95b100c7195c51494a2b85c4915b794ee356db188f9839aca8cf43351331bf",
+  "minimum_mean_log_gain": 0.001,
+  "absolute_total_gain_threshold": 0.064,
+  "primary_declared_before_control_audit": {
+    "rank": 64,
+    "seed": 20261126
+  },
+  "control_diagnostic": "All four historical freeze/blur controls prefer originals at declared primary setting; these do not label physical correctness.",
+  "cpu_tests": {
+    "count": 7,
+    "passed": 7,
+    "command": "CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 PYTHONPATH=inference/tests T2V_cogvideox/bin/python -m unittest discover -s inference/tests -p 'test_projected*.py'"
+  },
+  "gpu_preflight": [
+    "Use an available authorized GPU under its research lock after current pilot; no current batch interruption.",
+    "Use identical native encoder, FP32 normalized input and saved fixed basis. Compare direct projected VJP energy against W.T full Jacobian Gram W on the same input.",
+    "Measure score latency and peak memory separately from generation. Require finite spectrum, assembled-adjoint error below1e-3 and decision-margin stability.",
+    "Check actual next-DPM prediction equality and history/RNG preservation before full generation."
+  ],
+  "generation_plan": "After native preflight, use matched seed42/BF16/DPM50/DynamicCFG6/49frames/720x480 and the same five guidance points. Choose strength using the completed eight-prompt development pilot, never per-video PC. Start development comparisons before reserved validation.",
+  "relationship_to_prior_plan": "Additional prospective energy candidate; does not replace regularized and exact-fixed-gain controls or change their frozen lambda. Preserve both hypotheses and failures.",
+  "reserved_validation_lines": [
+    69,
+    73,
+    103,
+    126,
+    150,
+    173,
+    224,
+    341
+  ],
+  "withheld_from_tuning_lines": [
+    65,
+    69,
+    73,
+    100,
+    103,
+    126,
+    150,
+    173,
+    224,
+    341
+  ],
+  "source_sha256": {
+    "inference/projected_jepa_guidance.py": "3267be36a0bd4453c009e2363b3136e7a9136cb78b6fb5e8adc232c76bb7b1f8",
+    "inference/scripts/run_projected_jepa_video.py": "da5254fea53bee8bc913ceb72b13372ef278116275b3ad7538d34e69747583dc",
+    "inference/scripts/audit_projected_logvolume.py": "ee05c9460297e51929d0cb51102f45f3fc65920574724749d9abb89aef1ba270",
+    "inference/tests/test_projected_jepa_guidance.py": "7215b34f312712e5e34bc68c58a8fd695a560b869143e17f87644bac6025adc6",
+    "inference/tests/test_projected_logvolume.py": "68748cb4d646345f1e7b848889732df15b1e8ee10d0c7e63dde32f4098b8974e",
+    "inference/scripts/audit_projected_native.py": "8fad1f1dd481182b028274565762942b174a932eb04de289ecc82f6fbd544fdd"
+  },
+  "limitations": [
+    "No actual native V-JEPA2 projected GPU evaluation yet.",
+    "1024/64=16 is a row-count ratio, not a measured end-to-end speedup.",
+    "Projection discards information; neither four control pairs nor toy numerical tests establish PC improvement.",
+    "No PC-guided candidate or projection choice."
+  ],
+  "native_preflight_script": "inference/scripts/audit_projected_native.py"
+}

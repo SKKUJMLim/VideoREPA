@@ -1,0 +1,26 @@
+{
+  "created_at_utc": "2026-11-26T18:01:16.168435+00:00",
+  "purpose": "Reusable CPU-only all-frame review preparation for completed matched videos",
+  "script": "inference/scripts/prepare_video_review.py",
+  "script_sha256": "0a819d91d7c8094d84a58d55d8182d1fb05b21c0b5290ce87c95626b143fd9bd",
+  "actual_validation": {
+    "input_scene_line": 5,
+    "condition": "videorepa",
+    "baseline": "cogvideox",
+    "artifact_record": "runs/5b-threeway-videophy-20261126/line_0005/videorepa/review_artifacts_v1/artifacts.json",
+    "artifact_sha256": "94608fda91f5ca736b04b45b43b3199ce031743cec5db03e144ccc07ff954952",
+    "rendered_sheet_inspected": true,
+    "all_49_frames_present": true,
+    "prior_visual_review": "inference/experiment_records/20261127_soup_videorepa_review.json",
+    "existing_review_unchanged": true,
+    "both_running_batch_frozen_protocol_checks": "passed"
+  },
+  "scope": [
+    "Reads only explicitly supplied completed manifest/video, not PC/SA or prompt selection sources.",
+    "Checks video hash,49-frame720x480at8fps, and optional baseline prompt/seed/shared generation settings.",
+    "Writes a fresh artifact directory; does not overwrite existing reviews.",
+    "Image/motion diagnostics are not physical-quality scores; no automatic blinded/pre-PC claim."
+  ],
+  "gpu_generation_change": false,
+  "research_outcome": "No new completed guidance or PC/SA outcome in this tool preparation."
+}

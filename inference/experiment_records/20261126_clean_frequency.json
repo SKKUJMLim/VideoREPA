@@ -1,0 +1,1368 @@
+{
+  "date": "2026-11-26",
+  "status": "complete",
+  "batch": "runs/5b-clean-frequency-20261126",
+  "user_request": "Increase middle/late physical-guidance frequency after replacing rollout with clean estimates",
+  "protocol": {
+    "date": "2026-11-26",
+    "scenes": [
+      {
+        "name": "wheel",
+        "line_1based": 26,
+        "caption": "A wheel steadily rolls across a cement path.",
+        "prompt": "On a smooth cement path, a sturdy wheel begins to roll steadily forward. The camera focuses on the wheel as it turns with rhythmic precision, its surface catching the sunlight with each rotation. As the wheel moves across the path, it creates a soft rolling sound, the motion smooth and uninterrupted by the slight unevenness of the concrete. The scene captures the simplicity of the wheel\u2019s progress, gliding effortlessly along the surface as it continues its journey.",
+        "retained_manifest": "/home/jm.lim/VideoREPA/runs/5b-variant-validation-20261125/scene_01/baseline/manifest.json",
+        "retained_video_sha256": "42cddba2b202ef82d63e5026233393b6c3326791a466695aa1bf56dcd4d5cc6e"
+      },
+      {
+        "name": "hammer",
+        "line_1based": 111,
+        "caption": "Heavy hammer hits the nail into the wood plank.",
+        "prompt": "The video shows a close-up of a thick wooden plank with the head of a steel nail partially embedded. A heavy claw hammer head enters the frame, swings down with force, and strikes the nail head squarely. The impact creates a loud, sharp 'thwack' sound, driving the nail significantly deeper into the wood plank.",
+        "retained_manifest": "/home/jm.lim/VideoREPA/runs/5b-pc-energy-20261125/scene_06/baseline/manifest.json",
+        "retained_video_sha256": "45f25b09cd6f9abc8c5e6bb4f71b46a0cb38063503d27f10f78bf7e9149169aa"
+      }
+    ],
+    "variants": [
+      "baseline",
+      "rollout_2",
+      "clean_2",
+      "clean_5"
+    ],
+    "schedules": {
+      "clean_2": [
+        30,
+        40
+      ],
+      "clean_5": [
+        25,
+        30,
+        35,
+        40,
+        45
+      ]
+    },
+    "physical_gpu": 0,
+    "seed": 42,
+    "source_hashes": {
+      "inference/clean_jepa_guidance.py": "ae556cb7436305218ead2319d34a5eb441960f38824e9b4b67e55a4762802da1",
+      "inference/jepa_spectral_guidance.py": "768be0ebd8c1acc8506dd6d337aa5e5be6d4c6f03a26363325c3ba9e0e86168f",
+      "inference/cogvideo_rollout_guidance.py": "4dd584d2403822f114d2abb04acae158f24cb44835839ce10cd46508c0c2b267",
+      "inference/cogvideox_baseline.py": "3828fcd9d743fa8009c68b8f7406e49c78e516d71f2cb2e309d1c1dcc4101ac1",
+      "inference/scripts/run_clean_jepa_video.py": "eeab8c9bd0e65309f2e1cc512728ec4d6ed57f9a7e211dc9c60f4fc4fc9717e6",
+      "inference/scripts/run_clean_jepa_frequency.py": "e09ff6c4698a6b0adc47137e988678501b2c450ea3949498bf0bba380aac9cba",
+      "inference/scripts/run_jepa_pc_intervention.py": "0032d125f9316f5688fa36677d0b304fd5281cad60f037afda40838dceb8a6ab",
+      "inference/scripts/study_jepa_spectrum.py": "006c0763431510a28eeef99895a47f3452b6da851a7165d7b894ce37800ca799",
+      "finetune/diffusers/src/diffusers/pipelines/cogvideo/pipeline_cogvideox.py": "561c52325c5bae68222d465d8b3dc68aabe224c12c48515e1ad7d3257702c3f1",
+      "finetune/diffusers/src/diffusers/schedulers/scheduling_dpm_cogvideox.py": "d82d8c54c11341f5c8b60c4ce1919f1a53b2e4b199f881fecea096c28c5544dd"
+    },
+    "file_hashes": {
+      "baseline_config.json": "e626e17f6abb421a33d9093a7f1f6b15621e9ccdc6f61a8c018505cd3a9d117b",
+      "clean_2.json": "d8aecdb2b67c5422f282b55007b362afb26af5414e463b9ce348d4127e45b811",
+      "clean_5.json": "840e717b6b39fd663709381aa1f3fea6e7b0f3f1451d09103372f3473f6a44aa",
+      "audit.json": "bdbf10ec037700234c6f04e2b9c375a60b8c4f5b57b30457476390a070ff4c9c"
+    },
+    "analysis_protocol": {
+      "pc_revision": "2b908dfc044350a1441efc785235c0dc110f14e1"
+    },
+    "primary_batch": "/home/jm.lim/VideoREPA/runs/5b-pc-guidance-20261125",
+    "objective": "E=-sum log non-null singular values of globally pooled frozen V-JEPA2 input Jacobian; full 1024 rows, 1023 non-null dimensions",
+    "primary_endpoint": "Paired final PC change from baseline and clean_5 minus clean_2; SA and visible action/quality checked separately",
+    "optimizer": "Same +/-3% RMS noisy-latent CFG-residual candidates and 0.001 relative acceptance threshold; only evaluation changes to one-call clean prediction at next timestep",
+    "audit": "Five no-update auxiliary predictions must exactly match subsequent main DPM clean predictions; final MP4 must equal retained wheel baseline",
+    "compute": "Different schedules have different budgets. Measure time per call and total wall time; do not claim matched-compute superiority.",
+    "limitations": [
+      "Two previously seen development prompts; one seed each",
+      "Clean-estimate energy descent does not imply final-video energy descent",
+      "Direction is CFG residual, not a physical-energy gradient",
+      "No PC used to select updates or settings",
+      "No spectral approximation: all 1024 Jacobian rows and 1023 non-null singular values",
+      "Frequency and covered timestep range change together: 5-call schedule adds steps25,35,45"
+    ]
+  },
+  "tests": "15 relevant tests passed, including explicit GPU0 BF16/native DPM scalar arithmetic regression",
+  "outputs_planned": [
+    "Four new guided videos, two retained baselines and two retained rollout videos",
+    "Two four-way comparison videos",
+    "PC/SA/runtime chart",
+    "Per-candidate full spectral energies and actual accepted steps",
+    "GPU no-update baseline SHA parity and per-update next-prediction parity"
+  ],
+  "preflight_correction": {
+    "status": "diagnosed_before_guided_generation",
+    "cause": "Moving native FP64 CPU alpha scalar to CUDA changes BF16 multiplication rounding; reproduced max absolute clean-estimate error 0.0078125-0.03125 on GPU0. Main timestep indexing was correct.",
+    "fix": "Preserve alpha device and exact native DPM arithmetic; added GPU BF16 regression test. All 15 relevant tests passed.",
+    "failed_run": "runs/5b-clean-frequency-20261126-preflight-failed-01",
+    "new_run": "runs/5b-clean-frequency-20261126"
+  },
+  "timing_caveat": "Retained rollout times were measured on an earlier shared-GPU session. No precise causal speedup ratio from those historical times. New clean_2/clean_5 totals and per-call costs are measured directly.",
+  "gpu_no_update_audit": {
+    "status": "passed",
+    "exact_baseline_video_match": true,
+    "video_sha256": "42cddba2b202ef82d63e5026233393b6c3326791a466695aa1bf56dcd4d5cc6e",
+    "next_prediction_checks": [
+      {
+        "kind": "next_prediction_verification",
+        "step_index": 26,
+        "status": "verified",
+        "exact_clean_prediction_match": true,
+        "expected": "9446ce82ffedd2524ed914d12176d30a5b1bb590221a84accbd8d48258fdc8ad",
+        "actual": "9446ce82ffedd2524ed914d12176d30a5b1bb590221a84accbd8d48258fdc8ad"
+      },
+      {
+        "kind": "next_prediction_verification",
+        "step_index": 31,
+        "status": "verified",
+        "exact_clean_prediction_match": true,
+        "expected": "c54925d5f9fcaed5fc423f4765ed72f843991de9ec36bcc5d4f8be1826dad39b",
+        "actual": "c54925d5f9fcaed5fc423f4765ed72f843991de9ec36bcc5d4f8be1826dad39b"
+      },
+      {
+        "kind": "next_prediction_verification",
+        "step_index": 36,
+        "status": "verified",
+        "exact_clean_prediction_match": true,
+        "expected": "12597b76dc05f3b9915b38e304ab070fb0b4c4e5ea2c6ff255f89c93fc288de8",
+        "actual": "12597b76dc05f3b9915b38e304ab070fb0b4c4e5ea2c6ff255f89c93fc288de8"
+      },
+      {
+        "kind": "next_prediction_verification",
+        "step_index": 41,
+        "status": "verified",
+        "exact_clean_prediction_match": true,
+        "expected": "d696d57df45ab1a4e98697d098bed73b7660aa81cdcb897da4f9b4dea6a70bdd",
+        "actual": "d696d57df45ab1a4e98697d098bed73b7660aa81cdcb897da4f9b4dea6a70bdd"
+      },
+      {
+        "kind": "next_prediction_verification",
+        "step_index": 46,
+        "status": "verified",
+        "exact_clean_prediction_match": true,
+        "expected": "20d5cf345824edfab2720a763114bd423b3dfcb5e28aaa5e62b7db839efa36dd",
+        "actual": "20d5cf345824edfab2720a763114bd423b3dfcb5e28aaa5e62b7db839efa36dd"
+      }
+    ],
+    "generation_seconds": 313.42384745785967
+  },
+  "completed_utc": "2026-11-26T04:34:56.208809+00:00",
+  "results": {
+    "state": "complete",
+    "n": 2,
+    "results": [
+      {
+        "scene": "wheel",
+        "line_1based": 26,
+        "conditions": [
+          {
+            "variant": "baseline",
+            "pc": 0.1328125,
+            "sa": 0.9453125,
+            "video": "/home/jm.lim/VideoREPA/runs/5b-variant-validation-20261125/scene_01/baseline/prompt_000_seed_42.mp4",
+            "sha256": "42cddba2b202ef82d63e5026233393b6c3326791a466695aa1bf56dcd4d5cc6e",
+            "generation_seconds": 364.9596528769471,
+            "peak_allocated_gib": 13.049547672271729,
+            "mean_frame_difference": 7.977463245391846,
+            "pixel_mae_from_baseline": 0.0,
+            "delta_pc": 0.0,
+            "delta_sa": 0.0
+          },
+          {
+            "variant": "rollout_2",
+            "pc": 0.1640625,
+            "sa": 0.94140625,
+            "video": "/home/jm.lim/VideoREPA/runs/5b-pc-guidance-20261125/scene_02/jepa_steps30_40/prompt_000_seed_42.mp4",
+            "sha256": "71bb7d388f7eda17ec26cf0343149fd95280d23877eab6fc2896a476e64c7147",
+            "generation_seconds": 1715.0928562178742,
+            "peak_allocated_gib": 14.65274429321289,
+            "mean_frame_difference": 7.771399974822998,
+            "pixel_mae_from_baseline": 3.0447640419006348,
+            "scheduled_calls": 2,
+            "accepted_updates": 2,
+            "updates": [
+              {
+                "kind": "update",
+                "step_index": 30,
+                "timestep": 399,
+                "status": "applied",
+                "energy_before": -1018.7343905264803,
+                "energy_after": -1058.5716673821819,
+                "score_before": 1018.7343905264803,
+                "score_after": 1058.5716673821819,
+                "nominal": {
+                  "energy": -1018.7343905264803,
+                  "score": 1018.7343905264803,
+                  "final_latent_sha256": "eb4e3e06cf4258e83bfd6585c7afeee673db6395b6d54e9738caae9eda2033dc",
+                  "energy_call": 0,
+                  "energy_seconds": 171.41602762788534,
+                  "cache_hit": false
+                },
+                "attempts": [
+                  {
+                    "sign": 1,
+                    "energy": -1058.5716673821819,
+                    "score": 1058.5716673821819,
+                    "final_latent_sha256": "799394ebb4c3db693db3a319cf9e972f986fff81a547782c72f513526a11602e",
+                    "energy_call": 1,
+                    "energy_seconds": 139.15894911903888,
+                    "cache_hit": false,
+                    "relative_update_rms": 0.030154967680573463
+                  },
+                  {
+                    "sign": -1,
+                    "energy": -1020.1508488969678,
+                    "score": 1020.1508488969678,
+                    "final_latent_sha256": "7009f7a3734ac513f9bc50d698dc2115b15951a42a0085c7a745215d903bec7d",
+                    "energy_call": 2,
+                    "energy_seconds": 139.69468034897,
+                    "cache_hit": false,
+                    "relative_update_rms": 0.030156901106238365
+                  }
+                ],
+                "selected_sign": 1,
+                "relative_update_rms": 0.030154967680573463,
+                "proposal": "Normalized epsilon CFG residual; both signs tested with full spectral energy",
+                "optimizer": "Bounded derivative-free bidirectional search; not exact gradient or TITAN reproduction",
+                "energy_direction": "Minimize negative non-null log singular-value sum",
+                "remaining_rollout_steps": 19,
+                "seconds": 870.8716242150404
+              },
+              {
+                "kind": "update",
+                "step_index": 40,
+                "timestep": 199,
+                "status": "applied",
+                "energy_before": -1058.5716673821819,
+                "energy_after": -1086.1271794477695,
+                "score_before": 1058.5716673821819,
+                "score_after": 1086.1271794477695,
+                "nominal": {
+                  "energy": -1058.5716673821819,
+                  "score": 1058.5716673821819,
+                  "final_latent_sha256": "799394ebb4c3db693db3a319cf9e972f986fff81a547782c72f513526a11602e",
+                  "energy_call": 1,
+                  "energy_seconds": 139.15894911903888,
+                  "cache_hit": true
+                },
+                "attempts": [
+                  {
+                    "sign": 1,
+                    "energy": -1086.1271794477695,
+                    "score": 1086.1271794477695,
+                    "final_latent_sha256": "3d6a5a2feb40fdbc79319da2ba2d9ceff40073318b67d69a6321e213b8b1279d",
+                    "energy_call": 3,
+                    "energy_seconds": 136.6451306680683,
+                    "cache_hit": false,
+                    "relative_update_rms": 0.03004673309624195
+                  },
+                  {
+                    "sign": -1,
+                    "energy": -1064.4901435664183,
+                    "score": 1064.4901435664183,
+                    "final_latent_sha256": "2dee5789e2d5f60a5b0f647f9bef0ad77cbb25e982bedce74e8e50527a92d2b5",
+                    "energy_call": 4,
+                    "energy_seconds": 137.39133203681558,
+                    "cache_hit": false,
+                    "relative_update_rms": 0.030048388987779617
+                  }
+                ],
+                "selected_sign": 1,
+                "relative_update_rms": 0.03004673309624195,
+                "proposal": "Normalized epsilon CFG residual; both signs tested with full spectral energy",
+                "optimizer": "Bounded derivative-free bidirectional search; not exact gradient or TITAN reproduction",
+                "energy_direction": "Minimize negative non-null log singular-value sum",
+                "remaining_rollout_steps": 9,
+                "seconds": 440.6441033061128
+              }
+            ],
+            "delta_pc": 0.03125,
+            "delta_sa": -0.00390625
+          },
+          {
+            "variant": "clean_2",
+            "pc": 0.1640625,
+            "sa": 0.93359375,
+            "video": "/home/jm.lim/VideoREPA/runs/5b-clean-frequency-20261126/scene_01/clean_2/prompt_000_seed_42.mp4",
+            "sha256": "d55e474dc557d720817b4e6d8b69e707c5169caa32fcfe4d0755fe8fb49d7a81",
+            "generation_seconds": 1249.369548530085,
+            "peak_allocated_gib": 14.634260177612305,
+            "mean_frame_difference": 7.9055399894714355,
+            "pixel_mae_from_baseline": 2.0280280113220215,
+            "scheduled_calls": 2,
+            "accepted_updates": 1,
+            "updates": [
+              {
+                "kind": "update",
+                "step_index": 30,
+                "timestep": 399,
+                "estimate_timestep": 379,
+                "status": "rejected_all_candidates",
+                "energy_before": -1220.2921090222767,
+                "energy_after": -1220.2921090222767,
+                "nominal": {
+                  "energy": -1220.2921090222767,
+                  "score": 1220.2921090222767,
+                  "clean_prediction_sha256": "c54925d5f9fcaed5fc423f4765ed72f843991de9ec36bcc5d4f8be1826dad39b",
+                  "energy_call": 0,
+                  "energy_seconds": 148.96042061713524,
+                  "evaluation_seconds": 167.63078811089508
+                },
+                "attempts": [
+                  {
+                    "sign": 1,
+                    "energy": -1210.2827315298073,
+                    "score": 1210.2827315298073,
+                    "clean_prediction_sha256": "210dccb1a155d1e96502cadcaa69db41d91b80deed9fa4ec04661fc2058fe75e",
+                    "energy_call": 1,
+                    "energy_seconds": 142.76980835408904,
+                    "evaluation_seconds": 166.00673268199898,
+                    "relative_update_rms": 0.030154967680573463
+                  },
+                  {
+                    "sign": -1,
+                    "energy": -1086.2314732118075,
+                    "score": 1086.2314732118075,
+                    "clean_prediction_sha256": "cf6e24d86ec0d327b6745904dbf68bd469c6d1251155a58bda8174a2ffdfb915",
+                    "energy_call": 2,
+                    "energy_seconds": 140.25943362200633,
+                    "evaluation_seconds": 159.8332445709966,
+                    "relative_update_rms": 0.030156901106238365
+                  }
+                ],
+                "selected_sign": null,
+                "relative_update_rms": 0.0,
+                "proposal": "Same normalized main epsilon CFG residual and noisy-latent RMS as rollout pilot",
+                "auxiliary_denoiser_calls": 3,
+                "rollout_steps": 0,
+                "main_history_unchanged": true,
+                "energy_scope": "Current clean estimate only; no guarantee of lower final-video energy",
+                "seconds": 493.4946124239359
+              },
+              {
+                "kind": "update",
+                "step_index": 40,
+                "timestep": 199,
+                "estimate_timestep": 179,
+                "status": "applied",
+                "energy_before": -1030.1815004288535,
+                "energy_after": -1105.9354144376937,
+                "nominal": {
+                  "energy": -1030.1815004288535,
+                  "score": 1030.1815004288535,
+                  "clean_prediction_sha256": "d696d57df45ab1a4e98697d098bed73b7660aa81cdcb897da4f9b4dea6a70bdd",
+                  "energy_call": 3,
+                  "energy_seconds": 137.34378646011464,
+                  "evaluation_seconds": 155.59248333307914
+                },
+                "attempts": [
+                  {
+                    "sign": 1,
+                    "energy": -1105.9354144376937,
+                    "score": 1105.9354144376937,
+                    "clean_prediction_sha256": "c0eb3f667961c7c2a4841e1f90aadc9413810c9cb77f4ea5e1aa20667068c13e",
+                    "energy_call": 4,
+                    "energy_seconds": 137.28241446008906,
+                    "evaluation_seconds": 154.74529312783852,
+                    "relative_update_rms": 0.030070574954152107
+                  },
+                  {
+                    "sign": -1,
+                    "energy": -1032.025124733172,
+                    "score": 1032.025124733172,
+                    "clean_prediction_sha256": "9faa5761f81af6b98dfa0cbd6eb853c7dbf0a4c20e49e29bd10ce376c3f8fe02",
+                    "energy_call": 5,
+                    "energy_seconds": 136.36199446301907,
+                    "evaluation_seconds": 153.0661724540405,
+                    "relative_update_rms": 0.03007393330335617
+                  }
+                ],
+                "selected_sign": 1,
+                "relative_update_rms": 0.030070574954152107,
+                "proposal": "Same normalized main epsilon CFG residual and noisy-latent RMS as rollout pilot",
+                "auxiliary_denoiser_calls": 3,
+                "rollout_steps": 0,
+                "main_history_unchanged": true,
+                "energy_scope": "Current clean estimate only; no guarantee of lower final-video energy",
+                "seconds": 463.4157346910797
+              }
+            ],
+            "next_prediction_parity_passed": true,
+            "energy_evaluations": 6,
+            "guidance_seconds": 956.9103471150156,
+            "rollout_steps": 0,
+            "delta_pc": 0.03125,
+            "delta_sa": -0.01171875
+          },
+          {
+            "variant": "clean_5",
+            "pc": 0.1474609375,
+            "sa": 0.94140625,
+            "video": "/home/jm.lim/VideoREPA/runs/5b-clean-frequency-20261126/scene_01/clean_5/prompt_000_seed_42.mp4",
+            "sha256": "acae1bdde4418dc3ad6993c2adc48b6ea76b9ad052bf382a2bd8f574d2d51e37",
+            "generation_seconds": 2644.455904595088,
+            "peak_allocated_gib": 14.635671138763428,
+            "mean_frame_difference": 7.8107008934021,
+            "pixel_mae_from_baseline": 2.392122983932495,
+            "scheduled_calls": 5,
+            "accepted_updates": 2,
+            "updates": [
+              {
+                "kind": "update",
+                "step_index": 25,
+                "timestep": 499,
+                "estimate_timestep": 479,
+                "status": "rejected_all_candidates",
+                "energy_before": -1326.537845403381,
+                "energy_after": -1326.537845403381,
+                "nominal": {
+                  "energy": -1326.537845403381,
+                  "score": 1326.537845403381,
+                  "clean_prediction_sha256": "9446ce82ffedd2524ed914d12176d30a5b1bb590221a84accbd8d48258fdc8ad",
+                  "energy_call": 0,
+                  "energy_seconds": 141.0010402968619,
+                  "evaluation_seconds": 158.52906737290323
+                },
+                "attempts": [
+                  {
+                    "sign": 1,
+                    "energy": -1248.3516281586185,
+                    "score": 1248.3516281586185,
+                    "clean_prediction_sha256": "a39045bf57352a802410d27b792dd18cb84c4292103103178f857b007feb997b",
+                    "energy_call": 1,
+                    "energy_seconds": 139.00208072806709,
+                    "evaluation_seconds": 159.3334605549462,
+                    "relative_update_rms": 0.029934197664260864
+                  },
+                  {
+                    "sign": -1,
+                    "energy": -1239.7659989299955,
+                    "score": 1239.7659989299955,
+                    "clean_prediction_sha256": "1944973b6df662898da778a8fbe191e4ece35fee74e2f3dd8e4fcd06ca244180",
+                    "energy_call": 2,
+                    "energy_seconds": 139.11897485586815,
+                    "evaluation_seconds": 159.02201324887574,
+                    "relative_update_rms": 0.029932847246527672
+                  }
+                ],
+                "selected_sign": null,
+                "relative_update_rms": 0.0,
+                "proposal": "Same normalized main epsilon CFG residual and noisy-latent RMS as rollout pilot",
+                "auxiliary_denoiser_calls": 3,
+                "rollout_steps": 0,
+                "main_history_unchanged": true,
+                "energy_scope": "Current clean estimate only; no guarantee of lower final-video energy",
+                "seconds": 476.9019426370505
+              },
+              {
+                "kind": "update",
+                "step_index": 30,
+                "timestep": 399,
+                "estimate_timestep": 379,
+                "status": "rejected_all_candidates",
+                "energy_before": -1220.2921090222767,
+                "energy_after": -1220.2921090222767,
+                "nominal": {
+                  "energy": -1220.2921090222767,
+                  "score": 1220.2921090222767,
+                  "clean_prediction_sha256": "c54925d5f9fcaed5fc423f4765ed72f843991de9ec36bcc5d4f8be1826dad39b",
+                  "energy_call": 3,
+                  "energy_seconds": 138.16455590794794,
+                  "evaluation_seconds": 153.91735109710135
+                },
+                "attempts": [
+                  {
+                    "sign": 1,
+                    "energy": -1210.2827315298073,
+                    "score": 1210.2827315298073,
+                    "clean_prediction_sha256": "210dccb1a155d1e96502cadcaa69db41d91b80deed9fa4ec04661fc2058fe75e",
+                    "energy_call": 4,
+                    "energy_seconds": 139.31406638002954,
+                    "evaluation_seconds": 156.04040348599665,
+                    "relative_update_rms": 0.030154967680573463
+                  },
+                  {
+                    "sign": -1,
+                    "energy": -1086.2314732118075,
+                    "score": 1086.2314732118075,
+                    "clean_prediction_sha256": "cf6e24d86ec0d327b6745904dbf68bd469c6d1251155a58bda8174a2ffdfb915",
+                    "energy_call": 5,
+                    "energy_seconds": 138.82504859101027,
+                    "evaluation_seconds": 155.93572911806405,
+                    "relative_update_rms": 0.030156901106238365
+                  }
+                ],
+                "selected_sign": null,
+                "relative_update_rms": 0.0,
+                "proposal": "Same normalized main epsilon CFG residual and noisy-latent RMS as rollout pilot",
+                "auxiliary_denoiser_calls": 3,
+                "rollout_steps": 0,
+                "main_history_unchanged": true,
+                "energy_scope": "Current clean estimate only; no guarantee of lower final-video energy",
+                "seconds": 465.90302070300095
+              },
+              {
+                "kind": "update",
+                "step_index": 35,
+                "timestep": 299,
+                "estimate_timestep": 279,
+                "status": "applied",
+                "energy_before": -1121.2097720095712,
+                "energy_after": -1128.4638558364907,
+                "nominal": {
+                  "energy": -1121.2097720095712,
+                  "score": 1121.2097720095712,
+                  "clean_prediction_sha256": "12597b76dc05f3b9915b38e304ab070fb0b4c4e5ea2c6ff255f89c93fc288de8",
+                  "energy_call": 6,
+                  "energy_seconds": 137.86961977998726,
+                  "evaluation_seconds": 152.48701835400425
+                },
+                "attempts": [
+                  {
+                    "sign": 1,
+                    "energy": -1128.4638558364907,
+                    "score": 1128.4638558364907,
+                    "clean_prediction_sha256": "529916225c99b3200e193c747276a9eac1c940f56eb61059535908776e03eb3b",
+                    "energy_call": 7,
+                    "energy_seconds": 138.5841173599474,
+                    "evaluation_seconds": 155.34731162595563,
+                    "relative_update_rms": 0.029981466010212898
+                  },
+                  {
+                    "sign": -1,
+                    "energy": -1109.8184180160679,
+                    "score": 1109.8184180160679,
+                    "clean_prediction_sha256": "ee588640cc2b326d63b13550fd0372fc9cd62ea7d4630e8aa03a1f9b0240f963",
+                    "energy_call": 8,
+                    "energy_seconds": 136.6956276060082,
+                    "evaluation_seconds": 156.46245615114458,
+                    "relative_update_rms": 0.029981685802340508
+                  }
+                ],
+                "selected_sign": 1,
+                "relative_update_rms": 0.029981466010212898,
+                "proposal": "Same normalized main epsilon CFG residual and noisy-latent RMS as rollout pilot",
+                "auxiliary_denoiser_calls": 3,
+                "rollout_steps": 0,
+                "main_history_unchanged": true,
+                "energy_scope": "Current clean estimate only; no guarantee of lower final-video energy",
+                "seconds": 464.3095995718613
+              },
+              {
+                "kind": "update",
+                "step_index": 40,
+                "timestep": 199,
+                "estimate_timestep": 179,
+                "status": "applied",
+                "energy_before": -1096.732405339017,
+                "energy_after": -1126.495814844708,
+                "nominal": {
+                  "energy": -1096.732405339017,
+                  "score": 1096.732405339017,
+                  "clean_prediction_sha256": "abaf0f52c142cf4df49866a4e2e883d7e3e6fbbe81f2eb2456a8b05eb5fb105e",
+                  "energy_call": 9,
+                  "energy_seconds": 138.32215163996443,
+                  "evaluation_seconds": 155.30755772208795
+                },
+                "attempts": [
+                  {
+                    "sign": 1,
+                    "energy": -1126.495814844708,
+                    "score": 1126.495814844708,
+                    "clean_prediction_sha256": "502d0c70ac1152150c2cc75b95f9bacd09ff3f7bcb2f283fcd0baab066845247",
+                    "energy_call": 10,
+                    "energy_seconds": 139.71824365109205,
+                    "evaluation_seconds": 156.34788058605045,
+                    "relative_update_rms": 0.029998913407325745
+                  },
+                  {
+                    "sign": -1,
+                    "energy": -1097.3477517479391,
+                    "score": 1097.3477517479391,
+                    "clean_prediction_sha256": "96e05bd264e543e2d246555dd71a77688691fe1ddf62961200fe1b10881751e4",
+                    "energy_call": 11,
+                    "energy_seconds": 139.08490682393312,
+                    "evaluation_seconds": 156.17236685706303,
+                    "relative_update_rms": 0.03000147081911564
+                  }
+                ],
+                "selected_sign": 1,
+                "relative_update_rms": 0.029998913407325745,
+                "proposal": "Same normalized main epsilon CFG residual and noisy-latent RMS as rollout pilot",
+                "auxiliary_denoiser_calls": 3,
+                "rollout_steps": 0,
+                "main_history_unchanged": true,
+                "energy_scope": "Current clean estimate only; no guarantee of lower final-video energy",
+                "seconds": 467.84022679692134
+              },
+              {
+                "kind": "update",
+                "step_index": 45,
+                "timestep": 99,
+                "estimate_timestep": 79,
+                "status": "rejected_all_candidates",
+                "energy_before": -1124.1205941970557,
+                "energy_after": -1124.1205941970557,
+                "nominal": {
+                  "energy": -1124.1205941970557,
+                  "score": 1124.1205941970557,
+                  "clean_prediction_sha256": "7cbc5d62c847a09dfcbc7eebd6391fb98e9872686d077730ec7324b814f241c9",
+                  "energy_call": 12,
+                  "energy_seconds": 137.9063991738949,
+                  "evaluation_seconds": 152.62852330412716
+                },
+                "attempts": [
+                  {
+                    "sign": 1,
+                    "energy": -1075.0018061058595,
+                    "score": 1075.0018061058595,
+                    "clean_prediction_sha256": "f05f35de3fe2441e4888b3b37d5d71326fa54da4f7514ee3eeccaea052d2dac5",
+                    "energy_call": 13,
+                    "energy_seconds": 139.80052311788313,
+                    "evaluation_seconds": 156.25018943403848,
+                    "relative_update_rms": 0.02992304041981697
+                  },
+                  {
+                    "sign": -1,
+                    "energy": -1056.8326254731996,
+                    "score": 1056.8326254731996,
+                    "clean_prediction_sha256": "798f8a81e99739311dcac7189a8cd6c30e38b24dcc800748125ae8016a60f461",
+                    "energy_call": 14,
+                    "energy_seconds": 134.24357517599128,
+                    "evaluation_seconds": 158.04204735485837,
+                    "relative_update_rms": 0.029921552166342735
+                  }
+                ],
+                "selected_sign": null,
+                "relative_update_rms": 0.0,
+                "proposal": "Same normalized main epsilon CFG residual and noisy-latent RMS as rollout pilot",
+                "auxiliary_denoiser_calls": 3,
+                "rollout_steps": 0,
+                "main_history_unchanged": true,
+                "energy_scope": "Current clean estimate only; no guarantee of lower final-video energy",
+                "seconds": 466.9360800208524
+              }
+            ],
+            "next_prediction_parity_passed": true,
+            "energy_evaluations": 15,
+            "guidance_seconds": 2341.8908697296865,
+            "rollout_steps": 0,
+            "delta_pc": 0.0146484375,
+            "delta_sa": -0.00390625
+          }
+        ],
+        "clean5_minus_clean2_pc": -0.0166015625,
+        "clean5_minus_clean2_sa": 0.0078125,
+        "comparison": "/home/jm.lim/VideoREPA/runs/5b-clean-frequency-20261126/scene_01_comparison.mp4"
+      },
+      {
+        "scene": "hammer",
+        "line_1based": 111,
+        "conditions": [
+          {
+            "variant": "baseline",
+            "pc": 0.02294921875,
+            "sa": 0.75390625,
+            "video": "/home/jm.lim/VideoREPA/runs/5b-pc-guidance-20261125/scene_01/baseline/prompt_000_seed_42.mp4",
+            "sha256": "45f25b09cd6f9abc8c5e6bb4f71b46a0cb38063503d27f10f78bf7e9149169aa",
+            "generation_seconds": 408.99514700309373,
+            "peak_allocated_gib": 13.049547672271729,
+            "mean_frame_difference": 4.833880424499512,
+            "pixel_mae_from_baseline": 0.0,
+            "delta_pc": 0.0,
+            "delta_sa": 0.0
+          },
+          {
+            "variant": "rollout_2",
+            "pc": 0.02294921875,
+            "sa": 0.75390625,
+            "video": "/home/jm.lim/VideoREPA/runs/5b-pc-guidance-20261125/scene_01/jepa_steps30_40/prompt_000_seed_42.mp4",
+            "sha256": "45f25b09cd6f9abc8c5e6bb4f71b46a0cb38063503d27f10f78bf7e9149169aa",
+            "generation_seconds": 1787.0406894921325,
+            "peak_allocated_gib": 14.65274429321289,
+            "mean_frame_difference": 4.833880424499512,
+            "pixel_mae_from_baseline": 0.0,
+            "scheduled_calls": 2,
+            "accepted_updates": 0,
+            "updates": [
+              {
+                "kind": "update",
+                "step_index": 30,
+                "timestep": 399,
+                "status": "rejected_all_candidates",
+                "energy_before": -1343.0245322738351,
+                "energy_after": -1343.0245322738351,
+                "score_before": 1343.0245322738351,
+                "score_after": 1343.0245322738351,
+                "nominal": {
+                  "energy": -1343.0245322738351,
+                  "score": 1343.0245322738351,
+                  "final_latent_sha256": "c41d367634d04fc7c85d3f44c7eee056d71dfb09a1e7fd197751086b99f7de4f",
+                  "energy_call": 0,
+                  "energy_seconds": 175.73474119207822,
+                  "cache_hit": false
+                },
+                "attempts": [
+                  {
+                    "sign": 1,
+                    "energy": -1314.047212412464,
+                    "score": 1314.047212412464,
+                    "final_latent_sha256": "17b8d26bd19c9c313c8f50a8b8a1baeabb2632302e24ad5d587665f1b619dec1",
+                    "energy_call": 1,
+                    "energy_seconds": 141.75558540713973,
+                    "cache_hit": false,
+                    "relative_update_rms": 0.030042463913559914
+                  },
+                  {
+                    "sign": -1,
+                    "energy": -1264.084601939382,
+                    "score": 1264.084601939382,
+                    "final_latent_sha256": "838be493b8549021a0e05213113047f2723702b73fa2b3d70cdc482ce54be135",
+                    "energy_call": 2,
+                    "energy_seconds": 137.63090439490043,
+                    "cache_hit": false,
+                    "relative_update_rms": 0.030043186619877815
+                  }
+                ],
+                "selected_sign": null,
+                "relative_update_rms": 0.0,
+                "proposal": "Normalized epsilon CFG residual; both signs tested with full spectral energy",
+                "optimizer": "Bounded derivative-free bidirectional search; not exact gradient or TITAN reproduction",
+                "energy_direction": "Minimize negative non-null log singular-value sum",
+                "remaining_rollout_steps": 19,
+                "seconds": 904.0466816569678
+              },
+              {
+                "kind": "update",
+                "step_index": 40,
+                "timestep": 199,
+                "status": "rejected_all_candidates",
+                "energy_before": -1343.0245322738351,
+                "energy_after": -1343.0245322738351,
+                "score_before": 1343.0245322738351,
+                "score_after": 1343.0245322738351,
+                "nominal": {
+                  "energy": -1343.0245322738351,
+                  "score": 1343.0245322738351,
+                  "final_latent_sha256": "c41d367634d04fc7c85d3f44c7eee056d71dfb09a1e7fd197751086b99f7de4f",
+                  "energy_call": 0,
+                  "energy_seconds": 175.73474119207822,
+                  "cache_hit": true
+                },
+                "attempts": [
+                  {
+                    "sign": 1,
+                    "energy": -1326.8892188141267,
+                    "score": 1326.8892188141267,
+                    "final_latent_sha256": "be3ca78d944b37cc1a8cb19d275de1c030f05d48476cff888779eb1e30b217de",
+                    "energy_call": 3,
+                    "energy_seconds": 137.08121706405655,
+                    "cache_hit": false,
+                    "relative_update_rms": 0.029710642993450165
+                  },
+                  {
+                    "sign": -1,
+                    "energy": -1311.3692161810905,
+                    "score": 1311.3692161810905,
+                    "final_latent_sha256": "1ad67fe4e5f2bf3ab4aafa3235ba9e0d709dd2c912af1ed4ef4760331d141998",
+                    "energy_call": 4,
+                    "energy_seconds": 139.673782692058,
+                    "cache_hit": false,
+                    "relative_update_rms": 0.02970949374139309
+                  }
+                ],
+                "selected_sign": null,
+                "relative_update_rms": 0.0,
+                "proposal": "Normalized epsilon CFG residual; both signs tested with full spectral energy",
+                "optimizer": "Bounded derivative-free bidirectional search; not exact gradient or TITAN reproduction",
+                "energy_direction": "Minimize negative non-null log singular-value sum",
+                "remaining_rollout_steps": 9,
+                "seconds": 443.5926821799949
+              }
+            ],
+            "delta_pc": 0.0,
+            "delta_sa": 0.0
+          },
+          {
+            "variant": "clean_2",
+            "pc": 0.0203857421875,
+            "sa": 0.73046875,
+            "video": "/home/jm.lim/VideoREPA/runs/5b-clean-frequency-20261126/scene_02/clean_2/prompt_000_seed_42.mp4",
+            "sha256": "75b8cd281de9d0def0b37a17323aed36fa6934e63b1361d4361301d63245f850",
+            "generation_seconds": 1232.6288727808278,
+            "peak_allocated_gib": 14.634260177612305,
+            "mean_frame_difference": 4.873640537261963,
+            "pixel_mae_from_baseline": 1.7579957246780396,
+            "scheduled_calls": 2,
+            "accepted_updates": 1,
+            "updates": [
+              {
+                "kind": "update",
+                "step_index": 30,
+                "timestep": 399,
+                "estimate_timestep": 379,
+                "status": "rejected_all_candidates",
+                "energy_before": -1262.498925314858,
+                "energy_after": -1262.498925314858,
+                "nominal": {
+                  "energy": -1262.498925314858,
+                  "score": 1262.498925314858,
+                  "clean_prediction_sha256": "d1da5921348ab8750fa1499401679e9de816c51c9b577fae6b230f61423493f0",
+                  "energy_call": 0,
+                  "energy_seconds": 139.81438655219972,
+                  "evaluation_seconds": 157.2295785320457
+                },
+                "attempts": [
+                  {
+                    "sign": 1,
+                    "energy": -1218.004596751468,
+                    "score": 1218.004596751468,
+                    "clean_prediction_sha256": "51d50a1bc89a9f00c4955ea455140577fdcadbd725e6d3869940c9f1de66b19e",
+                    "energy_call": 1,
+                    "energy_seconds": 139.82528548385017,
+                    "evaluation_seconds": 160.03571118111722,
+                    "relative_update_rms": 0.030042463913559914
+                  },
+                  {
+                    "sign": -1,
+                    "energy": -1228.1608541330206,
+                    "score": 1228.1608541330206,
+                    "clean_prediction_sha256": "b539f1aefa0679d223cfffc6ed46af586f0f4ec5241e50d50ee6ecdb2999de99",
+                    "energy_call": 2,
+                    "energy_seconds": 138.22808015579358,
+                    "evaluation_seconds": 156.64338876819238,
+                    "relative_update_rms": 0.030043186619877815
+                  }
+                ],
+                "selected_sign": null,
+                "relative_update_rms": 0.0,
+                "proposal": "Same normalized main epsilon CFG residual and noisy-latent RMS as rollout pilot",
+                "auxiliary_denoiser_calls": 3,
+                "rollout_steps": 0,
+                "main_history_unchanged": true,
+                "energy_scope": "Current clean estimate only; no guarantee of lower final-video energy",
+                "seconds": 473.9254808269907
+              },
+              {
+                "kind": "update",
+                "step_index": 40,
+                "timestep": 199,
+                "estimate_timestep": 179,
+                "status": "applied",
+                "energy_before": -1236.7996545214742,
+                "energy_after": -1296.8556949834908,
+                "nominal": {
+                  "energy": -1236.7996545214742,
+                  "score": 1236.7996545214742,
+                  "clean_prediction_sha256": "37e926db527a3465a2cc526a17f64662df9d5db8e476009c3cb2b4104b88843f",
+                  "energy_call": 3,
+                  "energy_seconds": 139.48607611702755,
+                  "evaluation_seconds": 155.62075195694342
+                },
+                "attempts": [
+                  {
+                    "sign": 1,
+                    "energy": -1248.9265235239945,
+                    "score": 1248.9265235239945,
+                    "clean_prediction_sha256": "c80c14c6caabd95cab67c184b31788390c41ff6e0a00986a9f2996f153248a73",
+                    "energy_call": 4,
+                    "energy_seconds": 137.37523577315733,
+                    "evaluation_seconds": 158.4163930460345,
+                    "relative_update_rms": 0.029710642993450165
+                  },
+                  {
+                    "sign": -1,
+                    "energy": -1296.8556949834908,
+                    "score": 1296.8556949834908,
+                    "clean_prediction_sha256": "b89e9248c4acc08b791cc02d554c1bc2d0b3a503cb6a42696b78770f21b2e8e9",
+                    "energy_call": 5,
+                    "energy_seconds": 134.39282470499165,
+                    "evaluation_seconds": 155.07699120999314,
+                    "relative_update_rms": 0.02970949374139309
+                  }
+                ],
+                "selected_sign": -1,
+                "relative_update_rms": 0.02970949374139309,
+                "proposal": "Same normalized main epsilon CFG residual and noisy-latent RMS as rollout pilot",
+                "auxiliary_denoiser_calls": 3,
+                "rollout_steps": 0,
+                "main_history_unchanged": true,
+                "energy_scope": "Current clean estimate only; no guarantee of lower final-video energy",
+                "seconds": 469.1275052309502
+              }
+            ],
+            "next_prediction_parity_passed": true,
+            "energy_evaluations": 6,
+            "guidance_seconds": 943.0529860579409,
+            "rollout_steps": 0,
+            "delta_pc": -0.0025634765625,
+            "delta_sa": -0.0234375
+          },
+          {
+            "variant": "clean_5",
+            "pc": 0.033203125,
+            "sa": 0.75390625,
+            "video": "/home/jm.lim/VideoREPA/runs/5b-clean-frequency-20261126/scene_02/clean_5/prompt_000_seed_42.mp4",
+            "sha256": "90fdd7ecfb3f6a5c6bc00444d682ea95a7063cd2726deba6a498a2d6f0f04253",
+            "generation_seconds": 2628.3060919509735,
+            "peak_allocated_gib": 14.635671138763428,
+            "mean_frame_difference": 4.973140239715576,
+            "pixel_mae_from_baseline": 2.5674521923065186,
+            "scheduled_calls": 5,
+            "accepted_updates": 3,
+            "updates": [
+              {
+                "kind": "update",
+                "step_index": 25,
+                "timestep": 499,
+                "estimate_timestep": 479,
+                "status": "applied",
+                "energy_before": -1242.7374230018997,
+                "energy_after": -1250.3441266974025,
+                "nominal": {
+                  "energy": -1242.7374230018997,
+                  "score": 1242.7374230018997,
+                  "clean_prediction_sha256": "56d94ad5cb013a69546fc9c01909e666ab65487a882a11f8a1d4daaf6053fbbb",
+                  "energy_call": 0,
+                  "energy_seconds": 139.39427421498112,
+                  "evaluation_seconds": 156.92028268892318
+                },
+                "attempts": [
+                  {
+                    "sign": 1,
+                    "energy": -1239.7178052257877,
+                    "score": 1239.7178052257877,
+                    "clean_prediction_sha256": "1615662228754189bff0baba2562c25909f77e400425cc6b2826bddb3fbfa4c2",
+                    "energy_call": 1,
+                    "energy_seconds": 139.5553548319731,
+                    "evaluation_seconds": 159.58484605397098,
+                    "relative_update_rms": 0.029806723818182945
+                  },
+                  {
+                    "sign": -1,
+                    "energy": -1250.3441266974025,
+                    "score": 1250.3441266974025,
+                    "clean_prediction_sha256": "0047575ce65900f8ffb65516ceb60fb99ccc56da24a278076f47844b65fab702",
+                    "energy_call": 2,
+                    "energy_seconds": 137.55542151001282,
+                    "evaluation_seconds": 157.0803794078529,
+                    "relative_update_rms": 0.029802201315760612
+                  }
+                ],
+                "selected_sign": -1,
+                "relative_update_rms": 0.029802201315760612,
+                "proposal": "Same normalized main epsilon CFG residual and noisy-latent RMS as rollout pilot",
+                "auxiliary_denoiser_calls": 3,
+                "rollout_steps": 0,
+                "main_history_unchanged": true,
+                "energy_scope": "Current clean estimate only; no guarantee of lower final-video energy",
+                "seconds": 473.6028048580047
+              },
+              {
+                "kind": "update",
+                "step_index": 30,
+                "timestep": 399,
+                "estimate_timestep": 379,
+                "status": "rejected_all_candidates",
+                "energy_before": -1205.0008580255803,
+                "energy_after": -1205.0008580255803,
+                "nominal": {
+                  "energy": -1205.0008580255803,
+                  "score": 1205.0008580255803,
+                  "clean_prediction_sha256": "dd3c455f20f6324f4f17950145f72358346f499794915584ed57ba8d2631d18a",
+                  "energy_call": 3,
+                  "energy_seconds": 137.1555592280347,
+                  "evaluation_seconds": 152.36998894205317
+                },
+                "attempts": [
+                  {
+                    "sign": 1,
+                    "energy": -1161.1174726748916,
+                    "score": 1161.1174726748916,
+                    "clean_prediction_sha256": "6174ea6f954228839ef96e9e3a88eafbef433f9678976e81e50c74cf45c59c21",
+                    "energy_call": 4,
+                    "energy_seconds": 139.40870956610888,
+                    "evaluation_seconds": 156.29016389814205,
+                    "relative_update_rms": 0.030271029099822044
+                  },
+                  {
+                    "sign": -1,
+                    "energy": -1191.7721509418006,
+                    "score": 1191.7721509418006,
+                    "clean_prediction_sha256": "6a4223e71a185bfb9235031483846157c812cc240e871f85f30b1ae011ee9f5f",
+                    "energy_call": 5,
+                    "energy_seconds": 139.59258129703812,
+                    "evaluation_seconds": 160.4589137211442,
+                    "relative_update_rms": 0.030272096395492554
+                  }
+                ],
+                "selected_sign": null,
+                "relative_update_rms": 0.0,
+                "proposal": "Same normalized main epsilon CFG residual and noisy-latent RMS as rollout pilot",
+                "auxiliary_denoiser_calls": 3,
+                "rollout_steps": 0,
+                "main_history_unchanged": true,
+                "energy_scope": "Current clean estimate only; no guarantee of lower final-video energy",
+                "seconds": 469.12927539413795
+              },
+              {
+                "kind": "update",
+                "step_index": 35,
+                "timestep": 299,
+                "estimate_timestep": 279,
+                "status": "applied",
+                "energy_before": -1252.2479249368978,
+                "energy_after": -1253.6056652130944,
+                "nominal": {
+                  "energy": -1252.2479249368978,
+                  "score": 1252.2479249368978,
+                  "clean_prediction_sha256": "312b8ef3802653d7574c6976c82d07f918efdcb6949d374eb9c759ac9c270f0b",
+                  "energy_call": 6,
+                  "energy_seconds": 137.19660393497907,
+                  "evaluation_seconds": 152.34955765400082
+                },
+                "attempts": [
+                  {
+                    "sign": 1,
+                    "energy": -1253.6056652130944,
+                    "score": 1253.6056652130944,
+                    "clean_prediction_sha256": "b98a5d7a4caf752b8681f016932142ac6ab560e0fd86fe5cb43b34e9ed64c834",
+                    "energy_call": 7,
+                    "energy_seconds": 137.10931647010148,
+                    "evaluation_seconds": 153.4969431660138,
+                    "relative_update_rms": 0.02991834096610546
+                  },
+                  {
+                    "sign": -1,
+                    "energy": -1236.3394717524034,
+                    "score": 1236.3394717524034,
+                    "clean_prediction_sha256": "77efe8aa4831441659c14f990f13fb042d8996570f9ee36faa663245bcbd72bd",
+                    "energy_call": 8,
+                    "energy_seconds": 136.93116523092613,
+                    "evaluation_seconds": 153.14481007610448,
+                    "relative_update_rms": 0.029918896034359932
+                  }
+                ],
+                "selected_sign": 1,
+                "relative_update_rms": 0.02991834096610546,
+                "proposal": "Same normalized main epsilon CFG residual and noisy-latent RMS as rollout pilot",
+                "auxiliary_denoiser_calls": 3,
+                "rollout_steps": 0,
+                "main_history_unchanged": true,
+                "energy_scope": "Current clean estimate only; no guarantee of lower final-video energy",
+                "seconds": 459.0027077330742
+              },
+              {
+                "kind": "update",
+                "step_index": 40,
+                "timestep": 199,
+                "estimate_timestep": 179,
+                "status": "applied",
+                "energy_before": -1245.0594173096865,
+                "energy_after": -1248.7391610418183,
+                "nominal": {
+                  "energy": -1245.0594173096865,
+                  "score": 1245.0594173096865,
+                  "clean_prediction_sha256": "79e364de7b54043b436318cb2f9b264186314b231c4e5b1619388b70e053d2ca",
+                  "energy_call": 9,
+                  "energy_seconds": 137.8434318820946,
+                  "evaluation_seconds": 152.62804135098122
+                },
+                "attempts": [
+                  {
+                    "sign": 1,
+                    "energy": -1248.7391610418183,
+                    "score": 1248.7391610418183,
+                    "clean_prediction_sha256": "1700e41f3c01573bc18653a4b4b0967a484dc2c4c82108564efa8071aab7356c",
+                    "energy_call": 10,
+                    "energy_seconds": 137.81924629490823,
+                    "evaluation_seconds": 154.56284022098407,
+                    "relative_update_rms": 0.03006182424724102
+                  },
+                  {
+                    "sign": -1,
+                    "energy": -1221.787173865109,
+                    "score": 1221.787173865109,
+                    "clean_prediction_sha256": "ab2fa2d7b178c56c3ebda36b8a9210a0f41f5826034a39de9e5462ddc168abb3",
+                    "energy_call": 11,
+                    "energy_seconds": 137.88108165422454,
+                    "evaluation_seconds": 154.3142853290774,
+                    "relative_update_rms": 0.030062587931752205
+                  }
+                ],
+                "selected_sign": 1,
+                "relative_update_rms": 0.03006182424724102,
+                "proposal": "Same normalized main epsilon CFG residual and noisy-latent RMS as rollout pilot",
+                "auxiliary_denoiser_calls": 3,
+                "rollout_steps": 0,
+                "main_history_unchanged": true,
+                "energy_scope": "Current clean estimate only; no guarantee of lower final-video energy",
+                "seconds": 461.51485972106457
+              },
+              {
+                "kind": "update",
+                "step_index": 45,
+                "timestep": 99,
+                "estimate_timestep": 79,
+                "status": "rejected_all_candidates",
+                "energy_before": -1298.8947557135416,
+                "energy_after": -1298.8947557135416,
+                "nominal": {
+                  "energy": -1298.8947557135416,
+                  "score": 1298.8947557135416,
+                  "clean_prediction_sha256": "0f14f510e831ffd447b7ddd3d1fcf6c1a824863dd9ee09714a6f4aa8ea768525",
+                  "energy_call": 12,
+                  "energy_seconds": 138.41914132190868,
+                  "evaluation_seconds": 153.3542723620776
+                },
+                "attempts": [
+                  {
+                    "sign": 1,
+                    "energy": -1279.8069683813394,
+                    "score": 1279.8069683813394,
+                    "clean_prediction_sha256": "a710b61ae19fcf0464e136e49448fb8b674a6e0321406c9746bdbd81d673cf16",
+                    "energy_call": 13,
+                    "energy_seconds": 138.16133717191406,
+                    "evaluation_seconds": 156.74487947695889,
+                    "relative_update_rms": 0.030087046325206757
+                  },
+                  {
+                    "sign": -1,
+                    "energy": -1291.10533875913,
+                    "score": 1291.10533875913,
+                    "clean_prediction_sha256": "148a27547080b2458c31deb730bbfd20554b24f5c0d2214423743d508bebb0e3",
+                    "energy_call": 14,
+                    "energy_seconds": 138.01476547284983,
+                    "evaluation_seconds": 155.0339183639735,
+                    "relative_update_rms": 0.030086224898695946
+                  }
+                ],
+                "selected_sign": null,
+                "relative_update_rms": 0.0,
+                "proposal": "Same normalized main epsilon CFG residual and noisy-latent RMS as rollout pilot",
+                "auxiliary_denoiser_calls": 3,
+                "rollout_steps": 0,
+                "main_history_unchanged": true,
+                "energy_scope": "Current clean estimate only; no guarantee of lower final-video energy",
+                "seconds": 465.1448428509757
+              }
+            ],
+            "next_prediction_parity_passed": true,
+            "energy_evaluations": 15,
+            "guidance_seconds": 2328.394490557257,
+            "rollout_steps": 0,
+            "delta_pc": 0.01025390625,
+            "delta_sa": 0.0
+          }
+        ],
+        "clean5_minus_clean2_pc": 0.0128173828125,
+        "clean5_minus_clean2_sa": 0.0234375,
+        "comparison": "/home/jm.lim/VideoREPA/runs/5b-clean-frequency-20261126/scene_02_comparison.mp4"
+      }
+    ],
+    "scope": [
+      "Two previously seen development prompts; one seed each",
+      "Clean-estimate energy descent does not imply final-video energy descent",
+      "Direction is CFG residual, not a physical-energy gradient",
+      "No PC used to select updates or settings",
+      "No spectral approximation: all 1024 Jacobian rows and 1023 non-null singular values",
+      "Frequency and covered timestep range change together: 5-call schedule adds steps25,35,45"
+    ],
+    "compute": "Different schedules have different budgets. Measure time per call and total wall time; do not claim matched-compute superiority."
+  },
+  "visual_review": {
+    "before_new_pc_evaluation": true,
+    "reviewer": "Assistant contact-sheet inspection of all49 frames, condition labels visible; not blinded human physics ground truth or continuous playback",
+    "scenes": [
+      {
+        "scene": "wheel",
+        "variant": "clean_2",
+        "recorded_utc": "2026-11-26T02:43:44.284287+00:00",
+        "observation": "Tire silhouette, ground and shadow remain coherent, with movement across the frame and no obvious freeze/gross collapse in the contact sheet. Framing and wheel-position sequence broadly match baseline; small ground texture/shading differences. Cropped tire and camera movement limit judgment of rolling/slip correctness; no verified physical improvement."
+      },
+      {
+        "scene": "hammer",
+        "variant": "clean_2",
+        "recorded_utc": "2026-11-26T03:04:38.347235+00:00",
+        "observation": "Hammer, nail and plank remain coherent; repeated hammer contacts/occlusions persist. No obvious freeze or gross collapse. Exposed nail height before and after striking remains similar; no clear nail-driving improvement from contact sheet. Appearance/shading changes are small."
+      },
+      {
+        "scene": "wheel",
+        "variant": "clean_5",
+        "recorded_utc": "2026-11-26T03:49:05.345856+00:00",
+        "observation": "Tire silhouette, ground and shadow stay coherent, with broadly the same across-frame movement as baseline and clean_2. No obvious freeze or gross collapse in all-frame contact sheet. Surface cracks, shading and wheel appearance differ modestly; cropped tire/camera movement still prevent confident physical rolling/slip assessment."
+      },
+      {
+        "scene": "hammer",
+        "variant": "clean_5",
+        "recorded_utc": "2026-11-26T04:33:08.278478+00:00",
+        "observation": "Hammer, nail and plank remain coherent; hammer surface texture and local shading change more visibly than in clean_2. Repeated contacts/occlusions and roughly unchanged exposed nail height before/after persist. No obvious freeze or gross scene collapse, but no clear nail-driving correction established by the all-frame contact sheet."
+      }
+    ],
+    "status": "complete",
+    "scope": "All four new clips visually reviewed before new PC scoring. Labels visible; no blinded human physical-ground-truth judgment."
+  },
+  "verification": {
+    "source_and_config_hashes_match": true,
+    "new_video_hashes_verified": true,
+    "next_prediction_checks": 14,
+    "all_next_prediction_checks_passed": true,
+    "all_acceptance_checks_passed": true,
+    "compute": [
+      {
+        "scene": "scene_01",
+        "variant": "clean_2",
+        "generation_seconds": 1249.369548530085,
+        "energy_seconds": 842.9778579764534,
+        "energy_evaluations": 6,
+        "scheduled_calls": 2,
+        "accepted_updates": 1,
+        "peak_allocated_gib": 14.634260177612305,
+        "energy_fraction_of_generation": 0.6747225902602142
+      },
+      {
+        "scene": "scene_01",
+        "variant": "clean_5",
+        "generation_seconds": 2644.455904595088,
+        "energy_seconds": 2077.6509310884867,
+        "energy_evaluations": 15,
+        "scheduled_calls": 5,
+        "accepted_updates": 2,
+        "peak_allocated_gib": 14.635671138763428,
+        "energy_fraction_of_generation": 0.7856629136747171
+      },
+      {
+        "scene": "scene_02",
+        "variant": "clean_2",
+        "generation_seconds": 1232.6288727808278,
+        "energy_seconds": 829.12188878702,
+        "energy_evaluations": 6,
+        "scheduled_calls": 2,
+        "accepted_updates": 1,
+        "peak_allocated_gib": 14.634260177612305,
+        "energy_fraction_of_generation": 0.6726451952374842
+      },
+      {
+        "scene": "scene_02",
+        "variant": "clean_5",
+        "generation_seconds": 2628.3060919509735,
+        "energy_seconds": 2072.0379900820553,
+        "energy_evaluations": 15,
+        "scheduled_calls": 5,
+        "accepted_updates": 3,
+        "peak_allocated_gib": 14.635671138763428,
+        "energy_fraction_of_generation": 0.7883549014430035
+      }
+    ],
+    "duplicate_encoder_inputs": [
+      [
+        {
+          "path": "runs/5b-clean-frequency-20261126/scene_01/clean_2",
+          "call": 0,
+          "energy": -1220.2921090222767,
+          "seconds": 148.96042061713524
+        },
+        {
+          "path": "runs/5b-clean-frequency-20261126/scene_01/clean_5",
+          "call": 3,
+          "energy": -1220.2921090222767,
+          "seconds": 138.16455590794794
+        }
+      ],
+      [
+        {
+          "path": "runs/5b-clean-frequency-20261126/scene_01/clean_2",
+          "call": 1,
+          "energy": -1210.2827315298073,
+          "seconds": 142.76980835408904
+        },
+        {
+          "path": "runs/5b-clean-frequency-20261126/scene_01/clean_5",
+          "call": 4,
+          "energy": -1210.2827315298073,
+          "seconds": 139.31406638002954
+        }
+      ],
+      [
+        {
+          "path": "runs/5b-clean-frequency-20261126/scene_01/clean_2",
+          "call": 2,
+          "energy": -1086.2314732118075,
+          "seconds": 140.25943362200633
+        },
+        {
+          "path": "runs/5b-clean-frequency-20261126/scene_01/clean_5",
+          "call": 5,
+          "energy": -1086.2314732118075,
+          "seconds": 138.82504859101027
+        }
+      ]
+    ]
+  },
+  "evaluation_status": {
+    "state": "complete",
+    "completed": 16,
+    "total": 16,
+    "active_scene": 8,
+    "seconds": 60.38614395004697,
+    "peak_allocated_gib": 13.677260398864746
+  },
+  "fp32_crosscheck": [
+    {
+      "scene": "wheel",
+      "variant": "baseline",
+      "pc_fp32": 0.13296423852443695,
+      "sa_fp32": 0.9465966820716858
+    },
+    {
+      "scene": "wheel",
+      "variant": "rollout_2",
+      "pc_fp32": 0.16451644897460938,
+      "sa_fp32": 0.9399133324623108
+    },
+    {
+      "scene": "wheel",
+      "variant": "clean_2",
+      "pc_fp32": 0.16451644897460938,
+      "sa_fp32": 0.9324532747268677
+    },
+    {
+      "scene": "wheel",
+      "variant": "clean_5",
+      "pc_fp32": 0.14804719388484955,
+      "sa_fp32": 0.9399133324623108
+    },
+    {
+      "scene": "hammer",
+      "variant": "baseline",
+      "pc_fp32": 0.022977370768785477,
+      "sa_fp32": 0.7549149990081787
+    },
+    {
+      "scene": "hammer",
+      "variant": "rollout_2",
+      "pc_fp32": 0.022977370768785477,
+      "sa_fp32": 0.7549149990081787
+    },
+    {
+      "scene": "hammer",
+      "variant": "clean_2",
+      "pc_fp32": 0.020332353189587593,
+      "sa_fp32": 0.7310585379600525
+    },
+    {
+      "scene": "hammer",
+      "variant": "clean_5",
+      "pc_fp32": 0.03308597952127457,
+      "sa_fp32": 0.7549149990081787
+    }
+  ],
+  "retained_pc_sa_exactly_reproduced": true,
+  "interpretation": "Clean_5 increased PC over baseline in both selected prompts. Increasing from clean_2 to clean_5 reduced wheel PC by 0.0166015625 but increased hammer PC by 0.0128173828125. Clean_2 matched wheel rollout_2 PC at reporting precision, but harmed hammer PC/SA. Frequency is not uniformly beneficial. Clean_5 cost 43.8-44.1 minutes, with about79% spent in full spectral scoring. Two seen prompts/one seed; contact-sheet review establishes no clear physical correction; no population/generalization claim.",
+  "artifacts": {
+    "summary.json": "runs/5b-clean-frequency-20261126/summary.json",
+    "pc_sa_runtime.png": "runs/5b-clean-frequency-20261126/pc_sa_runtime.png",
+    "scene_01_comparison.mp4": "runs/5b-clean-frequency-20261126/scene_01_comparison.mp4",
+    "scene_02_comparison.mp4": "runs/5b-clean-frequency-20261126/scene_02_comparison.mp4",
+    "visual_review.json": "runs/5b-clean-frequency-20261126/visual_review.json",
+    "integrity_and_compute.json": "runs/5b-clean-frequency-20261126/integrity_and_compute.json"
+  }
+}

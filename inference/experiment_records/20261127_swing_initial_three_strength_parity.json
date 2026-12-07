@@ -1,0 +1,37 @@
+{
+  "recorded_at_utc": "2026-11-26T21:43:04.297626+00:00",
+  "line_1based": 59,
+  "strengths": [
+    0.005,
+    0.01,
+    0.02
+  ],
+  "scope": "Initial nominal step25 before intervention; later trajectories may differ",
+  "matched_fields": [
+    "step_index",
+    "candidate",
+    "estimate_timestep",
+    "estimate_cfg_scale",
+    "noisy_latent_sha256",
+    "clean_prediction_sha256",
+    "input_sha256",
+    "energy_density",
+    "singular_values",
+    "effective_dimension"
+  ],
+  "all_exact_match": true,
+  "energy_density": -1626.4164007154045,
+  "dimension": 1023,
+  "noisy_latent_sha256": "1d0f4ada720a6a75c457dbac9697f19faa18d1ad3a8686b393d292025ae2032e",
+  "clean_prediction_sha256": "c72f42ed6437e40e1359b8ab6f01503b84983a7881729e0c44564094104138ec",
+  "input_sha256": "b11cabcc6756d2a567463976571f7633f808b20bc0d7a5be126d91bb5da9be37",
+  "input_files_sha256": {
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0059/alpha_005/spectral_energy/energy_0000.json": "1111f2ce65542ecf25c48b50e5be90dfcec455b0950df7a92c16ca511174869d",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0059/alpha_010/spectral_energy/energy_0000.json": "04cc2d21d2b0f3753e602493087b02f5061c93f799e5783465c19fe48a0d846f",
+    "/home/jm.lim/VideoREPA/runs/5b-jepa-strength-gpu3-20261126/line_0059/alpha_020/spectral_energy/energy_0000.json": "4faf8673d3d79e38f65c36cfa6c2190c265fb5a55bfa87bbe007e156053f9627"
+  },
+  "pc_sa_read": false,
+  "limitations": [
+    "Initial nominal state only; no final video parity, PC gain or general determinism claim."
+  ]
+}

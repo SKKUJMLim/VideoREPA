@@ -1,0 +1,62 @@
+{
+  "version": "st-jepa-post-DPM-state-guidance-v1",
+  "output": "/home/jm.lim/VideoREPA/runs/5b-st-jepa-state-guidance-gpu3-20261205",
+  "source_protocol": "/home/jm.lim/VideoREPA/runs/5b-st-jepa-state-guidance-gpu3-20261205/experiment.json",
+  "status": "prepared_for_gpu3_queue",
+  "conditions": [
+    {
+      "name": "poststate01_steps5",
+      "strength": 0.01,
+      "steps": [
+        25,
+        30,
+        35,
+        40,
+        45
+      ],
+      "lowpass": false
+    },
+    {
+      "name": "poststate01_lowpass_steps5",
+      "strength": 0.01,
+      "steps": [
+        25,
+        30,
+        35,
+        40,
+        45
+      ],
+      "lowpass": true
+    },
+    {
+      "name": "poststate01_early_steps8",
+      "strength": 0.01,
+      "steps": [
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45
+      ],
+      "lowpass": false
+    }
+  ],
+  "prompts": [
+    10,
+    40,
+    50,
+    59
+  ],
+  "unit_tests": {
+    "state_rms_scale": "passed",
+    "spatial_projector": "passed",
+    "native_history_rng_zero_guidance": "passed"
+  },
+  "existing_GPU0_and_GPU3_sources": "unchanged",
+  "reference": "https://proceedings.mlr.press/v306/park26z.html",
+  "reference_difference": "Transfer detached clean-energy gradient to next noisy state; no denoiser backward, not exact paper reproduction.",
+  "quality_assessment": "Need visible motion/interaction changes, preserve semantics; pixel MAE and energy alone are insufficient."
+}

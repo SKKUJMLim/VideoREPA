@@ -1,0 +1,116 @@
+{
+  "created_at_utc": "2026-11-26T18:32:38.223528+00:00",
+  "artifacts": {
+    "created_at_utc": "2026-11-26T18:32:02.970314+00:00",
+    "source": {
+      "manifest": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0005/physical_guidance/manifest.json",
+      "manifest_sha256": "f9041122ad3442eeb165366e129c21006925e3b79947bfac976c6ea33695d3e7",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0005/physical_guidance/prompt_000_seed_42.mp4",
+      "video_sha256": "2a4b6d7c2493caebb5d8e939edc1dc5fdad2b74202c124011f8b01d0f56ae15d",
+      "method": "jepa-clean",
+      "seed": 42,
+      "prompt": "In a warm, dimly lit kitchen, a thick wooden spoon is gently stirred in a large pot filled with steaming hot soup. The camera focuses on the spoon's rhythmic motion as it moves through the rich, fragrant liquid, swirling the ingredients together. As the spoon stirs, the soup bubbles softly, releasing an aromatic steam that fills the air. The camera captures the close-up of the spoon against the swirling soup, showcasing the delicate movements and the comforting ambiance of the kitchen. The wooden spoon moves effortlessly, ensuring the ingredients are well-combined as the soup simmers gently.",
+      "generation_seconds": 2696.7742557770107,
+      "stream": {
+        "width": 720,
+        "height": 480,
+        "avg_frame_rate": "8/1",
+        "nb_frames": "49"
+      }
+    },
+    "baseline": {
+      "manifest": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0005/cogvideox/manifest.json",
+      "manifest_sha256": "50379e946c3d345f1c6ce9c55de9be393364199b79f6664d813e4f91845ace80",
+      "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0005/cogvideox/prompt_000_seed_42.mp4",
+      "video_sha256": "6ce83929f90a881437dbb1e98607d661ceda56f8e0dd8aeec5abfe785ff07184",
+      "method": "original_cogvideox_5b",
+      "seed": 42,
+      "prompt": "In a warm, dimly lit kitchen, a thick wooden spoon is gently stirred in a large pot filled with steaming hot soup. The camera focuses on the spoon's rhythmic motion as it moves through the rich, fragrant liquid, swirling the ingredients together. As the spoon stirs, the soup bubbles softly, releasing an aromatic steam that fills the air. The camera captures the close-up of the spoon against the swirling soup, showcasing the delicate movements and the comforting ambiance of the kitchen. The wooden spoon moves effortlessly, ensuring the ingredients are well-combined as the soup simmers gently.",
+      "generation_seconds": 287.65946988901123,
+      "stream": {
+        "width": 720,
+        "height": 480,
+        "avg_frame_rate": "8/1",
+        "nb_frames": "49"
+      }
+    },
+    "diagnostics": {
+      "mean_frame_difference": 12.518342018127441,
+      "pixel_mae_vs_baseline": 2.836016893386841,
+      "baseline_mean_frame_difference": 12.599245071411133
+    },
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0005/physical_guidance/review_artifacts_pre_pc/all_frames.jpg",
+    "contact_sheet_sha256": "c091479b6e59d0e2b7ee8db2903fd62558526f5ea5f6bf4dde4cb6bd13c16a89",
+    "script_sha256": "0a819d91d7c8094d84a58d55d8182d1fb05b21c0b5290ce87c95626b143fd9bd",
+    "pc_sa_read_by_this_tool": false,
+    "visual_review": "pending; artifact generation does not constitute visual inspection",
+    "limitations": [
+      "Pixel/motion statistics do not measure physical correctness.",
+      "These checks do not replace the frozen experiment protocol audit.",
+      "Model changes can change composition despite shared prompt/seed.",
+      "No claim that the reviewer is blinded or that scoring has not occurred."
+    ]
+  },
+  "visual_review": {
+    "created_at_utc": "2026-11-26T18:32:36.369401+00:00",
+    "line_1based": 5,
+    "variant": "physical_guidance",
+    "video_sha256": "2a4b6d7c2493caebb5d8e939edc1dc5fdad2b74202c124011f8b01d0f56ae15d",
+    "baseline_sha256": "6ce83929f90a881437dbb1e98607d661ceda56f8e0dd8aeec5abfe785ff07184",
+    "contact_sheet": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0005/physical_guidance/review_artifacts_pre_pc/all_frames.jpg",
+    "contact_sheet_sha256": "c091479b6e59d0e2b7ee8db2903fd62558526f5ea5f6bf4dde4cb6bd13c16a89",
+    "scope": "Baseline and guided all49-frame contact sheets, before this scene PC/SA evaluation; method labels and other-scene results known",
+    "pc_sa_read": false,
+    "observed": [
+      "Repeated wooden-spoon movement through the soup is retained.",
+      "Evolving liquid/ingredient surfaces, bubbles and rising steam remain visible.",
+      "Broad pot/spoon identity and composition remain similar, with local liquid/steam/appearance changes.",
+      "No clear gross collapse, action suppression or correction of a physical violation established."
+    ],
+    "physics_verdict": "Natural-baseline preservation case; no clear physical correction established.",
+    "limitations": [
+      "Contact-sheet review is not continuous playback or independent expert validation.",
+      "Fluid viscosity, force/contact timing and heat transfer are not quantitatively measured.",
+      "Spoon handle extends outside frame; absence of a visible hand is not evidence of unsupported movement.",
+      "Pixel MAE and frame-change magnitudes do not establish physics quality."
+    ]
+  },
+  "guidance": {
+    "scheduled_steps": [
+      25,
+      30,
+      35,
+      40,
+      45
+    ],
+    "accepted_steps": [
+      25,
+      30,
+      35,
+      40
+    ],
+    "selected_signs": [
+      1,
+      -1,
+      1,
+      1,
+      null
+    ],
+    "native_prediction_checks": 5,
+    "all_exact_match": true,
+    "energy_seconds": 2090.543518251041,
+    "energy_fraction": 0.7752015259611343,
+    "generation_cost_ratio": 9.374884327004835
+  },
+  "comparison": {
+    "path": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0005/baseline_vs_guidance_pre_pc.mp4",
+    "sha256": "8ddd0d37b5abb3a66a3a62f39c3f271a3c629219cc1cb7cfb92d00dcf19e104f",
+    "stream": {
+      "width": 1152,
+      "height": 424,
+      "avg_frame_rate": "8/1",
+      "nb_frames": "49"
+    }
+  },
+  "pc_sa": "pending; do not infer PC from energy or pixel changes"
+}

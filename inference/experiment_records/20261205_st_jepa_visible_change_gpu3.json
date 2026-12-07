@@ -1,0 +1,64 @@
+{
+  "created_at_utc": "2026-12-05T03:00:27.667032+00:00",
+  "authorization": "Keep GPU0 full generation unchanged; resume exploration on GPU3 for visible effects.",
+  "output": "/home/jm.lim/VideoREPA/runs/5b-st-jepa-exploration-gpu3-20261205",
+  "driver": "inference/scripts/run_st_jepa_exploration.py",
+  "tmux": "st-jepa-exploration-gpu3-20261205",
+  "plan": [
+    {
+      "name": "strength03_steps5",
+      "strength": 0.03,
+      "steps": [
+        25,
+        30,
+        35,
+        40,
+        45
+      ]
+    },
+    {
+      "name": "strength10_steps5",
+      "strength": 0.1,
+      "steps": [
+        25,
+        30,
+        35,
+        40,
+        45
+      ]
+    },
+    {
+      "name": "strength03_steps15",
+      "strength": 0.03,
+      "steps": [
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32,
+        34,
+        36,
+        38,
+        40,
+        42,
+        44,
+        46,
+        48
+      ]
+    }
+  ],
+  "lines": [
+    10,
+    40,
+    50,
+    59
+  ],
+  "tests": {
+    "observed_vs_native_sampling_history_rng_50steps": "passed",
+    "compile": "passed",
+    "GPU0_frozen_source_hashes_57": "unchanged"
+  },
+  "quality_claim": "None; pixel changes and density proxy decrease do not establish physical improvement."
+}

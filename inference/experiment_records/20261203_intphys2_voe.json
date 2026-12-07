@@ -1,0 +1,908 @@
+{
+  "state": "complete",
+  "batch": "/home/jm.lim/VideoREPA/runs/intphys2-voe-20261203",
+  "tmux": "intphys2-voe-20261203",
+  "authorization": "User requested sequential VoE evaluations",
+  "sequence": [
+    "existing finite perturbation sensitivity",
+    "V-JEPA2 online encoder/predictor to EMA-target feature error",
+    "report benchmark discrimination; generation eligibility only"
+  ],
+  "scope": "Main1012 videos/253scene clusters/506contrasts; Debug60videos/5base scenes x3 renders; no heldout",
+  "protocol_sha256": "b94711e3a3f1bd42ca94ac0689c086d323a7f0a6bb66d8d6fa8c9de8ae2761c4",
+  "physical_gpus": [
+    0,
+    3
+  ],
+  "validation": "/home/jm.lim/VideoREPA/runs/intphys2-voe-20261203/validation.json",
+  "sources_snapshot": "/home/jm.lim/VideoREPA/runs/intphys2-voe-20261203/source_snapshot",
+  "no_automatic_generation": true,
+  "sensitivity_result": {
+    "scenes": 253,
+    "pairs": 506,
+    "accuracy": 0.525691699604743,
+    "scene_cluster_bootstrap95": [
+      0.48221343873517786,
+      0.5711462450592886
+    ],
+    "wins": 266,
+    "ties": 0,
+    "losses": 240,
+    "both_contrasts_correct": 0.2885375494071146,
+    "subgroups": {
+      "condition": {
+        "solidity": {
+          "scenes": 73,
+          "pairs": 146,
+          "accuracy": 0.5753424657534246,
+          "scene_cluster_bootstrap95": [
+            0.4931506849315068,
+            0.6575342465753424
+          ],
+          "wins": 84,
+          "ties": 0,
+          "losses": 62,
+          "both_contrasts_correct": 0.3561643835616438
+        },
+        "permanence": {
+          "scenes": 60,
+          "pairs": 120,
+          "accuracy": 0.525,
+          "scene_cluster_bootstrap95": [
+            0.43333333333333335,
+            0.6166666666666667
+          ],
+          "wins": 63,
+          "ties": 0,
+          "losses": 57,
+          "both_contrasts_correct": 0.2833333333333333
+        },
+        "immutability": {
+          "scenes": 60,
+          "pairs": 120,
+          "accuracy": 0.5083333333333333,
+          "scene_cluster_bootstrap95": [
+            0.425,
+            0.5916666666666667
+          ],
+          "wins": 61,
+          "ties": 0,
+          "losses": 59,
+          "both_contrasts_correct": 0.21666666666666667
+        },
+        "continuity": {
+          "scenes": 60,
+          "pairs": 120,
+          "accuracy": 0.48333333333333334,
+          "scene_cluster_bootstrap95": [
+            0.38333333333333336,
+            0.5833333333333334
+          ],
+          "wins": 58,
+          "ties": 0,
+          "losses": 62,
+          "both_contrasts_correct": 0.2833333333333333
+        }
+      },
+      "Difficulty": {
+        "Easy": {
+          "scenes": 26,
+          "pairs": 52,
+          "accuracy": 0.6923076923076923,
+          "scene_cluster_bootstrap95": [
+            0.5769230769230769,
+            0.8076923076923077
+          ],
+          "wins": 36,
+          "ties": 0,
+          "losses": 16,
+          "both_contrasts_correct": 0.46153846153846156
+        },
+        "Medium": {
+          "scenes": 100,
+          "pairs": 200,
+          "accuracy": 0.535,
+          "scene_cluster_bootstrap95": [
+            0.465,
+            0.605
+          ],
+          "wins": 107,
+          "ties": 0,
+          "losses": 93,
+          "both_contrasts_correct": 0.31
+        },
+        "Hard": {
+          "scenes": 84,
+          "pairs": 168,
+          "accuracy": 0.4642857142857143,
+          "scene_cluster_bootstrap95": [
+            0.3869047619047619,
+            0.5416666666666666
+          ],
+          "wins": 78,
+          "ties": 0,
+          "losses": 90,
+          "both_contrasts_correct": 0.21428571428571427
+        },
+        "Unknown": {
+          "scenes": 43,
+          "pairs": 86,
+          "accuracy": 0.5232558139534884,
+          "scene_cluster_bootstrap95": [
+            0.4186046511627907,
+            0.627906976744186
+          ],
+          "wins": 45,
+          "ties": 0,
+          "losses": 41,
+          "both_contrasts_correct": 0.27906976744186046
+        }
+      },
+      "Camera": {
+        "Fixed": {
+          "scenes": 104,
+          "pairs": 208,
+          "accuracy": 0.49038461538461536,
+          "scene_cluster_bootstrap95": [
+            0.4182692307692308,
+            0.5576923076923077
+          ],
+          "wins": 102,
+          "ties": 0,
+          "losses": 106,
+          "both_contrasts_correct": 0.25
+        },
+        "Moving": {
+          "scenes": 149,
+          "pairs": 298,
+          "accuracy": 0.5503355704697986,
+          "scene_cluster_bootstrap95": [
+            0.49328859060402686,
+            0.6073825503355704
+          ],
+          "wins": 164,
+          "ties": 0,
+          "losses": 134,
+          "both_contrasts_correct": 0.31543624161073824
+        }
+      }
+    }
+  },
+  "active_stage": null,
+  "sensitivity_conclusion": "52.57% paired ranking, scene-cluster95%48.22-57.11%; no established above-chance discrimination overall.",
+  "results": {
+    "Debug": {
+      "sensitivity_global16": {
+        "base_scenes": 5,
+        "render_repetitions": 3,
+        "pair_accuracy": 0.5666666666666667,
+        "repeat_agreement": 0.2,
+        "all_three_repeats_correct": 0.1,
+        "limitation": "5 base scenes with3 render repetitions; not15 independent scenes; overlaps first5 Main scenes."
+      },
+      "prediction_global16": {
+        "base_scenes": 5,
+        "render_repetitions": 3,
+        "pair_accuracy": 0.5666666666666667,
+        "repeat_agreement": 0.9,
+        "all_three_repeats_correct": 0.5,
+        "limitation": "5 base scenes with3 render repetitions; not15 independent scenes; overlaps first5 Main scenes."
+      },
+      "prediction_window_max": {
+        "base_scenes": 5,
+        "render_repetitions": 3,
+        "pair_accuracy": 0.4666666666666667,
+        "repeat_agreement": 0.3,
+        "all_three_repeats_correct": 0.1,
+        "limitation": "5 base scenes with3 render repetitions; not15 independent scenes; overlaps first5 Main scenes."
+      },
+      "prediction_window_mean": {
+        "base_scenes": 5,
+        "render_repetitions": 3,
+        "pair_accuracy": 0.43333333333333335,
+        "repeat_agreement": 0.7,
+        "all_three_repeats_correct": 0.3,
+        "limitation": "5 base scenes with3 render repetitions; not15 independent scenes; overlaps first5 Main scenes."
+      }
+    },
+    "Main": {
+      "sensitivity_global16": {
+        "scenes": 253,
+        "pairs": 506,
+        "accuracy": 0.525691699604743,
+        "scene_cluster_bootstrap95": [
+          0.48221343873517786,
+          0.5711462450592886
+        ],
+        "wins": 266,
+        "ties": 0,
+        "losses": 240,
+        "both_contrasts_correct": 0.2885375494071146,
+        "subgroups": {
+          "condition": {
+            "solidity": {
+              "scenes": 73,
+              "pairs": 146,
+              "accuracy": 0.5753424657534246,
+              "scene_cluster_bootstrap95": [
+                0.4931506849315068,
+                0.6575342465753424
+              ],
+              "wins": 84,
+              "ties": 0,
+              "losses": 62,
+              "both_contrasts_correct": 0.3561643835616438
+            },
+            "permanence": {
+              "scenes": 60,
+              "pairs": 120,
+              "accuracy": 0.525,
+              "scene_cluster_bootstrap95": [
+                0.43333333333333335,
+                0.6166666666666667
+              ],
+              "wins": 63,
+              "ties": 0,
+              "losses": 57,
+              "both_contrasts_correct": 0.2833333333333333
+            },
+            "immutability": {
+              "scenes": 60,
+              "pairs": 120,
+              "accuracy": 0.5083333333333333,
+              "scene_cluster_bootstrap95": [
+                0.425,
+                0.5916666666666667
+              ],
+              "wins": 61,
+              "ties": 0,
+              "losses": 59,
+              "both_contrasts_correct": 0.21666666666666667
+            },
+            "continuity": {
+              "scenes": 60,
+              "pairs": 120,
+              "accuracy": 0.48333333333333334,
+              "scene_cluster_bootstrap95": [
+                0.38333333333333336,
+                0.5833333333333334
+              ],
+              "wins": 58,
+              "ties": 0,
+              "losses": 62,
+              "both_contrasts_correct": 0.2833333333333333
+            }
+          },
+          "Difficulty": {
+            "Easy": {
+              "scenes": 26,
+              "pairs": 52,
+              "accuracy": 0.6923076923076923,
+              "scene_cluster_bootstrap95": [
+                0.5769230769230769,
+                0.8076923076923077
+              ],
+              "wins": 36,
+              "ties": 0,
+              "losses": 16,
+              "both_contrasts_correct": 0.46153846153846156
+            },
+            "Medium": {
+              "scenes": 100,
+              "pairs": 200,
+              "accuracy": 0.535,
+              "scene_cluster_bootstrap95": [
+                0.465,
+                0.605
+              ],
+              "wins": 107,
+              "ties": 0,
+              "losses": 93,
+              "both_contrasts_correct": 0.31
+            },
+            "Hard": {
+              "scenes": 84,
+              "pairs": 168,
+              "accuracy": 0.4642857142857143,
+              "scene_cluster_bootstrap95": [
+                0.3869047619047619,
+                0.5416666666666666
+              ],
+              "wins": 78,
+              "ties": 0,
+              "losses": 90,
+              "both_contrasts_correct": 0.21428571428571427
+            },
+            "Unknown": {
+              "scenes": 43,
+              "pairs": 86,
+              "accuracy": 0.5232558139534884,
+              "scene_cluster_bootstrap95": [
+                0.4186046511627907,
+                0.627906976744186
+              ],
+              "wins": 45,
+              "ties": 0,
+              "losses": 41,
+              "both_contrasts_correct": 0.27906976744186046
+            }
+          },
+          "Camera": {
+            "Fixed": {
+              "scenes": 104,
+              "pairs": 208,
+              "accuracy": 0.49038461538461536,
+              "scene_cluster_bootstrap95": [
+                0.4182692307692308,
+                0.5576923076923077
+              ],
+              "wins": 102,
+              "ties": 0,
+              "losses": 106,
+              "both_contrasts_correct": 0.25
+            },
+            "Moving": {
+              "scenes": 149,
+              "pairs": 298,
+              "accuracy": 0.5503355704697986,
+              "scene_cluster_bootstrap95": [
+                0.49328859060402686,
+                0.6073825503355704
+              ],
+              "wins": 164,
+              "ties": 0,
+              "losses": 134,
+              "both_contrasts_correct": 0.31543624161073824
+            }
+          }
+        }
+      },
+      "prediction_global16": {
+        "scenes": 253,
+        "pairs": 506,
+        "accuracy": 0.5296442687747036,
+        "scene_cluster_bootstrap95": [
+          0.49604743083003955,
+          0.5632411067193676
+        ],
+        "wins": 268,
+        "ties": 0,
+        "losses": 238,
+        "both_contrasts_correct": 0.18181818181818182,
+        "subgroups": {
+          "condition": {
+            "solidity": {
+              "scenes": 73,
+              "pairs": 146,
+              "accuracy": 0.5068493150684932,
+              "scene_cluster_bootstrap95": [
+                0.4520547945205479,
+                0.5616438356164384
+              ],
+              "wins": 74,
+              "ties": 0,
+              "losses": 72,
+              "both_contrasts_correct": 0.1095890410958904
+            },
+            "permanence": {
+              "scenes": 60,
+              "pairs": 120,
+              "accuracy": 0.5666666666666667,
+              "scene_cluster_bootstrap95": [
+                0.5,
+                0.6333333333333333
+              ],
+              "wins": 68,
+              "ties": 0,
+              "losses": 52,
+              "both_contrasts_correct": 0.21666666666666667
+            },
+            "immutability": {
+              "scenes": 60,
+              "pairs": 120,
+              "accuracy": 0.5416666666666666,
+              "scene_cluster_bootstrap95": [
+                0.475,
+                0.6083333333333333
+              ],
+              "wins": 65,
+              "ties": 0,
+              "losses": 55,
+              "both_contrasts_correct": 0.2
+            },
+            "continuity": {
+              "scenes": 60,
+              "pairs": 120,
+              "accuracy": 0.5083333333333333,
+              "scene_cluster_bootstrap95": [
+                0.425,
+                0.5916666666666667
+              ],
+              "wins": 61,
+              "ties": 0,
+              "losses": 59,
+              "both_contrasts_correct": 0.21666666666666667
+            }
+          },
+          "Difficulty": {
+            "Easy": {
+              "scenes": 26,
+              "pairs": 52,
+              "accuracy": 0.5576923076923077,
+              "scene_cluster_bootstrap95": [
+                0.4807692307692308,
+                0.6346153846153846
+              ],
+              "wins": 29,
+              "ties": 0,
+              "losses": 23,
+              "both_contrasts_correct": 0.15384615384615385
+            },
+            "Medium": {
+              "scenes": 100,
+              "pairs": 200,
+              "accuracy": 0.535,
+              "scene_cluster_bootstrap95": [
+                0.48,
+                0.59
+              ],
+              "wins": 107,
+              "ties": 0,
+              "losses": 93,
+              "both_contrasts_correct": 0.2
+            },
+            "Hard": {
+              "scenes": 84,
+              "pairs": 168,
+              "accuracy": 0.5535714285714286,
+              "scene_cluster_bootstrap95": [
+                0.5,
+                0.6071428571428571
+              ],
+              "wins": 93,
+              "ties": 0,
+              "losses": 75,
+              "both_contrasts_correct": 0.19047619047619047
+            },
+            "Unknown": {
+              "scenes": 43,
+              "pairs": 86,
+              "accuracy": 0.45348837209302323,
+              "scene_cluster_bootstrap95": [
+                0.36046511627906974,
+                0.5465116279069767
+              ],
+              "wins": 39,
+              "ties": 0,
+              "losses": 47,
+              "both_contrasts_correct": 0.13953488372093023
+            }
+          },
+          "Camera": {
+            "Fixed": {
+              "scenes": 104,
+              "pairs": 208,
+              "accuracy": 0.5528846153846154,
+              "scene_cluster_bootstrap95": [
+                0.4951923076923077,
+                0.6105769230769231
+              ],
+              "wins": 115,
+              "ties": 0,
+              "losses": 93,
+              "both_contrasts_correct": 0.23076923076923078
+            },
+            "Moving": {
+              "scenes": 149,
+              "pairs": 298,
+              "accuracy": 0.5134228187919463,
+              "scene_cluster_bootstrap95": [
+                0.47315436241610737,
+                0.5536912751677853
+              ],
+              "wins": 153,
+              "ties": 0,
+              "losses": 145,
+              "both_contrasts_correct": 0.1476510067114094
+            }
+          }
+        }
+      },
+      "prediction_window_max": {
+        "scenes": 253,
+        "pairs": 506,
+        "accuracy": 0.49209486166007904,
+        "scene_cluster_bootstrap95": [
+          0.4505928853754941,
+          0.5335968379446641
+        ],
+        "wins": 249,
+        "ties": 0,
+        "losses": 257,
+        "both_contrasts_correct": 0.22134387351778656,
+        "subgroups": {
+          "condition": {
+            "solidity": {
+              "scenes": 73,
+              "pairs": 146,
+              "accuracy": 0.4315068493150685,
+              "scene_cluster_bootstrap95": [
+                0.3561643835616438,
+                0.5068493150684932
+              ],
+              "wins": 63,
+              "ties": 0,
+              "losses": 83,
+              "both_contrasts_correct": 0.1506849315068493
+            },
+            "permanence": {
+              "scenes": 60,
+              "pairs": 120,
+              "accuracy": 0.5166666666666667,
+              "scene_cluster_bootstrap95": [
+                0.43333333333333335,
+                0.6
+              ],
+              "wins": 62,
+              "ties": 0,
+              "losses": 58,
+              "both_contrasts_correct": 0.23333333333333334
+            },
+            "immutability": {
+              "scenes": 60,
+              "pairs": 120,
+              "accuracy": 0.49166666666666664,
+              "scene_cluster_bootstrap95": [
+                0.4166666666666667,
+                0.575
+              ],
+              "wins": 59,
+              "ties": 0,
+              "losses": 61,
+              "both_contrasts_correct": 0.18333333333333332
+            },
+            "continuity": {
+              "scenes": 60,
+              "pairs": 120,
+              "accuracy": 0.5416666666666666,
+              "scene_cluster_bootstrap95": [
+                0.44166666666666665,
+                0.6333333333333333
+              ],
+              "wins": 65,
+              "ties": 0,
+              "losses": 55,
+              "both_contrasts_correct": 0.3333333333333333
+            }
+          },
+          "Difficulty": {
+            "Easy": {
+              "scenes": 26,
+              "pairs": 52,
+              "accuracy": 0.4230769230769231,
+              "scene_cluster_bootstrap95": [
+                0.28846153846153844,
+                0.5576923076923077
+              ],
+              "wins": 22,
+              "ties": 0,
+              "losses": 30,
+              "both_contrasts_correct": 0.19230769230769232
+            },
+            "Medium": {
+              "scenes": 100,
+              "pairs": 200,
+              "accuracy": 0.515,
+              "scene_cluster_bootstrap95": [
+                0.445,
+                0.585
+              ],
+              "wins": 103,
+              "ties": 0,
+              "losses": 97,
+              "both_contrasts_correct": 0.27
+            },
+            "Hard": {
+              "scenes": 84,
+              "pairs": 168,
+              "accuracy": 0.5059523809523809,
+              "scene_cluster_bootstrap95": [
+                0.44047619047619047,
+                0.5714285714285714
+              ],
+              "wins": 85,
+              "ties": 0,
+              "losses": 83,
+              "both_contrasts_correct": 0.20238095238095238
+            },
+            "Unknown": {
+              "scenes": 43,
+              "pairs": 86,
+              "accuracy": 0.45348837209302323,
+              "scene_cluster_bootstrap95": [
+                0.36046511627906974,
+                0.5465116279069767
+              ],
+              "wins": 39,
+              "ties": 0,
+              "losses": 47,
+              "both_contrasts_correct": 0.16279069767441862
+            }
+          },
+          "Camera": {
+            "Fixed": {
+              "scenes": 104,
+              "pairs": 208,
+              "accuracy": 0.46634615384615385,
+              "scene_cluster_bootstrap95": [
+                0.40384615384615385,
+                0.5288461538461539
+              ],
+              "wins": 97,
+              "ties": 0,
+              "losses": 111,
+              "both_contrasts_correct": 0.17307692307692307
+            },
+            "Moving": {
+              "scenes": 149,
+              "pairs": 298,
+              "accuracy": 0.5100671140939598,
+              "scene_cluster_bootstrap95": [
+                0.45302013422818793,
+                0.5671140939597316
+              ],
+              "wins": 152,
+              "ties": 0,
+              "losses": 146,
+              "both_contrasts_correct": 0.2550335570469799
+            }
+          }
+        }
+      },
+      "prediction_window_mean": {
+        "scenes": 253,
+        "pairs": 506,
+        "accuracy": 0.5039525691699605,
+        "scene_cluster_bootstrap95": [
+          0.4683794466403162,
+          0.5395256916996047
+        ],
+        "wins": 255,
+        "ties": 0,
+        "losses": 251,
+        "both_contrasts_correct": 0.17391304347826086,
+        "subgroups": {
+          "condition": {
+            "solidity": {
+              "scenes": 73,
+              "pairs": 146,
+              "accuracy": 0.4931506849315068,
+              "scene_cluster_bootstrap95": [
+                0.4452054794520548,
+                0.541095890410959
+              ],
+              "wins": 72,
+              "ties": 0,
+              "losses": 74,
+              "both_contrasts_correct": 0.0821917808219178
+            },
+            "permanence": {
+              "scenes": 60,
+              "pairs": 120,
+              "accuracy": 0.48333333333333334,
+              "scene_cluster_bootstrap95": [
+                0.4166666666666667,
+                0.55
+              ],
+              "wins": 58,
+              "ties": 0,
+              "losses": 62,
+              "both_contrasts_correct": 0.13333333333333333
+            },
+            "immutability": {
+              "scenes": 60,
+              "pairs": 120,
+              "accuracy": 0.49166666666666664,
+              "scene_cluster_bootstrap95": [
+                0.4166666666666667,
+                0.5666666666666667
+              ],
+              "wins": 59,
+              "ties": 0,
+              "losses": 61,
+              "both_contrasts_correct": 0.18333333333333332
+            },
+            "continuity": {
+              "scenes": 60,
+              "pairs": 120,
+              "accuracy": 0.55,
+              "scene_cluster_bootstrap95": [
+                0.4583333333333333,
+                0.6416666666666667
+              ],
+              "wins": 66,
+              "ties": 0,
+              "losses": 54,
+              "both_contrasts_correct": 0.31666666666666665
+            }
+          },
+          "Difficulty": {
+            "Easy": {
+              "scenes": 26,
+              "pairs": 52,
+              "accuracy": 0.5384615384615384,
+              "scene_cluster_bootstrap95": [
+                0.4230769230769231,
+                0.6538461538461539
+              ],
+              "wins": 28,
+              "ties": 0,
+              "losses": 24,
+              "both_contrasts_correct": 0.23076923076923078
+            },
+            "Medium": {
+              "scenes": 100,
+              "pairs": 200,
+              "accuracy": 0.535,
+              "scene_cluster_bootstrap95": [
+                0.48,
+                0.59
+              ],
+              "wins": 107,
+              "ties": 0,
+              "losses": 93,
+              "both_contrasts_correct": 0.2
+            },
+            "Hard": {
+              "scenes": 84,
+              "pairs": 168,
+              "accuracy": 0.4880952380952381,
+              "scene_cluster_bootstrap95": [
+                0.42857142857142855,
+                0.5476190476190477
+              ],
+              "wins": 82,
+              "ties": 0,
+              "losses": 86,
+              "both_contrasts_correct": 0.14285714285714285
+            },
+            "Unknown": {
+              "scenes": 43,
+              "pairs": 86,
+              "accuracy": 0.4418604651162791,
+              "scene_cluster_bootstrap95": [
+                0.3488372093023256,
+                0.5348837209302325
+              ],
+              "wins": 38,
+              "ties": 0,
+              "losses": 48,
+              "both_contrasts_correct": 0.13953488372093023
+            }
+          },
+          "Camera": {
+            "Fixed": {
+              "scenes": 104,
+              "pairs": 208,
+              "accuracy": 0.5144230769230769,
+              "scene_cluster_bootstrap95": [
+                0.4519230769230769,
+                0.5769230769230769
+              ],
+              "wins": 107,
+              "ties": 0,
+              "losses": 101,
+              "both_contrasts_correct": 0.22115384615384615
+            },
+            "Moving": {
+              "scenes": 149,
+              "pairs": 298,
+              "accuracy": 0.4966442953020134,
+              "scene_cluster_bootstrap95": [
+                0.45302013422818793,
+                0.540268456375839
+              ],
+              "wins": 148,
+              "ties": 0,
+              "losses": 150,
+              "both_contrasts_correct": 0.14093959731543623
+            }
+          }
+        }
+      }
+    },
+    "prediction_vs_sensitivity": {
+      "accuracy_difference": -0.03359683794466403,
+      "paired_scene_cluster95": [
+        -0.09683794466403162,
+        0.02766798418972332
+      ]
+    },
+    "guidance_eligibility": {
+      "passed": false,
+      "rule": "Prediction candidate eligible for further guidance study only if Main scene-cluster95% lower accuracy>0.5 AND paired accuracy gain over sensitivity lower>0. No automatic parameter sweep or heldout access.",
+      "generation_started": false,
+      "interpretation": "Prerequisite not established; do not start new guidance generation from this benchmark result."
+    }
+  },
+  "timing": {
+    "sensitivity": 0.7361916608337656,
+    "prediction": 2.216474048213166
+  },
+  "diagnostics": {
+    "protocol_sha256": "b94711e3a3f1bd42ca94ac0689c086d323a7f0a6bb66d8d6fa8c9de8ae2761c4",
+    "scope": "Descriptive audit only; no new metric selection, sign flipping or generation",
+    "uniform_input_hashes_checked": 1072,
+    "temporal_maxima": {
+      "Debug": {
+        "videos": 60,
+        "max_context_counts": {
+          "8": 21,
+          "2": 37,
+          "4": 1,
+          "6": 1
+        },
+        "max_is_early_fraction": 0.65,
+        "windows_per_video_min_median_max": [
+          28.0,
+          28.0,
+          28.0
+        ],
+        "mean_decoded_fps": 60.0
+      },
+      "Main": {
+        "videos": 1012,
+        "max_context_counts": {
+          "8": 374,
+          "2": 630,
+          "6": 8
+        },
+        "max_is_early_fraction": 0.6304347826086957,
+        "windows_per_video_min_median_max": [
+          28.0,
+          28.0,
+          43.0
+        ],
+        "mean_decoded_fps": 60.0
+      }
+    },
+    "timing_seconds": {
+      "Debug": {
+        "sensitivity": {
+          "mean": 0.6177197454996833,
+          "median": 0.5890771014965139,
+          "p95": 0.7241389817529125
+        },
+        "prediction_all_scores": {
+          "mean": 1.995619842064237,
+          "median": 2.00723460149311,
+          "p95": 2.340868809193489
+        }
+      },
+      "Main": {
+        "sensitivity": {
+          "mean": 0.7361916608337656,
+          "median": 0.6875641964870738,
+          "p95": 1.1067765714484263
+        },
+        "prediction_all_scores": {
+          "mean": 2.216474048213166,
+          "median": 2.125995331502054,
+          "p95": 2.9287978496024154
+        }
+      }
+    },
+    "main_primary_pair_accuracy_independently_recomputed": 0.49209486166007904,
+    "main_primary_absolute_margin_quantiles": {
+      "min": 1.7344951629638672e-05,
+      "p10": 0.00035759806632995605,
+      "median": 0.0021378695964813232,
+      "p90": 0.006468534469604492,
+      "max": 0.017147421836853027
+    },
+    "interpretation": "An early maximum can reflect limited context rather than an event-specific violation. This audit does not identify the actual physical violation time.",
+    "timing_limit": "Prediction time includes uniform score, early contexts, sliding windows, decode and preprocessing; not a single predictor call or a guidance callback."
+  },
+  "interpretation": "None of four fixed metrics establishes above-chance Main discrimination at scene-cluster95%. Primary prediction max accuracy49.21%, paired gain vs sensitivity -3.36pp CI[-9.68,+2.77]. No guidance generation triggered.",
+  "generation_started": false
+}

@@ -1,0 +1,18 @@
+{
+  "repository": "https://github.com/SKKUJMLim/CogVideo",
+  "head": "7256c9046f485ed641af760d912275dac4a02090",
+  "snapshot": "Working tree, including existing uncommitted guidance fixes; not HEAD-only",
+  "files": {
+    "physics_guidance.py": {
+      "source": "/home/jm.lim/CogVideo/inference/physics_guidance.py",
+      "sha256": "6b40d952e2f96189c623a3f9d4774eeb31fdf0fee2c5503b8a58e632b0935d09"
+    },
+    "batch_generate_videophy.py": {
+      "source": "/home/jm.lim/CogVideo/inference/batch_generate_videophy.py",
+      "sha256": "373b706603fe22a6b5030b8a33926f38dd6976b4dc9746ed1300c1602abf1f3d"
+    }
+  },
+  "selected_mode": "current_decode",
+  "selected_aggregation": "pooled",
+  "historical_runtime_known": false
+}

@@ -1,0 +1,35 @@
+{
+  "recorded_at_utc": "2026-11-26T14:15:17.467172+00:00",
+  "reason": "Original reserved65/100 had prior PC-energy/calibration exposure; fixed before follow-up generation or replacement validation-score inspection",
+  "audit": "/home/jm.lim/VideoREPA/runs/5b-energy-revision-audit-20261126/validation_exposure_audit.json",
+  "protocol_v2": "/home/jm.lim/VideoREPA/runs/5b-energy-revision-audit-20261126/followup_proposal_v2.json",
+  "original_protocol_preserved": "/home/jm.lim/VideoREPA/runs/5b-energy-revision-audit-20261126/followup_proposal.json",
+  "reserved_lines": [
+    69,
+    73,
+    103,
+    126,
+    150,
+    173,
+    224,
+    341
+  ],
+  "withheld_from_tuning_lines": [
+    65,
+    69,
+    73,
+    100,
+    103,
+    126,
+    150,
+    173,
+    224,
+    341
+  ],
+  "validation": "Three paired-analysis tests passed, including unreadable held-out summaries being skipped; both frozen GPU protocols verified unchanged; analysis script ran successfully",
+  "generation_conditions_changed": false,
+  "current_metrics": {
+    "full_batch_scored_scenes": 1,
+    "strength_pilot_scored_scenes": 0
+  }
+}

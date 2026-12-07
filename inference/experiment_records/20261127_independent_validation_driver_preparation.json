@@ -1,0 +1,57 @@
+{
+  "created_at_utc": "2026-11-26T20:12:03.376777+00:00",
+  "state": "CPU guards verified; no actual validation prepared/launched",
+  "purpose": "Complete the independent matched-prompt validation path after actual development evidence and explicit frozen method selection",
+  "eligible_primary_methods": [
+    "exact_relative",
+    "exact_fixed",
+    "regularized",
+    "projected64"
+  ],
+  "reserved_validation_lines": [
+    69,
+    73,
+    103,
+    126,
+    150,
+    173,
+    224,
+    341
+  ],
+  "generation": "Fresh baseline plus selected energy method; one seed42, original CogVideoX5B/BF16/DPM50/DynamicCFG6/720x480/49frames8fps, model offload, GPU3 research lock",
+  "new_videos_when_authorized_by_completed_selection": 16,
+  "admission": [
+    "Development driver inactive and56 conditions/eight scenes complete.",
+    "Development/pilot/native-preflight source and evidence hashes unchanged.",
+    "One method/strength frozen from development; all eight method_comparison_visual_review.json hashes and summaries identified.",
+    "Explicit attestation that reserved outputs/scores were not seen before method freeze; software cannot independently prove human exposure.",
+    "No heldout media/scores read in prepare; only fixed full-batch prompt metadata."
+  ],
+  "evaluation": "Original full-JEPA final-MP4 energy and independent VideoConPC/SA; all49-frame sheets and paired videos; paired eight-prompt statistics; manual review required and no automatic promotion",
+  "tests": {
+    "command": "CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 T2V_cogvideox/bin/python -m unittest discover -s inference/tests -p test_energy_validation_gpu3.py -v",
+    "passed": 4,
+    "coverage": [
+      "Incomplete/live development gate blocks before selection/output",
+      "Frozen strength/exposure/heldout lines/all visual evidence required",
+      "Only selected pair and one seed42 permitted",
+      "Exact-relative configuration drift beyond strength/schedule rejected"
+    ]
+  },
+  "limitations": [
+    "No native GPU/end-to-end validation execution yet.",
+    "No method or strength selected; no new batch prepared or launched.",
+    "Validation prompts cease to be unseen after first inspection; later revisions need a new prospective set.",
+    "Matching source/config and numerical checks cannot establish physical improvement."
+  ],
+  "source_sha256": {
+    "inference/scripts/run_energy_validation_gpu3.py": "8229e98cad7db7f6f25534303a7141787fa5d573af5d399720c827763ccf1fb9",
+    "inference/scripts/score_energy_validation_gpu3.py": "67a5a896f7d57abc6deacc9a1ecde858155a5919543ba56bb0ea61f29a40dbf8",
+    "inference/tests/test_energy_validation_gpu3.py": "36cf981500c8b3835c8f969afdfb915962a8b46b197eba348c58d8417228ed43"
+  },
+  "usage": {
+    "prepare": "T2V_cogvideox/bin/python inference/scripts/run_energy_validation_gpu3.py prepare --output <new-versioned-run> --development <completed-development-run> --selection <frozen-selection.json>",
+    "run": "T2V_cogvideox/bin/python -u inference/scripts/run_energy_validation_gpu3.py run --output <prepared-run>"
+  },
+  "existing_gpu0_gpu3_frozen_sources_unchanged": true
+}

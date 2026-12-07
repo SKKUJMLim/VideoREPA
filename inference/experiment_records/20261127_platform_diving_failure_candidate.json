@@ -1,0 +1,38 @@
+{
+  "created_at_utc": "2026-11-26T15:38:33.410797+00:00",
+  "scope": "Assistant visual review before guided generation/PC scores: all49frames and native-resolution frames8..13",
+  "video": "/home/jm.lim/VideoREPA/runs/5b-threeway-videophy-20261126/line_0003/cogvideox/prompt_000_seed_42.mp4",
+  "video_sha256": "8cb8e9e3e6c19292490b3dc90fed7943ae95f4d3bb9c045a7885ae4d2b65a093",
+  "line_1based": 3,
+  "seed": 42,
+  "prompt": "In a bright outdoor pool, a fearless diver stands at the edge of a tall diving platform, gazing down at the shimmering blue water below. With a deep breath, the diver leaps from the platform, performing a graceful somersault as they plummet toward the pool. The moment they hit the water, a loud splash erupts, sending droplets flying in all directions. The camera captures the water splashing upward and the diver slicing through the surface, their body forming a streamlined shape as they disappear beneath the water's surface.",
+  "generation_seconds": 286.42003502789885,
+  "mean_frame_difference": 17.79304313659668,
+  "observations": [
+    "The diver launches from a platform, rotates and descends toward the pool; broad scene/platform geometry is coherent.",
+    "A substantial splash-like burst appears around the airborne body at frame9 and grows through frames10/11 while the body is still above the visible pool/deck boundary.",
+    "Apparent water-surface entry occurs near frame12, followed by a large splash; some body anatomy/pose details are distorted.",
+    "The later splash persists as the diver partly reappears; exact physical timing requires continuous playback/human annotation."
+  ],
+  "candidate_failure": {
+    "kind": "Premature splash / apparent effect-before-contact ordering",
+    "first_visible_burst_frame": 9,
+    "first_visible_burst_seconds": 1.125,
+    "approximate_entry_frame": 12,
+    "approximate_entry_seconds": 1.5,
+    "apparent_lead_seconds": 0.375,
+    "confidence": "Visual candidate; approximate entry timing under camera motion/occlusion, not a ground-truth physics annotation"
+  },
+  "followup_criteria": [
+    "Check whether water burst begins at contact rather than around the airborne body.",
+    "Preserve platform launch, rotation and descent instead of suppressing the requested action.",
+    "Keep scene/body coherence; report remaining anatomical distortion separately.",
+    "Score PC/SA independently after generation; no PC-based candidate choice."
+  ],
+  "decision": "Retain as a prospective event-order failure candidate within the already authorized fixed batch. Do not alter its generation settings or add seeds.",
+  "limitations": [
+    "The early burst is visually suspicious but an exact contact annotation is uncertain because camera motion and spray obscure geometry.",
+    "Anatomical artifacts make this less than an ideal isolated physical counterexample.",
+    "Event-specific evaluation does not introduce event-local guidance or motion_topk."
+  ]
+}
